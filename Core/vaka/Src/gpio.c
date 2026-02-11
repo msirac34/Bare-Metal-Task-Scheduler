@@ -7,71 +7,56 @@
 
 #include "gpio.h"
 
-#define GPIOAEN			(1U<<0)
-#define GPIOCEN			(1U<<2)
-#define GPIODEN			(1U<<3)
+/* Clock Enable Macros */
+#define GPIOCEN    (1U << 2)
+#define GPIODEN    (1U << 3)
 
-#define LED_BS12		(1U<<12)  /*Bit Set Pin 12*/
-#define LED_BR12		(1U<<28) /*Bit Reset Pin 12*/
-#define BTN_PIN			(1U<<13)
-#define LED_PIN			(1U<<12)
+/* ================= LED FUNCTIONS ================= */
 
-void led_init(void)
+void GPIO_Init(void)
 {
-	/*Enable clock access to GPIOA*/
-	RCC->AHB1ENR |= GPIODEN;
+    /* Enable clock access to GPIOD */
+    RCC->AHB1ENR |= GPIODEN;
+    /* Enable clock access to GPIOC */
+    RCC->AHB1ENR |= GPIOCEN;
 
-	/*Set PA5 mode to output mode*/
-	GPIOD->MODER |=(1U<<24);
-	GPIOD->MODER &=~(1U<<25);
+    /* Set PD12–PD15 as output mode (01) */
+    GPIOD->MODER |=  (1U << 24);
+    GPIOD->MODER &= ~(1U << 25);
+
+    GPIOD->MODER |=  (1U << 26);
+    GPIOD->MODER &= ~(1U << 27);
+
+    GPIOD->MODER |=  (1U << 28);
+    GPIOD->MODER &= ~(1U << 29);
+
+    GPIOD->MODER |=  (1U << 30);
+    GPIOD->MODER &= ~(1U << 31);
+
+    /* Set PC13 as input (00) */
+    GPIOC->MODER &= ~(1U << 26);
+    GPIOC->MODER &= ~(1U << 27);
 }
 
-
-void led_on(void)
+void GPIO_LEDOn(uint16_t led_pin)
 {
-	/*Set PA5 high*/
-	GPIOD->BSRR |=LED_BS12;
+    GPIOD->BSRR = led_pin;
 }
 
-void led_off(void)
+void GPIO_LEDOff(uint16_t led_pin)
 {
-	/*Set PA5 high*/
-	GPIOD->BSRR |=LED_BR12;
-
+    GPIOD->BSRR = (led_pin << 16);
 }
 
-
-void led_toggle(void)
+void GPIO_LEDToggle(uint16_t led_pin)
 {
-	/*Toggle PA5*/
-	GPIOD->ODR ^= LED_PIN;
+    GPIOD->ODR ^= led_pin;
 }
 
-void button_init(void)
+/* ================= BUTTON FUNCTIONS ================= */
+
+bool GPIO_ButtonGetState(void)
 {
-	/*Enable clock access to PORTC*/
-	RCC->AHB1ENR |=GPIOCEN;
-
-	/*Set PC13 as an input pin*/
-	GPIOC->MODER &=~(1U<<26);
-	GPIOC->MODER &=~(1U<<27);
-
-}
-
-
-bool get_btn_state(void)
-{
-
-	/*Note : BTN is active low*/
-
-	/*Check if button is pressed*/
-	if(GPIOC->IDR & BTN_PIN)
-	{
-		return false;
-	}
-	else
-	{
-		return true;
-	}
-
+    /* Button is active low */
+    return ((GPIOC->IDR & (1U << 13)) == 0U);
 }

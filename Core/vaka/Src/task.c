@@ -6,11 +6,11 @@
  */
 
 #include "gpio.h"
+#include "iwdg.h"
 
 void Task_1Hz(void)
 {
-	led_init();
-    led_toggle();
+	GPIO_LEDToggle(GPIO_LED_GREEN);
 }
 
 void Task_5Hz(void)
@@ -23,10 +23,12 @@ void Task_10Hz(void)
 
 void Task_20Hz(void)
 {
+
 }
 
 void Task_50Hz(void)
 {
+	IWDG_Refresh();
 }
 
 void Task_100Hz(void)

@@ -1,0 +1,60 @@
+/*
+ * diagnostics.c
+ *
+ *  Created on: 11 Şub 2026
+ *      Author: M. Sirac
+ */
+
+#include "stm32f4xx.h"
+#include "diagnostics.h"
+
+static Diagnostics_t g_diagnostics;
+
+void Diagnostics_Init(void)
+{
+    g_diagnostics.reset_reason = DIAG_RESET_UNKNOWN;
+
+    if (RCC->CSR & RCC_CSR_PORRSTF)
+        g_diagnostics.reset_reason |= DIAG_RESET_POWER_ON;
+
+    if (RCC->CSR & RCC_CSR_PINRSTF)
+        g_diagnostics.reset_reason |= DIAG_RESET_PIN;
+
+    if (RCC->CSR & RCC_CSR_SFTRSTF)
+        g_diagnostics.reset_reason |= DIAG_RESET_SOFTWARE;
+
+    if (RCC->CSR & RCC_CSR_IWDGRSTF)
+        g_diagnostics.reset_reason |= DIAG_RESET_IWDG;
+
+    if (RCC->CSR & RCC_CSR_WWDGRSTF)
+        g_diagnostics.reset_reason |= DIAG_RESET_WWDG;
+
+    if (RCC->CSR & RCC_CSR_BORRSTF)
+        g_diagnostics.reset_reason |= DIAG_RESET_BROWN_OUT;
+
+    /* Clear reset flags */
+    RCC->CSR |= RCC_CSR_RMVF;
+
+    g_diagnostics.task_overrun_count = 0;
+    g_diagnostics.uptime_ms = 0;
+}
+
+void Diagnostics_UpdateUptime(uint32_t tick)
+{
+    g_diagnostics.uptime_ms = tick;
+}
+
+void Diagnostics_ReportTaskOverrun(void)
+{
+    g_diagnostics.task_overrun_count++;
+}
+
+Diagnostics_t* Diagnostics_Get(void)
+{
+    return &g_diagnostics;
+}
+
+void Diagnostics_ClearResetReason(void)
+{
+    g_diagnostics.reset_reason = DIAG_RESET_UNKNOWN;
+}
