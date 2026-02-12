@@ -36,6 +36,29 @@ void GPIO_Init(void)
     /* Set PC13 as input (00) */
     GPIOC->MODER &= ~(1U << 26);
     GPIOC->MODER &= ~(1U << 27);
+
+    // Enable GPIOA clock
+    RCC->AHB1ENR |= RCC_AHB1ENR_GPIOAEN;
+
+    // Configuring PA5, PA6, PA7 in alternate function mode
+    GPIOA->MODER |= (GPIO_MODER_MODER5_1 | GPIO_MODER_MODER6_1 | GPIO_MODER_MODER7_1);
+
+    // Select AF5 for SPI on PA5, PA6, PA7
+    GPIOA->AFR[0] |= (GPIO_AFRL_AFSEL5_2 | GPIO_AFRL_AFSEL5_0
+                     | GPIO_AFRL_AFSEL6_2 | GPIO_AFRL_AFSEL6_0
+                     | GPIO_AFRL_AFSEL7_2 | GPIO_AFRL_AFSEL7_0);
+
+    // Enable GPIOE clock
+    RCC->AHB1ENR |= RCC_AHB1ENR_GPIOEEN;
+
+    // Since PE3 is CS, it needs to be configured in Output Mode
+    GPIOE->MODER |= GPIO_MODER_MODER3_0;
+
+    GPIOA->OSPEEDR |= ( GPIO_OSPEEDER_OSPEEDR5_0 | GPIO_OSPEEDER_OSPEEDR6_0 |
+                        GPIO_OSPEEDER_OSPEEDR7_0);
+
+    GPIOA->PUPDR |= (GPIO_PUPDR_PUPD5_1 | GPIO_PUPDR_PUPD6_1 | GPIO_PUPDR_PUPD7_1);
+
 }
 
 void GPIO_LEDOn(uint16_t led_pin)

@@ -37,6 +37,12 @@ void Diagnostics_Init(void)
 
     g_diagnostics.task_overrun_count = 0;
     g_diagnostics.uptime_ms = 0;
+    g_diagnostics.temp_min = 1000.0f;
+    g_diagnostics.temp_max = -1000.0f;
+    g_diagnostics.temp_valid = 0;
+    g_diagnostics.temp_raw = 0;
+    g_diagnostics.temp_filtered = 0.0f;
+    g_diagnostics.temp_last_update_ms = 0;
 }
 
 void Diagnostics_UpdateUptime(uint32_t tick)

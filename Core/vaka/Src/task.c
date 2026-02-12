@@ -7,6 +7,7 @@
 
 #include "gpio.h"
 #include "iwdg.h"
+#include "temperature.h"
 
 void Task_1Hz(void)
 {
@@ -19,6 +20,7 @@ void Task_5Hz(void)
 
 void Task_10Hz(void)
 {
+	Temperature_Update();
 }
 
 void Task_20Hz(void)

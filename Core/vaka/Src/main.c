@@ -13,15 +13,21 @@
 #include "gpio.h"
 #include "adc_dma.h"
 
-extern uint16_t adc_raw_data[NUM_OF_CHANNELS];
+static void FPU_Enable(void)
+{
+    SCB->CPACR |= (0xF << 20);   // CP10 ve CP11 full access
+}
 
 int main(void)
 {
+	FPU_Enable();
 	GPIO_Init();
 	Diagnostics_Init();
     SysTick_Init();
     IWDG_Init();
-    adc_dma_init();
+    ADC_Init();
+    SPI_Init();
+
     while (1)
     {
         Scheduler_Run();

@@ -26,9 +26,18 @@ typedef enum
 /* System diagnostic structure */
 typedef struct
 {
+    /* System Core */
     uint32_t uptime_ms;
     uint32_t task_overrun_count;
     DiagResetReason_t reset_reason;
+
+    /* === Temperature Diagnostics === */
+    uint16_t temp_raw;
+    float    temp_filtered;
+    float    temp_min;
+    float    temp_max;
+    uint32_t temp_last_update_ms;
+    uint8_t  temp_valid;
 
 } Diagnostics_t;
 
