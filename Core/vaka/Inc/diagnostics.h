@@ -39,6 +39,26 @@ typedef struct
     uint32_t temp_last_update_ms;
     uint8_t  temp_valid;
 
+    /* === MEMS Diagnostics === */
+
+    uint32_t mems_update_count;
+
+    uint32_t mems_timeout_count;
+
+    uint32_t mems_error_count;
+
+    uint32_t mems_last_update_ms;
+
+    uint8_t  mems_valid;
+
+    int16_t mems_raw_x;
+    int16_t mems_raw_y;
+    int16_t mems_raw_z;
+
+    int16_t mems_filt_x;
+    int16_t mems_filt_y;
+    int16_t mems_filt_z;
+
 } Diagnostics_t;
 
 /* Public API */

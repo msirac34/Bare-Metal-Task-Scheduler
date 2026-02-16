@@ -43,6 +43,16 @@ void Diagnostics_Init(void)
     g_diagnostics.temp_raw = 0;
     g_diagnostics.temp_filtered = 0.0f;
     g_diagnostics.temp_last_update_ms = 0;
+
+    g_diagnostics.mems_update_count = 0;
+
+    g_diagnostics.mems_timeout_count = 0;
+
+    g_diagnostics.mems_error_count = 0;
+
+    g_diagnostics.mems_last_update_ms = 0;
+
+    g_diagnostics.mems_valid = 0;
 }
 
 void Diagnostics_UpdateUptime(uint32_t tick)

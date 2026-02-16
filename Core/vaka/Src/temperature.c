@@ -11,6 +11,8 @@
 #include "diagnostics.h"
 #include "systick.h"
 
+
+
 #define ADC_MAX    	 	4095.0f
 #define VREFINT			1.21f
 #define VREFINT_CAL_V   3.3f
@@ -26,7 +28,6 @@ static uint8_t temp_initialized = 0;
 void Temperature_Update(void)
 {
 	Diagnostics_t* diag = Diagnostics_Get();
-
     uint16_t raw_temp  = ADC_GetTempRaw();
     uint16_t raw_vref  = ADC_GetVrefRaw();
 
@@ -52,8 +53,7 @@ void Temperature_Update(void)
     }
     else
     {
-        temp_filtered = (EMA_ALPHA * temp) +
-                        ((1.0f - EMA_ALPHA) * temp_filtered);
+        temp_filtered = (EMA_ALPHA * temp) + ((1.0f - EMA_ALPHA) * temp_filtered);
     }
 
     /* Diagnostics update */

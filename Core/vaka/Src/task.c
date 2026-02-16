@@ -8,6 +8,7 @@
 #include "gpio.h"
 #include "iwdg.h"
 #include "temperature.h"
+#include "acceleration.h"
 
 void Task_1Hz(void)
 {
@@ -39,6 +40,7 @@ void Task_100Hz(void)
 
 void Task_200Hz(void)
 {
+	Acceleration_Update();
 }
 
 

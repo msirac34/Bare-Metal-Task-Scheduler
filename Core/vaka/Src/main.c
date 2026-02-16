@@ -1,5 +1,5 @@
 /*
- * task.c
+ * main.c
  *
  *  Created on: 11 Şub 2026
  *      Author: M. Sirac
@@ -12,6 +12,8 @@
 #include "diagnostics.h"
 #include "gpio.h"
 #include "adc_dma.h"
+#include "spi_dma.h"
+#include "lis3dsh.h"
 
 static void FPU_Enable(void)
 {
@@ -24,9 +26,12 @@ int main(void)
 	GPIO_Init();
 	Diagnostics_Init();
     SysTick_Init();
-    IWDG_Init();
     ADC_Init();
-    SPI_Init();
+    SPI_DMA_Init();
+    LIS3DSH_Init();
+    IWDG_Init();
+
+    SPI_DMA_Start();
 
     while (1)
     {
