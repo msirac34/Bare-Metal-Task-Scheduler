@@ -8,6 +8,10 @@
 #include "scheduler.h"
 #include "task.h"
 #include "systick.h"
+#include "timer.h"
+#include "diagnostics.h"
+
+#define LOOP_PERIOD_US 5000
 
 static uint32_t last_1Hz   = 0;
 static uint32_t last_5Hz   = 0;
@@ -19,7 +23,9 @@ static uint32_t last_200Hz = 0;
 
 void Scheduler_Run(void)
 {
+	Diagnostics_t* diag = Diagnostics_Get();
     uint32_t now = GetTick();
+    uint32_t start = Timer2_GetUs();
 
     if (now - last_1Hz >= 1000)
     {
@@ -62,6 +68,62 @@ void Scheduler_Run(void)
         last_200Hz = now;
         Task_200Hz();
     }
+
+    /* loop time calculation */
+
+    uint32_t end = Timer2_GetUs();
+
+    uint32_t loop_time = end - start;
+
+
+    diag->loop_time_us = loop_time;
+
+
+    diag->loop_count++;
+
+
+    /* min */
+
+    if(loop_time < diag->loop_time_min_us)
+    {
+
+        diag->loop_time_min_us = loop_time;
+
+    }
+
+
+    /* max */
+
+    if(loop_time > diag->loop_time_max_us)
+    {
+
+        diag->loop_time_max_us = loop_time;
+
+    }
+
+
+    /* avg */
+
+    diag->loop_time_avg_us = ((diag->loop_time_avg_us * (diag->loop_count - 1)) + loop_time) / diag->loop_count;
+
+
+
+    /* CPU load */
+
+    if(loop_time < LOOP_PERIOD_US)
+    {
+
+        diag->cpu_load_percent = (loop_time * 100) / LOOP_PERIOD_US;
+
+    }
+    else
+    {
+
+        diag->cpu_load_percent = 100;
+
+    }
+
 }
+
 
 

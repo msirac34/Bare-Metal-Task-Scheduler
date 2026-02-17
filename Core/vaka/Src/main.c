@@ -10,10 +10,13 @@
 #include "scheduler.h"
 #include "iwdg.h"
 #include "diagnostics.h"
-#include "gpio.h"
 #include "adc_dma.h"
 #include "spi_dma.h"
 #include "lis3dsh.h"
+#include "led.h"
+#include "alarm.h"
+#include "button.h"
+#include "timer.h"
 
 static void FPU_Enable(void)
 {
@@ -23,12 +26,14 @@ static void FPU_Enable(void)
 int main(void)
 {
 	FPU_Enable();
-	GPIO_Init();
 	Diagnostics_Init();
     SysTick_Init();
+    Timer2_Init();
     ADC_Init();
     SPI_DMA_Init();
     LIS3DSH_Init();
+    LED_Init();
+    Button_Init();
     IWDG_Init();
 
     SPI_DMA_Start();
@@ -38,3 +43,4 @@ int main(void)
         Scheduler_Run();
     }
 }
+

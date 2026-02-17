@@ -59,6 +59,17 @@ typedef struct
     int16_t mems_filt_y;
     int16_t mems_filt_z;
 
+    /* CPU Load Diagnostics */
+
+    uint32_t loop_count;
+
+    uint32_t loop_time_us;
+    uint32_t loop_time_min_us;
+    uint32_t loop_time_max_us;
+    uint32_t loop_time_avg_us;
+
+    uint8_t cpu_load_percent;
+
 } Diagnostics_t;
 
 /* Public API */

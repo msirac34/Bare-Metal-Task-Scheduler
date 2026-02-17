@@ -8,6 +8,7 @@
 #ifndef ACCELERATION_H_
 #define ACCELERATION_H_
 
+void Acceleration_Update(void);
 
 
 #endif /* ACCELERATION_H_ */

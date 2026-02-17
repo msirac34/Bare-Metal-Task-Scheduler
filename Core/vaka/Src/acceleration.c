@@ -10,6 +10,7 @@
 #include "spi_dma.h"
 #include "diagnostics.h"
 #include "systick.h"
+#include "alarm.h"
 
 #define FILTER_SIZE 8
 

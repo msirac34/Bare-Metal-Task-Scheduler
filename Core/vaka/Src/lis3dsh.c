@@ -53,7 +53,7 @@ void LIS3DSH_Init()
 {
 
 // CTRL_REG4
-// 100Hz, XYZ enable
+// 400Hz, XYZ enable
 
 SPI_Write(0x20,0x77);
 

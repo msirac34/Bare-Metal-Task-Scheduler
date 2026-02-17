@@ -8,7 +8,6 @@
 #include "mems.h"
 #include "spi_dma.h"
 #include "diagnostics.h"
-#include "gpio.h"
 
 //Register Definitions for LIS302DL
 #define LIS302DL_ADDR     (0x3B)

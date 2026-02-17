@@ -5,14 +5,14 @@
  *      Author: M. Sirac
  */
 
-#include "gpio.h"
 #include "iwdg.h"
 #include "temperature.h"
 #include "acceleration.h"
+#include "led.h"
 
 void Task_1Hz(void)
 {
-	GPIO_LEDToggle(GPIO_LED_GREEN);
+
 }
 
 void Task_5Hz(void)
@@ -26,7 +26,7 @@ void Task_10Hz(void)
 
 void Task_20Hz(void)
 {
-
+	LED_Task();
 }
 
 void Task_50Hz(void)

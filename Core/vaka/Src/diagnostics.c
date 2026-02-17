@@ -53,6 +53,14 @@ void Diagnostics_Init(void)
     g_diagnostics.mems_last_update_ms = 0;
 
     g_diagnostics.mems_valid = 0;
+
+    g_diagnostics.loop_count = 0;
+
+    g_diagnostics.loop_time_min_us = 0xFFFFFFFF;
+    g_diagnostics.loop_time_max_us = 0;
+    g_diagnostics.loop_time_avg_us = 0;
+
+    g_diagnostics.cpu_load_percent = 0;
 }
 
 void Diagnostics_UpdateUptime(uint32_t tick)
