@@ -9,6 +9,8 @@
 #define DIAGNOSTICS_H_
 
 #include <stdint.h>
+#include "performance.h"
+
 
 /* Reset reason bitmask */
 typedef enum
@@ -22,6 +24,7 @@ typedef enum
     DIAG_RESET_BROWN_OUT    = 0x20
 
 } DiagResetReason_t;
+
 
 /* System diagnostic structure */
 typedef struct
@@ -59,16 +62,33 @@ typedef struct
     int16_t mems_filt_y;
     int16_t mems_filt_z;
 
-    /* CPU Load Diagnostics */
+
+    /* loop stats */
+
+    uint32_t loop_time_us;
+
+    uint32_t loop_time_avg_us;
+
+    uint32_t loop_time_min_us;
+
+    uint32_t loop_time_max_us;
 
     uint32_t loop_count;
 
-    uint32_t loop_time_us;
-    uint32_t loop_time_min_us;
-    uint32_t loop_time_max_us;
-    uint32_t loop_time_avg_us;
+    uint32_t cpu_load_percent;
 
-    uint8_t cpu_load_percent;
+
+    /* task stats */
+
+    uint32_t task_time_max_us[PERF_TASK_COUNT];
+
+    uint32_t task_time_avg_us[PERF_TASK_COUNT];
+
+    /* task counters */
+    uint32_t task_run_count[PERF_TASK_COUNT];
+
+    /* deadline miss counters */
+    uint32_t task_deadline_miss[PERF_TASK_COUNT];
 
 } Diagnostics_t;
 

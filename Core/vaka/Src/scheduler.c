@@ -8,10 +8,12 @@
 #include "scheduler.h"
 #include "task.h"
 #include "systick.h"
-#include "timer.h"
-#include "diagnostics.h"
+#include "config.h"
 
-#define LOOP_PERIOD_US 5000
+#if PERF_ENABLE
+#include "performance.h"
+#endif
+
 
 static uint32_t last_1Hz   = 0;
 static uint32_t last_5Hz   = 0;
@@ -20,110 +22,137 @@ static uint32_t last_20Hz  = 0;
 static uint32_t last_50Hz  = 0;
 static uint32_t last_100Hz = 0;
 static uint32_t last_200Hz = 0;
+static uint32_t last_frame = 0;
 
 void Scheduler_Run(void)
 {
-	Diagnostics_t* diag = Diagnostics_Get();
     uint32_t now = GetTick();
-    uint32_t start = Timer2_GetUs();
 
-    if (now - last_1Hz >= 1000)
-    {
-        last_1Hz = now;
-        Task_1Hz();
-    }
+    if (now - last_frame >= 5)   // 5 ms frame
+       {
+           last_frame += 5;
+		#if PERF_LOOP_ENABLE
+           Perf_LoopStart();
+		#endif
 
-    if (now - last_5Hz >= 200)
-    {
-        last_5Hz = now;
-        Task_5Hz();
-    }
+           if (now - last_1Hz >= 1000)
+           {
+               last_1Hz += 1000;
 
-    if (now - last_10Hz >= 100)
-    {
-        last_10Hz = now;
-        Task_10Hz();
-    }
+       #if PERF_TASK_ENABLE
+               Perf_TaskStart(PERF_TASK_1HZ);
+       #endif
 
-    if (now - last_20Hz >= 50)
-    {
-        last_20Hz = now;
-        Task_20Hz();
-    }
+               Task_1Hz();
 
-    if (now - last_50Hz >= 20)
-    {
-        last_50Hz = now;
-        Task_50Hz();
-    }
-
-    if (now - last_100Hz >= 10)
-    {
-        last_100Hz = now;
-        Task_100Hz();
-    }
-
-    if (now - last_200Hz >= 5)
-    {
-        last_200Hz = now;
-        Task_200Hz();
-    }
-
-    /* loop time calculation */
-
-    uint32_t end = Timer2_GetUs();
-
-    uint32_t loop_time = end - start;
+       #if PERF_TASK_ENABLE
+               Perf_TaskEnd(PERF_TASK_1HZ);
+       #endif
+           }
 
 
-    diag->loop_time_us = loop_time;
+           if (now - last_5Hz >= 200)
+           {
+               last_5Hz += 200;
+
+       #if PERF_TASK_ENABLE
+               Perf_TaskStart(PERF_TASK_5HZ);
+       #endif
+
+               Task_5Hz();
+
+       #if PERF_TASK_ENABLE
+               Perf_TaskEnd(PERF_TASK_5HZ);
+       #endif
+           }
 
 
-    diag->loop_count++;
+           if (now - last_10Hz >= 100)
+           {
+               last_10Hz += 100;
+
+       #if PERF_TASK_ENABLE
+               Perf_TaskStart(PERF_TASK_10HZ);
+       #endif
+
+               Task_10Hz();
+
+       #if PERF_TASK_ENABLE
+               Perf_TaskEnd(PERF_TASK_10HZ);
+       #endif
+           }
 
 
-    /* min */
+           if (now - last_20Hz >= 50)
+           {
+               last_20Hz += 50;
 
-    if(loop_time < diag->loop_time_min_us)
-    {
+       #if PERF_TASK_ENABLE
+               Perf_TaskStart(PERF_TASK_20HZ);
+       #endif
 
-        diag->loop_time_min_us = loop_time;
+               Task_20Hz();
 
-    }
-
-
-    /* max */
-
-    if(loop_time > diag->loop_time_max_us)
-    {
-
-        diag->loop_time_max_us = loop_time;
-
-    }
+       #if PERF_TASK_ENABLE
+               Perf_TaskEnd(PERF_TASK_20HZ);
+       #endif
+           }
 
 
-    /* avg */
+           if (now - last_50Hz >= 20)
+           {
+               last_50Hz += 20;
 
-    diag->loop_time_avg_us = ((diag->loop_time_avg_us * (diag->loop_count - 1)) + loop_time) / diag->loop_count;
+       #if PERF_TASK_ENABLE
+               Perf_TaskStart(PERF_TASK_50HZ);
+       #endif
+
+               Task_50Hz();
+
+       #if PERF_TASK_ENABLE
+               Perf_TaskEnd(PERF_TASK_50HZ);
+       #endif
+           }
 
 
+           if (now - last_100Hz >= 10)
+           {
+               last_100Hz += 10;
 
-    /* CPU load */
+       #if PERF_TASK_ENABLE
+               Perf_TaskStart(PERF_TASK_100HZ);
+       #endif
 
-    if(loop_time < LOOP_PERIOD_US)
-    {
+               Task_100Hz();
 
-        diag->cpu_load_percent = (loop_time * 100) / LOOP_PERIOD_US;
+       #if PERF_TASK_ENABLE
+               Perf_TaskEnd(PERF_TASK_100HZ);
+       #endif
+           }
 
-    }
-    else
-    {
 
-        diag->cpu_load_percent = 100;
+           if (now - last_200Hz >= 5)
+           {
 
-    }
+               last_200Hz += 5;
+
+       #if PERF_TASK_ENABLE
+               Perf_TaskStart(PERF_TASK_200HZ);
+       #endif
+
+               Task_200Hz();
+
+       #if PERF_TASK_ENABLE
+               Perf_TaskEnd(PERF_TASK_200HZ);
+       #endif
+           }
+		#if PERF_LOOP_ENABLE
+           Perf_LoopEnd();
+		#endif
+       }
 
 }
+
 
 
 

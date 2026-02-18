@@ -17,6 +17,8 @@
 #include "alarm.h"
 #include "button.h"
 #include "timer.h"
+#include "performance.h"
+#include "config.h"
 
 static void FPU_Enable(void)
 {
@@ -25,10 +27,10 @@ static void FPU_Enable(void)
 
 int main(void)
 {
-	FPU_Enable();
-	Diagnostics_Init();
     SysTick_Init();
     Timer2_Init();
+	FPU_Enable();
+	Diagnostics_Init();
     ADC_Init();
     SPI_DMA_Init();
     LIS3DSH_Init();
@@ -40,7 +42,9 @@ int main(void)
 
     while (1)
     {
+
         Scheduler_Run();
+
     }
 }
 
