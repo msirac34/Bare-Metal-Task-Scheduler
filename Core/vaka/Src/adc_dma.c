@@ -7,7 +7,6 @@
 
 #include "adc_dma.h"
 
-#define ADC1EN			(1U<<8)
 #define CR1_SCAN		(1U<<8)
 #define CR2_DMA			(1U<<8)
 #define CR2_DDS			(1U<<9)
@@ -34,7 +33,7 @@ void ADC_Init(void)
 {
 	/************ADC Configuration**********/
 	/*Enable clock access to ADC*/
-	RCC->APB2ENR |= ADC1EN;
+	RCC->APB2ENR |= RCC_APB2ENR_ADC1EN;
 
 	/************ ENABLE TEMP SENSOR ************/
 	ADC->CCR |= ADC_CCR_TSVREFE;

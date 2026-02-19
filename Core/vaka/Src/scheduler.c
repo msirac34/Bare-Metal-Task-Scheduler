@@ -6,152 +6,228 @@
  */
 
 #include "scheduler.h"
-#include "task.h"
 #include "systick.h"
-#include "config.h"
+#include "diagnostics.h"
 
 #if PERF_ENABLE
 #include "performance.h"
 #endif
 
 
-static uint32_t last_1Hz   = 0;
-static uint32_t last_5Hz   = 0;
-static uint32_t last_10Hz  = 0;
-static uint32_t last_20Hz  = 0;
-static uint32_t last_50Hz  = 0;
-static uint32_t last_100Hz = 0;
-static uint32_t last_200Hz = 0;
-static uint32_t last_frame = 0;
+static task_t tasks[MAX_TASKS];
+
+static uint32_t task_count = 0;
+
+
+void Scheduler_Init(void)
+{
+
+    task_count = 0;
+
+}
+
+
+uint32_t Scheduler_GetTaskCount(void)
+{
+
+    return task_count;
+
+}
+
+
+int Scheduler_AddTask(task_callback_t cb, uint32_t period_ms)
+{
+
+    if(task_count >= MAX_TASKS)
+        return -1;
+
+
+    tasks[task_count].callback = cb;
+
+    tasks[task_count].period_ms = period_ms;
+
+    tasks[task_count].last_run = GetTick();
+
+    tasks[task_count].enabled = 1;
+
+    tasks[task_count].is_event = 0;
+
+    tasks[task_count].deadline_miss = 0;
+
+
+    return task_count++;
+
+}
+
+
+int Scheduler_AddEventTask(task_callback_t cb)
+{
+
+    if(task_count >= MAX_TASKS)
+        return -1;
+
+
+    tasks[task_count].callback = cb;
+
+    tasks[task_count].enabled = 1;
+
+    tasks[task_count].is_event = 1;
+
+    tasks[task_count].event_flag = 0;
+
+
+    return task_count++;
+
+}
+
+
+void Scheduler_EnableTask(int id)
+{
+
+    tasks[id].enabled = 1;
+
+}
+
+
+void Scheduler_DisableTask(int id)
+{
+
+    tasks[id].enabled = 0;
+
+}
+
+
+void Scheduler_TriggerEvent(int id)
+{
+
+    tasks[id].event_flag = 1;
+
+}
+
+
 
 void Scheduler_Run(void)
 {
+
     uint32_t now = GetTick();
 
-    if (now - last_frame >= 5)   // 5 ms frame
-       {
-           last_frame += 5;
-		#if PERF_LOOP_ENABLE
-           Perf_LoopStart();
-		#endif
+#if PERF_ENABLE
 
-           if (now - last_1Hz >= 1000)
-           {
-               last_1Hz += 1000;
+    Perf_LoopStart();
 
-       #if PERF_TASK_ENABLE
-               Perf_TaskStart(PERF_TASK_1HZ);
-       #endif
-
-               Task_1Hz();
-
-       #if PERF_TASK_ENABLE
-               Perf_TaskEnd(PERF_TASK_1HZ);
-       #endif
-           }
+#endif
 
 
-           if (now - last_5Hz >= 200)
-           {
-               last_5Hz += 200;
-
-       #if PERF_TASK_ENABLE
-               Perf_TaskStart(PERF_TASK_5HZ);
-       #endif
-
-               Task_5Hz();
-
-       #if PERF_TASK_ENABLE
-               Perf_TaskEnd(PERF_TASK_5HZ);
-       #endif
-           }
+    Diagnostics_UpdateUptime(now);
 
 
-           if (now - last_10Hz >= 100)
-           {
-               last_10Hz += 100;
 
-       #if PERF_TASK_ENABLE
-               Perf_TaskStart(PERF_TASK_10HZ);
-       #endif
-
-               Task_10Hz();
-
-       #if PERF_TASK_ENABLE
-               Perf_TaskEnd(PERF_TASK_10HZ);
-       #endif
-           }
+    for(uint32_t i = 0; i < task_count; i++)
+    {
 
 
-           if (now - last_20Hz >= 50)
-           {
-               last_20Hz += 50;
-
-       #if PERF_TASK_ENABLE
-               Perf_TaskStart(PERF_TASK_20HZ);
-       #endif
-
-               Task_20Hz();
-
-       #if PERF_TASK_ENABLE
-               Perf_TaskEnd(PERF_TASK_20HZ);
-       #endif
-           }
+        if(!tasks[i].enabled)
+            continue;
 
 
-           if (now - last_50Hz >= 20)
-           {
-               last_50Hz += 20;
 
-       #if PERF_TASK_ENABLE
-               Perf_TaskStart(PERF_TASK_50HZ);
-       #endif
+        if(tasks[i].is_event)
+        {
 
-               Task_50Hz();
+            if(tasks[i].event_flag)
+            {
 
-       #if PERF_TASK_ENABLE
-               Perf_TaskEnd(PERF_TASK_50HZ);
-       #endif
-           }
+                tasks[i].event_flag = 0;
 
 
-           if (now - last_100Hz >= 10)
-           {
-               last_100Hz += 10;
+#if PERF_ENABLE && PERF_TASK_ENABLE
 
-       #if PERF_TASK_ENABLE
-               Perf_TaskStart(PERF_TASK_100HZ);
-       #endif
+                Perf_TaskStart(i);
 
-               Task_100Hz();
-
-       #if PERF_TASK_ENABLE
-               Perf_TaskEnd(PERF_TASK_100HZ);
-       #endif
-           }
+#endif
 
 
-           if (now - last_200Hz >= 5)
-           {
+                tasks[i].callback();
 
-               last_200Hz += 5;
 
-       #if PERF_TASK_ENABLE
-               Perf_TaskStart(PERF_TASK_200HZ);
-       #endif
+#if PERF_ENABLE && PERF_TASK_ENABLE
 
-               Task_200Hz();
+                Perf_TaskEnd(i);
 
-       #if PERF_TASK_ENABLE
-               Perf_TaskEnd(PERF_TASK_200HZ);
-       #endif
-           }
-		#if PERF_LOOP_ENABLE
-           Perf_LoopEnd();
-		#endif
-       }
+#endif
+
+            }
+
+        }
+
+
+        else
+        {
+
+
+            if((uint32_t)(now - tasks[i].last_run)
+                >= tasks[i].period_ms)
+            {
+
+                uint32_t delay =
+                    now - tasks[i].last_run;
+
+
+
+                if(delay > tasks[i].period_ms)
+                {
+
+                    tasks[i].deadline_miss++;
+
+                    Diagnostics_Get()->task_deadline_miss[i]++;
+
+                }
+
+
+
+                tasks[i].last_run +=
+                    tasks[i].period_ms;
+
+
+
+#if PERF_ENABLE && PERF_TASK_ENABLE
+
+                Perf_TaskStart(i);
+
+#endif
+
+
+                tasks[i].callback();
+
+
+
+#if PERF_ENABLE && PERF_TASK_ENABLE
+
+                Perf_TaskEnd(i);
+
+#endif
+
+
+            }
+
+
+        }
+
+
+    }
+
+
+
+#if PERF_ENABLE
+
+    Perf_LoopEnd();
+
+#endif
+
 
 }
+
+
 
 
 

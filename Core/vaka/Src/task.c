@@ -9,6 +9,8 @@
 #include "temperature.h"
 #include "acceleration.h"
 #include "led.h"
+#include "alarm.h"
+
 
 void Task_1Hz(void)
 {
@@ -41,6 +43,13 @@ void Task_100Hz(void)
 void Task_200Hz(void)
 {
 	Acceleration_Update();
+}
+
+void Task_ButtonEvent(void)
+{
+
+    Alarm_Clear();
+
 }
 
 

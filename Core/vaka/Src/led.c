@@ -127,7 +127,8 @@ void LED_Task(void)
 
 
     float norm = sqrtf(x*x + y*y + z*z);
-
+    if(norm < 0.01f)
+    	return;
     x /= norm;
     y /= norm;
 

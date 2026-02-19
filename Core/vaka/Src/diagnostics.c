@@ -35,7 +35,6 @@ void Diagnostics_Init(void)
     /* Clear reset flags */
     RCC->CSR |= RCC_CSR_RMVF;
 
-    g_diagnostics.task_overrun_count = 0;
     g_diagnostics.uptime_ms = 0;
     g_diagnostics.temp_min = 1000.0f;
     g_diagnostics.temp_max = -1000.0f;
@@ -66,11 +65,6 @@ void Diagnostics_Init(void)
 void Diagnostics_UpdateUptime(uint32_t tick)
 {
     g_diagnostics.uptime_ms = tick;
-}
-
-void Diagnostics_ReportTaskOverrun(void)
-{
-    g_diagnostics.task_overrun_count++;
 }
 
 Diagnostics_t* Diagnostics_Get(void)

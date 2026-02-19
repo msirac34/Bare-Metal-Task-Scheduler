@@ -12,6 +12,8 @@
  * PERFORMANCE MEASUREMENT CONFIGURATION
  * ============================================================ */
 
+#define MAX_TASKS 					8
+
 /* Master switch */
 #define PERF_ENABLE                1
 
@@ -29,6 +31,18 @@
 
 /* Scheduler period */
 #define PERF_LOOP_PERIOD_US      5000
+
+#define PERF_TASK_COUNT 		MAX_TASKS
+
+//ACCELERATION FILTER
+
+#define FILTER_SIZE 8
+
+//TEMPERATURE FILTER
+
+#define EMA_ALPHA           0.1f
+
+
 
 
 #endif /* CONFIG_H_ */

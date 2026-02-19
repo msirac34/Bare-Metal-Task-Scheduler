@@ -18,14 +18,14 @@
 
 static uint8_t alarm_active = 0;
 
-void Alarm_Check(int16_t ax_raw, int16_t ay_raw, int16_t az_raw)
+void Alarm_Check(int16_t ax_filt, int16_t ay_filt, int16_t az_filt)
 {
 
     // raw → g conversion
 
-    float ax = ax_raw * LIS3DSH_SENSITIVITY;
-    float ay = ay_raw * LIS3DSH_SENSITIVITY;
-    float az = az_raw * LIS3DSH_SENSITIVITY;
+    float ax = ax_filt * LIS3DSH_SENSITIVITY;
+    float ay = ay_filt * LIS3DSH_SENSITIVITY;
+    float az = az_filt * LIS3DSH_SENSITIVITY;
 
 
     // total acceleration magnitude

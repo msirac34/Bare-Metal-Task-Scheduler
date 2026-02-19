@@ -12,6 +12,7 @@
 #include "performance.h"
 #include "timer.h"
 #include "diagnostics.h"
+#include "scheduler.h"
 
 
 /* ---------- LOOP BUFFER ---------- */
@@ -47,17 +48,6 @@ static uint32_t task_min[PERF_TASK_COUNT];
 static uint32_t task_max[PERF_TASK_COUNT];
 
 static uint32_t task_start[PERF_TASK_COUNT];
-
-
-
-/* ================================================= */
-/* INIT */
-/* ================================================= */
-
-void Perf_Init(void)
-{
-
-}
 
 
 /* ================================================= */
@@ -170,7 +160,7 @@ void Perf_LoopEnd(void)
 /* TASK START */
 /* ================================================= */
 
-void Perf_TaskStart(PerfTaskId_t id)
+void Perf_TaskStart(uint32_t id)
 {
 
     task_start[id] = Timer2_GetUs();
@@ -182,17 +172,17 @@ void Perf_TaskStart(PerfTaskId_t id)
 /* TASK END */
 /* ================================================= */
 
-void Perf_TaskEnd(PerfTaskId_t id)
+void Perf_TaskEnd(uint32_t id)
 {
 
     Diagnostics_t* diag = Diagnostics_Get();
 
     uint32_t time = Timer2_Elapsed(task_start[id]);
 
+    diag->task_run_count[id]++;
 
 
     uint32_t old = task_buffer[id][task_index[id]];
-
 
 
     task_buffer[id][task_index[id]] = time;

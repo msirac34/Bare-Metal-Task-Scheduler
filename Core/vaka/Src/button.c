@@ -6,7 +6,9 @@
  */
 
 #include "button.h"
-#include "alarm.h"
+#include "scheduler.h"
+
+extern int button_task_id;
 
 void Button_Init(void)
 {
@@ -37,10 +39,11 @@ void Button_Init(void)
 void EXTI0_IRQHandler(void)
 {
 
-    if(EXTI->PR & (1<<0))
+    if(EXTI->PR & EXTI_PR_PR0)
     {
-        Alarm_Clear();
-        EXTI->PR |= (1<<0);
-    }
 
+        Scheduler_TriggerEvent(button_task_id);
+
+        EXTI->PR = EXTI_PR_PR0;
+    }
 }

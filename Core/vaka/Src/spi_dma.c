@@ -13,6 +13,7 @@ volatile uint8_t mems_data_ready = 0;
 #define CS_LOW()   GPIOE->BSRR |= GPIO_BSRR_BR3;
 
 uint8_t tx_buffer[BUFFER_SIZE] = {0xE8,0,0,0,0,0};
+
 volatile uint8_t rx_buffer[BUFFER_SIZE];
 
 void SPI_DMA_Init(){

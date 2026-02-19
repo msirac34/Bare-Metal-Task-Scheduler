@@ -31,7 +31,6 @@ typedef struct
 {
     /* System Core */
     uint32_t uptime_ms;
-    uint32_t task_overrun_count;
     DiagResetReason_t reset_reason;
 
     /* === Temperature Diagnostics === */

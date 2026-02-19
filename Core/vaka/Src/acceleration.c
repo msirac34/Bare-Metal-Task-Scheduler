@@ -11,8 +11,8 @@
 #include "diagnostics.h"
 #include "systick.h"
 #include "alarm.h"
+#include "config.h"
 
-#define FILTER_SIZE 8
 
 /* raw values */
 static int16_t accel_x;
@@ -103,6 +103,11 @@ void Acceleration_Update(void)
         diag->mems_last_update_ms = GetTick();
         diag->mems_valid = 1;
         diag->mems_update_count++;
+        if((accel_x == 0 && accel_y == 0 && accel_z == 0) || (accel_x == 0xFF && accel_y == 0xFF && accel_z == 0xFF))
+        {
+        	diag->mems_error_count++;
+            diag->mems_valid = 0;
+        }
 
         ClearFlag();
 
@@ -112,7 +117,5 @@ void Acceleration_Update(void)
 
         diag->mems_valid = 0;
         diag->mems_timeout_count++;
-
     }
-
 }

@@ -10,7 +10,7 @@
 
 #include <stdint.h>
 
-void Alarm_Check(int16_t ax, int16_t ay, int16_t az);
+void Alarm_Check(int16_t ax_filt, int16_t ay_filt, int16_t az_filt);
 
 uint8_t Alarm_IsActive(void);
 

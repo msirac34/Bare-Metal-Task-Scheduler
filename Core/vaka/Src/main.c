@@ -20,6 +20,8 @@
 #include "performance.h"
 #include "config.h"
 
+int button_task_id;
+
 static void FPU_Enable(void)
 {
     SCB->CPACR |= (0xF << 20);   // CP10 ve CP11 full access
@@ -36,9 +38,23 @@ int main(void)
     LIS3DSH_Init();
     LED_Init();
     Button_Init();
-    IWDG_Init();
+
 
     SPI_DMA_Start();
+
+    Scheduler_Init();
+
+    button_task_id = Scheduler_AddEventTask(Task_ButtonEvent);
+
+    Scheduler_AddTask(Task_10Hz, 100);
+
+    Scheduler_AddTask(Task_20Hz, 50);
+
+    Scheduler_AddTask(Task_50Hz, 20);
+
+    Scheduler_AddTask(Task_200Hz, 5);
+
+    IWDG_Init();
 
     while (1)
     {
