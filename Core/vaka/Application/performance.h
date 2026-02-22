@@ -14,10 +14,17 @@
 
 #if PERF_ENABLE
 
+void Perf_Init(void);
+
 void Perf_LoopStart(void);
 
 void Perf_LoopEnd(void);
 
+void Perf_IdleStart(void);
+
+void Perf_IdleEnd(void);
+
+void Perf_UpdateCpuLoad(void);
 
 #if PERF_TASK_ENABLE
 

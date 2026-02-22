@@ -5,13 +5,16 @@
  *      Author: M. Sirac
  */
 
-#include "stm32f4xx.h"
 #include "diagnostics.h"
+
+#include "stm32f4xx.h"
 
 static Diagnostics_t g_diagnostics;
 
 void Diagnostics_Init(void)
 {
+    /* ================= RESET REASON ================= */
+
     g_diagnostics.reset_reason = DIAG_RESET_UNKNOWN;
 
     if (RCC->CSR & RCC_CSR_PORRSTF)
@@ -32,16 +35,30 @@ void Diagnostics_Init(void)
     if (RCC->CSR & RCC_CSR_BORRSTF)
         g_diagnostics.reset_reason |= DIAG_RESET_BROWN_OUT;
 
-    /* Clear reset flags */
     RCC->CSR |= RCC_CSR_RMVF;
 
+
+    /* ================= SYSTEM ================= */
+
     g_diagnostics.uptime_ms = 0;
-    g_diagnostics.temp_min = 1000.0f;
-    g_diagnostics.temp_max = -1000.0f;
-    g_diagnostics.temp_valid = 0;
+
+
+    /* ================= TEMPERATURE ================= */
+
     g_diagnostics.temp_raw = 0;
-    g_diagnostics.temp_filtered = 0.0f;
+
+    g_diagnostics.temp_filtered = 0;
+
+    g_diagnostics.temp_min = 32767;
+
+    g_diagnostics.temp_max = -32768;
+
     g_diagnostics.temp_last_update_ms = 0;
+
+    g_diagnostics.temp_valid = 0;
+
+
+    /* ================= MEMS ================= */
 
     g_diagnostics.mems_update_count = 0;
 
@@ -53,13 +70,57 @@ void Diagnostics_Init(void)
 
     g_diagnostics.mems_valid = 0;
 
-    g_diagnostics.loop_count = 0;
+    g_diagnostics.mems_raw_x = 0;
+    g_diagnostics.mems_raw_y = 0;
+    g_diagnostics.mems_raw_z = 0;
 
-    g_diagnostics.loop_time_min_us = 0xFFFFFFFF;
-    g_diagnostics.loop_time_max_us = 0;
+    g_diagnostics.mems_filt_x = 0;
+    g_diagnostics.mems_filt_y = 0;
+    g_diagnostics.mems_filt_z = 0;
+
+
+    /* ================= LOOP ================= */
+
+    g_diagnostics.loop_time_us = 0;
+
     g_diagnostics.loop_time_avg_us = 0;
 
+    g_diagnostics.loop_time_min_us = 0xFFFF;
+
+    g_diagnostics.loop_time_max_us = 0;
+
+    g_diagnostics.loop_count = 0;
+
     g_diagnostics.cpu_load_percent = 0;
+
+
+    /* ================= TASK ================= */
+
+    for(int i = 0; i < PERF_TASK_COUNT; i++)
+    {
+        g_diagnostics.task_time_max_us[i] = 0;
+
+        g_diagnostics.task_time_avg_us[i] = 0;
+
+        g_diagnostics.task_run_count[i] = 0;
+
+        g_diagnostics.task_deadline_miss[i] = 0;
+    }
+
+
+    /* ================= COMM ================= */
+
+    g_diagnostics.tx_packet_count = 0;
+
+    g_diagnostics.rx_packet_count = 0;
+
+    g_diagnostics.tx_byte_count = 0;
+
+    g_diagnostics.rx_byte_count = 0;
+
+    g_diagnostics.header_error_count = 0;
+
+    g_diagnostics.crc_error_count = 0;
 }
 
 void Diagnostics_UpdateUptime(uint32_t tick)

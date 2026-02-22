@@ -6,11 +6,12 @@
  */
 
 #include "temperature.h"
-#include "adc_dma.h"
+
 #include "stm32f4xx.h"
+#include "config.h"
 #include "diagnostics.h"
 #include "systick.h"
-#include "config.h"
+#include "adc_dma.h"
 
 
 
@@ -80,7 +81,7 @@ void Temperature_Update(void)
 
     diag->temp_raw = raw_temp;
 
-    diag->temp_filtered = temp_filtered;
+    diag->temp_filtered = (int16_t)(temp_filtered * 100.0f);
 
     diag->temp_last_update_ms = GetTick();
 
@@ -88,9 +89,9 @@ void Temperature_Update(void)
 
 
     if(temp_filtered < diag->temp_min)
-        diag->temp_min = temp_filtered;
+        diag->temp_min = (int16_t)(temp_filtered * 100.0f);
 
     if(temp_filtered > diag->temp_max)
-        diag->temp_max = temp_filtered;
+        diag->temp_max = (int16_t)(temp_filtered * 100.0f);
 }
 

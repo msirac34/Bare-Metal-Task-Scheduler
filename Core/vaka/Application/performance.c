@@ -13,6 +13,7 @@
 #include "timer.h"
 #include "diagnostics.h"
 #include "scheduler.h"
+#include "systick.h"
 
 
 /* ---------- LOOP BUFFER ---------- */
@@ -49,6 +50,8 @@ static uint32_t task_max[PERF_TASK_COUNT];
 
 static uint32_t task_start[PERF_TASK_COUNT];
 
+static uint16_t loop_time = 0;
+
 
 /* ================================================= */
 /* LOOP START */
@@ -56,9 +59,7 @@ static uint32_t task_start[PERF_TASK_COUNT];
 
 void Perf_LoopStart(void)
 {
-
     loop_start = Timer2_GetUs();
-
 }
 
 
@@ -71,13 +72,9 @@ void Perf_LoopEnd(void)
 
     Diagnostics_t* diag = Diagnostics_Get();
 
-    uint32_t loop_time = Timer2_Elapsed(loop_start);
-
-
     /* loop counter */
 
     diag->loop_count++;
-
 
     /* CPU LOAD */
 
@@ -85,7 +82,6 @@ void Perf_LoopEnd(void)
         diag->cpu_load_percent = (loop_time * 100) / PERF_LOOP_PERIOD_US;
     else
         diag->cpu_load_percent = 100;
-
 
 
     /* ---------- RING BUFFER ---------- */
@@ -104,12 +100,9 @@ void Perf_LoopEnd(void)
         count++;
 
 
-
     /* ---------- SUM ---------- */
 
     sum = sum - old + loop_time;
-
-
 
     /* ---------- MIN MAX ---------- */
 
@@ -118,7 +111,6 @@ void Perf_LoopEnd(void)
 
     if(loop_time > max_val)
         max_val = loop_time;
-
 
     /* recompute if overwritten */
 
@@ -135,14 +127,11 @@ void Perf_LoopEnd(void)
 
             if(v < min_val) min_val = v;
             if(v > max_val) max_val = v;
-
         }
-
     }
 
-
-
     /* ---------- SAVE ---------- */
+    loop_time = Timer2_Elapsed(loop_start);
 
     diag->loop_time_us = loop_time;
 
@@ -151,10 +140,7 @@ void Perf_LoopEnd(void)
     diag->loop_time_min_us = min_val;
 
     diag->loop_time_max_us = max_val;
-
 }
-
-
 
 /* ================================================= */
 /* TASK START */
@@ -166,7 +152,6 @@ void Perf_TaskStart(uint32_t id)
     task_start[id] = Timer2_GetUs();
 
 }
-
 
 /* ================================================= */
 /* TASK END */
@@ -199,11 +184,7 @@ void Perf_TaskEnd(uint32_t id)
     if(task_count[id] < PERF_TASK_BUFFER_SIZE)
         task_count[id]++;
 
-
-
     task_sum[id] = task_sum[id] - old + time;
-
-
 
     /* MIN MAX */
 
@@ -212,8 +193,6 @@ void Perf_TaskEnd(uint32_t id)
 
     if(time > task_max[id])
         task_max[id] = time;
-
-
 
     if(old == task_min[id] || old == task_max[id])
     {
@@ -245,8 +224,6 @@ void Perf_TaskEnd(uint32_t id)
         task_max[id];
 
 }
-
-
 
 #endif
 

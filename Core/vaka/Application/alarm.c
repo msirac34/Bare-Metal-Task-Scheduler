@@ -6,6 +6,7 @@
  */
 
 #include "alarm.h"
+
 #include <math.h>
 
 #define LIS3DSH_SENSITIVITY   0.00006f   // 0.06 mg/LSB → g

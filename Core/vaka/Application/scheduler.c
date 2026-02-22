@@ -6,8 +6,10 @@
  */
 
 #include "scheduler.h"
+
 #include "systick.h"
 #include "diagnostics.h"
+#include "task.h"
 
 #if PERF_ENABLE
 #include "performance.h"
@@ -23,6 +25,13 @@ void Scheduler_Init(void)
 {
 
     task_count = 0;
+    Scheduler_AddTask(Task_200Hz, 5);
+
+    Scheduler_AddTask(Task_50Hz, 20);
+
+    Scheduler_AddTask(Task_20Hz, 50);
+
+    Scheduler_AddTask(Task_10Hz, 100);
 
 }
 
@@ -46,7 +55,9 @@ int Scheduler_AddTask(task_callback_t cb, uint32_t period_ms)
 
     tasks[task_count].period_ms = period_ms;
 
-    tasks[task_count].last_run = GetTick();
+    tasks[task_count].last_run = 0;
+
+    tasks[task_count].next_run = period_ms;
 
     tasks[task_count].enabled = 1;
 
@@ -108,123 +119,64 @@ void Scheduler_TriggerEvent(int id)
 
 void Scheduler_Run(void)
 {
-
     uint32_t now = GetTick();
 
 #if PERF_ENABLE
-
     Perf_LoopStart();
-
 #endif
-
 
     Diagnostics_UpdateUptime(now);
 
-
-
     for(uint32_t i = 0; i < task_count; i++)
     {
-
-
         if(!tasks[i].enabled)
             continue;
 
-
-
-        if(tasks[i].is_event)
+        if(!tasks[i].is_event)
         {
-
-            if(tasks[i].event_flag)
+            if((int32_t)(now - tasks[i].next_run) >= 0)
             {
+                uint32_t expected = tasks[i].next_run;
+                uint32_t lateness = now - expected;
 
-                tasks[i].event_flag = 0;
-
-
-#if PERF_ENABLE && PERF_TASK_ENABLE
-
-                Perf_TaskStart(i);
-
-#endif
-
-
-                tasks[i].callback();
-
-
-#if PERF_ENABLE && PERF_TASK_ENABLE
-
-                Perf_TaskEnd(i);
-
-#endif
-
-            }
-
-        }
-
-
-        else
-        {
-
-
-            if((uint32_t)(now - tasks[i].last_run)
-                >= tasks[i].period_ms)
-            {
-
-                uint32_t delay =
-                    now - tasks[i].last_run;
-
-
-
-                if(delay > tasks[i].period_ms)
+                if(lateness > 0)
                 {
-
                     tasks[i].deadline_miss++;
-
                     Diagnostics_Get()->task_deadline_miss[i]++;
-
                 }
 
-
-
-                tasks[i].last_run +=
-                    tasks[i].period_ms;
-
-
+                while((int32_t)(now - tasks[i].next_run) >= 0)
+                {
+                    tasks[i].next_run += tasks[i].period_ms;
+                }
 
 #if PERF_ENABLE && PERF_TASK_ENABLE
-
                 Perf_TaskStart(i);
-
 #endif
-
 
                 tasks[i].callback();
 
-
-
 #if PERF_ENABLE && PERF_TASK_ENABLE
-
                 Perf_TaskEnd(i);
-
 #endif
-
-
             }
-
-
         }
-
-
+        else if(tasks[i].event_flag)
+        {
+            tasks[i].event_flag = 0;
+#if PERF_ENABLE && PERF_TASK_ENABLE
+                Perf_TaskStart(i);
+#endif
+            tasks[i].callback();
+#if PERF_ENABLE && PERF_TASK_ENABLE
+                Perf_TaskEnd(i);
+#endif
+        }
     }
 
-
-
 #if PERF_ENABLE
-
     Perf_LoopEnd();
-
 #endif
-
-
 }
 
 

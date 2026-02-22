@@ -21,7 +21,7 @@
 #define CR1_TCIE		(1U<<6)
 
 #define UART_BAUDRATE	115200
-#define CLK				16000000
+#define CLK				42000000
 
 #define DMA1EN			    (1U<<21)
 #define DMA_SCR_EN  		(1U<<0)
@@ -43,17 +43,15 @@
 #define HIFSR_TCIF5		(1U<<11)
 #define HIFSR_TCIF6		(1U<<21)
 
-static uint16_t compute_uart_bd(uint32_t periph_clk, uint32_t baudrate);
-static void uart_set_baudrate(uint32_t periph_clk, uint32_t baudrate);
+static uint16_t UART_Compute_Baudrate(uint32_t periph_clk, uint32_t baudrate);
+static void UART_Set_Baudrate(uint32_t periph_clk, uint32_t baudrate);
 
 char uart_data_buffer[UART_DATA_BUFF_SIZE];
 
 uint8_t g_rx_cmplt;
-uint8_t g_tx_cmplt;
+uint8_t g_tx_cmplt = 1;
 
-uint8_t g_uart_cmplt;
-
-void uart2_rx_tx_init(void)
+void UART_DMA_Init(void)
 {
 	/*************Configure UART GPIO pin********************/
 	/*1.Enable clock access to GPIOA*/
@@ -68,23 +66,28 @@ void uart2_rx_tx_init(void)
 	GPIOA->MODER |=	 (1U<<7);
 
 	/*4.Set PA2 alternate function function type to AF7(UART2_TX)*/
-	GPIOA->AFR[0] |= (1U<<8);
-	GPIOA->AFR[0] |= (1U<<9);
-	GPIOA->AFR[0] |= (1U<<10);
-	GPIOA->AFR[0] &= ~(1U<<11);
+	GPIOA->AFR[0] &= ~(0xF << 8);
+	GPIOA->AFR[0] |=  (7 << 8);
 
 	/*5.Set PA3 alternate function function type to AF7(UART2_TX)*/
-	GPIOA->AFR[0] |= (1U<<12);
-	GPIOA->AFR[0] |= (1U<<13);
-	GPIOA->AFR[0] |= (1U<<14);
-	GPIOA->AFR[0] &= ~(1U<<15);
+	GPIOA->AFR[0] &= ~(0xF << 12);
+	GPIOA->AFR[0] |=  (7 << 12);
+
+	// PA2 high speed
+	GPIOA->OSPEEDR |= (3 << (2*2));
+
+	// push-pull
+	GPIOA->OTYPER &= ~(1 << 2);
+
+	// no pull
+	GPIOA->PUPDR &= ~(3 << (2*2));
 	/*************Configure UART Module********************/
 
 	/*6. Enable clock access to UART2*/
 	RCC->APB1ENR |= UART2EN;
 
 	/*7. Set baudrate*/
-	uart_set_baudrate(CLK,UART_BAUDRATE);
+	UART_Set_Baudrate(CLK,UART_BAUDRATE);
 
 	/*8. Select to use DMA for TX and RX*/
 	USART2->CR3 = CR3_DMAT |CR3_DMAR;
@@ -95,29 +98,18 @@ void uart2_rx_tx_init(void)
 	/*10.Clear TC flag*/
 	 USART2->SR &=~SR_TC;
 
-	/*11.Enable TCIE*/
-	 USART2->CR1 |=CR1_TCIE;
-
 	/*12. Enable uart module*/
 	 USART2->CR1 |= CR1_UE;
 
-	 /*13.Enable USART2 interrupt in the NVIC*/
-	 NVIC_EnableIRQ(USART2_IRQn);
+	 /*Enable clock access to DMA*/
+	 RCC->AHB1ENR |=DMA1EN;
 
+	 /*Enable DMA Stream6 Interrupt in NVIC*/
+	 NVIC_EnableIRQ(DMA1_Stream6_IRQn);
 }
 
 
-void dma1_init(void)
-{
-   /*Enable clock access to DMA*/
-	RCC->AHB1ENR |=DMA1EN;
-
-	/*Enable DMA Stream6 Interrupt in NVIC*/
-	NVIC_EnableIRQ(DMA1_Stream6_IRQn);
-}
-
-
-void dma1_stream5_uart_rx_config(void)
+void UART_DMA_RX_Config(void)
 {
 	/*Disable DMA stream*/
 	DMA1_Stream5->CR &=~DMA_SCR_EN;
@@ -162,7 +154,7 @@ void dma1_stream5_uart_rx_config(void)
 
 }
 
-void dma1_stream6_uart_tx_config(uint32_t msg_to_snd, uint32_t msg_len)
+void UART_DMA_TX_Config(uint32_t msg_to_snd, uint32_t msg_len)
 {
 	/*Disable DMA stream*/
 	DMA1_Stream6->CR &=~DMA_SCR_EN;
@@ -202,15 +194,15 @@ void dma1_stream6_uart_tx_config(uint32_t msg_to_snd, uint32_t msg_len)
 
 }
 
-static uint16_t compute_uart_bd(uint32_t periph_clk, uint32_t baudrate)
+static uint16_t UART_Compute_Baudrate(uint32_t periph_clk, uint32_t baudrate)
 {
 	return ((periph_clk +( baudrate/2U ))/baudrate);
 }
 
 
-static void uart_set_baudrate(uint32_t periph_clk, uint32_t baudrate)
+static void UART_Set_Baudrate(uint32_t periph_clk, uint32_t baudrate)
 {
-	USART2->BRR  = compute_uart_bd(periph_clk,baudrate);
+	USART2->BRR  = UART_Compute_Baudrate(periph_clk,baudrate);
 }
 
 
@@ -233,15 +225,8 @@ void DMA1_Stream5_IRQHandler(void)
 
 		g_rx_cmplt = 1;
 
-
 		/*Clear the flag*/
 		DMA1->HIFCR |= HIFCR_CTCIF5;
 	}
 }
-void USART2_IRQHandler(void)
-{
-	g_uart_cmplt  = 1;
 
-	/*Clear TC interrupt flag*/
-	USART2->SR &=~SR_TC;
-}

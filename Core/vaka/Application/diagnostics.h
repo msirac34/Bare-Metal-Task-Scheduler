@@ -9,6 +9,7 @@
 #define DIAGNOSTICS_H_
 
 #include <stdint.h>
+
 #include "performance.h"
 
 
@@ -34,10 +35,10 @@ typedef struct
     DiagResetReason_t reset_reason;
 
     /* === Temperature Diagnostics === */
-    uint16_t temp_raw;
-    float    temp_filtered;
-    float    temp_min;
-    float    temp_max;
+    int16_t temp_raw;
+    int16_t    temp_filtered;
+    int16_t    temp_min;
+    int16_t    temp_max;
     uint32_t temp_last_update_ms;
     uint8_t  temp_valid;
 
@@ -64,24 +65,24 @@ typedef struct
 
     /* loop stats */
 
-    uint32_t loop_time_us;
+    uint16_t loop_time_us;
 
-    uint32_t loop_time_avg_us;
+    uint16_t loop_time_avg_us;
 
-    uint32_t loop_time_min_us;
+    uint16_t loop_time_min_us;
 
-    uint32_t loop_time_max_us;
+    uint16_t loop_time_max_us;
 
     uint32_t loop_count;
 
-    uint32_t cpu_load_percent;
+    uint16_t cpu_load_percent;
 
 
     /* task stats */
 
-    uint32_t task_time_max_us[PERF_TASK_COUNT];
+    uint16_t task_time_max_us[PERF_TASK_COUNT];
 
-    uint32_t task_time_avg_us[PERF_TASK_COUNT];
+    uint16_t task_time_avg_us[PERF_TASK_COUNT];
 
     /* task counters */
     uint32_t task_run_count[PERF_TASK_COUNT];
@@ -89,12 +90,18 @@ typedef struct
     /* deadline miss counters */
     uint32_t task_deadline_miss[PERF_TASK_COUNT];
 
+    uint32_t tx_packet_count;
+    uint32_t rx_packet_count;
+    uint32_t tx_byte_count;
+    uint32_t rx_byte_count;
+    uint32_t header_error_count;
+    uint32_t crc_error_count;
+
 } Diagnostics_t;
 
 /* Public API */
 void Diagnostics_Init(void);
 void Diagnostics_UpdateUptime(uint32_t tick);
-void Diagnostics_ReportTaskOverrun(void);
 
 Diagnostics_t* Diagnostics_Get(void);
 void Diagnostics_ClearResetReason(void);

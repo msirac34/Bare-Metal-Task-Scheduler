@@ -7,11 +7,12 @@
 
 
 #include "acceleration.h"
-#include "spi_dma.h"
-#include "diagnostics.h"
+
 #include "systick.h"
+#include "spi_dma.h"
 #include "alarm.h"
 #include "config.h"
+#include "diagnostics.h"
 
 
 /* raw values */

@@ -5,11 +5,14 @@
  *      Author: M. Sirac
  */
 
-#include "iwdg.h"
-#include "temperature.h"
+#include "task.h"
+
 #include "acceleration.h"
-#include "led.h"
+#include "iwdg.h"
 #include "alarm.h"
+#include "comm.h"
+#include "led.h"
+#include "temperature.h"
 
 
 void Task_1Hz(void)
@@ -34,10 +37,12 @@ void Task_20Hz(void)
 void Task_50Hz(void)
 {
 	IWDG_Refresh();
+	Comm_Task50Hz();
 }
 
 void Task_100Hz(void)
 {
+
 }
 
 void Task_200Hz(void)
@@ -47,9 +52,10 @@ void Task_200Hz(void)
 
 void Task_ButtonEvent(void)
 {
-
     Alarm_Clear();
-
 }
 
-
+void Task_AsyncHandler(void)
+{
+	Comm_AsyncHandler();
+}

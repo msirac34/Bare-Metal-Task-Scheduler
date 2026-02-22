@@ -5,11 +5,12 @@
  *      Author: M. Sirac
  */
 
-#include "stm32f4xx.h"
 #include "led.h"
+
+#include "stm32f4xx.h"
+#include <math.h>
 #include "alarm.h"
 #include "diagnostics.h"
-#include <math.h>
 
 #define MAX_PWM 1000
 

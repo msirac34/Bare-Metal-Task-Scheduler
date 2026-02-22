@@ -1,12 +1,56 @@
+# =========================
+# STM32 / Embedded
+# =========================
+
 Core/.metadata/
 **/Debug/
 **/Release/
 .build/
+
 *.o
 *.elf
 *.bin
 *.map
 *.log
+
 .settings/
 .cproject
 .project
+
+
+# =========================
+# C# / Visual Studio
+# =========================
+
+bin/
+obj/
+.vs/
+
+*.exe
+*.dll
+*.pdb
+*.cache
+*.user
+*.suo
+
+# Rider / VSCode optional
+.idea/
+.vscode/
+
+
+# =========================
+# Senin PC tool klasörün varsa
+# =========================
+
+Tool/
+Tools/
+PC_Tool/
+
+
+# =========================
+# OS junk
+# =========================
+
+.DS_Store
+Thumbs.db
+

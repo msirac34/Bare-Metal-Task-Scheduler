@@ -12,8 +12,8 @@
 #define CTRL_CLCKSRC    (1U << 2)
 #define CTRL_COUNTFLAG  (1U << 16)
 
-/* By default, the frequency of the MCU is 16MHz */
-#define ONE_MSEC_LOAD   16000
+/* By default, the frequency of the MCU is 168MHz */
+#define ONE_MSEC_LOAD   168000
 
 volatile uint32_t system_tick = 0;
 

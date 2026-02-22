@@ -16,5 +16,6 @@ void Task_50Hz(void);
 void Task_100Hz(void);
 void Task_200Hz(void);
 void Task_ButtonEvent(void);
+void Task_AsyncHandler(void);
 
 #endif

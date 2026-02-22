@@ -5,8 +5,9 @@
  *      Author: M. Sirac
  */
 
-#include "stm32f4xx.h"
 #include "timer.h"
+
+#include "stm32f4xx.h"
 
 void Timer2_Init(void)
 {
@@ -14,11 +15,11 @@ void Timer2_Init(void)
 
     TIM2->CR1 = 0;          // stop timer
 
-    TIM2->PSC = 16 - 1;     // prescaler
+    TIM2->PSC = 84 - 1;     // prescaler
     TIM2->ARR = 0xFFFFFFFF;
     TIM2->CNT = 0;
 
-    TIM2->EGR |= TIM_EGR_UG;  // <<< BU KRİTİK
+    TIM2->EGR |= TIM_EGR_UG;
 
     TIM2->CR1 |= TIM_CR1_CEN; // start
 }

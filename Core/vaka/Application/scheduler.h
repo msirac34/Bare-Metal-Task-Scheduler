@@ -21,6 +21,8 @@ typedef struct
 
     uint32_t last_run;
 
+    uint32_t next_run;
+
     uint8_t enabled;
 
     uint8_t is_event;

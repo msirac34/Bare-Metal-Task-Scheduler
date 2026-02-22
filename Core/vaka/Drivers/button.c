@@ -6,9 +6,11 @@
  */
 
 #include "button.h"
-#include "scheduler.h"
 
-extern int button_task_id;
+#include "scheduler.h"
+#include "task.h"
+
+static int button_task_id;
 
 void Button_Init(void)
 {
@@ -34,6 +36,7 @@ void Button_Init(void)
     /* NVIC enable */
     NVIC_EnableIRQ(EXTI0_IRQn);
 
+    button_task_id = Scheduler_AddEventTask(Task_ButtonEvent);
 }
 
 void EXTI0_IRQHandler(void)

@@ -5,8 +5,9 @@
  *      Author: M. Sirac
  */
 
-#include "stm32f4xx.h"
 #include "iwdg.h"
+
+#include "stm32f4xx.h"
 
 /* Key definitions */
 #define IWDG_KEY_ENABLE              0x0000CCCCU
