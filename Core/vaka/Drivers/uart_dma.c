@@ -228,5 +228,6 @@ void DMA1_Stream5_IRQHandler(void)
 		/*Clear the flag*/
 		DMA1->HIFCR |= HIFCR_CTCIF5;
 	}
+
 }
 

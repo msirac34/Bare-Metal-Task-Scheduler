@@ -25,13 +25,20 @@ void Scheduler_Init(void)
 {
 
     task_count = 0;
-    Scheduler_AddTask(Task_200Hz, 5);
 
-    Scheduler_AddTask(Task_50Hz, 20);
+    Scheduler_AddTask(Task_1Hz, 1000);
+
+    Scheduler_AddTask(Task_5Hz, 200);
+
+    Scheduler_AddTask(Task_10Hz, 100);
 
     Scheduler_AddTask(Task_20Hz, 50);
 
-    Scheduler_AddTask(Task_10Hz, 100);
+    Scheduler_AddTask(Task_50Hz, 20);
+
+    Scheduler_AddTask(Task_100Hz, 10);
+
+    Scheduler_AddTask(Task_200Hz, 5);
 
 }
 

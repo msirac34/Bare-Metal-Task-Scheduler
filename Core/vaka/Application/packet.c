@@ -60,13 +60,17 @@ uint16_t Packet_BuildVersion(uint8_t *buf)
     buf[idx++] = HEADER1;
     buf[idx++] = HEADER2;
     buf[idx++] = PACKET_TYPE_VERSION_RESP;
-    buf[idx++] = 4;
+    uint16_t data_start = idx + 1;
+    idx++;
 
     buf[idx++] = FW_MAJOR;
     buf[idx++] = FW_MINOR;
 
     buf[idx++] = BUILD_NUMBER & 0xFF;
     buf[idx++] = BUILD_NUMBER >> 8;
+
+    uint8_t data_len = idx - (data_start);
+    buf[3] = data_len;
 
     uint16_t crc = CRC16_Calc(&buf[2], 1 + 1 + 4);
 
@@ -87,7 +91,9 @@ uint16_t Packet_BuildCommDiag(uint8_t *buf)
     buf[idx++] = HEADER1;
     buf[idx++] = HEADER2;
     buf[idx++] = PACKET_TYPE_COMM_DIAG_RESP;
-    buf[idx++] = 24;
+
+    uint16_t data_start = idx + 1;
+    idx++;
 
     WriteU32(&buf[idx], diag->tx_packet_count); idx += 4;
     WriteU32(&buf[idx], diag->rx_packet_count); idx += 4;
@@ -95,6 +101,9 @@ uint16_t Packet_BuildCommDiag(uint8_t *buf)
     WriteU32(&buf[idx], diag->rx_byte_count);   idx += 4;
     WriteU32(&buf[idx], diag->header_error_count); idx += 4;
     WriteU32(&buf[idx], diag->crc_error_count); idx += 4;
+
+    uint8_t data_len = idx - (data_start);
+    buf[3] = data_len;
 
     uint16_t crc = CRC16_Calc(&buf[2], 1 + 1 + 24);
 
@@ -109,20 +118,48 @@ uint16_t Packet_BuildCommDiag(uint8_t *buf)
 uint16_t Packet_BuildMCUDiag(uint8_t *buf)
 {
     Diagnostics_t *diag = Diagnostics_Get();
-
     uint16_t idx = 0;
 
     buf[idx++] = HEADER1;
     buf[idx++] = HEADER2;
     buf[idx++] = PACKET_TYPE_MCU_DIAG_RESP;
 
-    uint8_t data_len = 6;
-    buf[idx++] = data_len;
+    uint16_t data_start = idx + 1; // data_len sonrası başlangıç
+    idx++; // data_len için yer ayır
 
-    WriteU32(&buf[idx], diag->uptime_ms); idx += 4;
-    buf[idx++] = diag->reset_reason;
+    /* --- Core --- */
+    WriteU32(&buf[idx], diag->uptime_ms);
+    idx += 4;
+
+    buf[idx++] = (uint8_t)diag->reset_reason;
     buf[idx++] = diag->cpu_load_percent;
 
+    /* --- Task Run Count --- */
+    for(uint8_t i = 0; i < 7; i++)
+    {
+        WriteU32(&buf[idx], diag->task_run_count[i]);
+        idx += 4;
+    }
+
+    /* --- Task Max Time --- */
+    for(uint8_t i = 0; i < 7; i++)
+    {
+        WriteU16(&buf[idx], diag->task_time_max_us[i]);
+        idx += 2;
+    }
+
+    /* --- Task Avg Time --- */
+    for(uint8_t i = 0; i < 7; i++)
+    {
+        WriteU16(&buf[idx], diag->task_time_avg_us[i]);
+        idx += 2;
+    }
+
+    /* --- Data Length hesapla --- */
+    uint8_t data_len = idx - (data_start);
+    buf[3] = data_len;
+
+    /* --- CRC --- */
     uint16_t crc = CRC16_Calc(&buf[2], 1 + 1 + data_len);
 
     buf[idx++] = crc & 0xFF;
@@ -141,8 +178,8 @@ uint16_t Packet_BuildTelemetry(uint8_t *buf, uint32_t telemetry_counter)
     buf[idx++] = HEADER2;
     buf[idx++] = PACKET_TYPE_TELEMETRY;
 
-    uint8_t data_len = 35;
-    buf[idx++] = data_len;
+    uint16_t data_start = idx + 1;
+            idx++;
 
     WriteU32(&buf[idx], diag->uptime_ms);
     idx += 4;
@@ -174,6 +211,9 @@ uint16_t Packet_BuildTelemetry(uint8_t *buf, uint32_t telemetry_counter)
     WriteU16(&buf[idx], diag->loop_time_max_us); idx += 2;
 
     WriteU16(&buf[idx], diag->cpu_load_percent); idx += 2;
+
+    uint8_t data_len = idx - (data_start);
+    buf[3] = data_len;
 
     uint16_t crc = CRC16_Calc(&buf[2], 1 + 1 + data_len);
 

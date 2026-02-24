@@ -11,7 +11,7 @@
 #include <stdint.h>
 #include "stm32f4xx.h"
 
-#define UART_DATA_BUFF_SIZE		5
+#define UART_DATA_BUFF_SIZE		6
 
 void UART_DMA_Init(void);
 void UART_DMA_RX_Config(void);

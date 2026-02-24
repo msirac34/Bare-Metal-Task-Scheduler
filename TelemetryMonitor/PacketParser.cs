@@ -39,12 +39,123 @@ namespace TelemetryMonitor
 
     }
 
+    public class VersionPacket
+    {
+        public byte major;
+        public byte minor;
+        public UInt16 build;
+    }
+
+    public class CommDiagPacket
+    {
+        public UInt32 tx_packet_count;
+        public UInt32 rx_packet_count;
+        public UInt32 tx_byte_count;
+        public UInt32 rx_byte_count;
+        public UInt32 header_error_count;
+        public UInt32 crc_error_count;
+    }
+    public class MCUDiagPacket
+    {
+        public UInt32 uptime;
+        public byte reset_reason;
+        public byte cpu_load;
+
+        public UInt32[] task_run_count = new UInt32[7];
+        public UInt16[] task_time_max_us = new UInt16[7];
+        public UInt16[] task_time_avg_us = new UInt16[7];
+    }
+
 
 
     public class PacketParser
     {
+        public static VersionPacket ParseVersion(byte[] data)
+        {
+            VersionPacket pkt = new VersionPacket();
 
-        public static TelemetryPacket Parse(byte[] data)
+            int idx = 4;
+
+            pkt.major = data[idx++];
+            pkt.minor = data[idx++];
+
+            pkt.build = BitConverter.ToUInt16(data, idx);
+
+            return pkt;
+        }
+
+        public static MCUDiagPacket ParseMCUDiag(byte[] data)
+        {
+            MCUDiagPacket pkt = new MCUDiagPacket();
+
+            int idx = 4;   // header + type + len sonrası
+
+            pkt.uptime = BitConverter.ToUInt32(data, idx);
+            idx += 4;
+
+            pkt.reset_reason = data[idx++];
+            pkt.cpu_load = data[idx++];
+
+            // --- Task Run Count ---
+            for (int i = 0; i < 7; i++)
+            {
+                pkt.task_run_count[i] =
+                    BitConverter.ToUInt32(data, idx);
+                idx += 4;
+            }
+
+            // --- Task Max Time ---
+            for (int i = 0; i < 7; i++)
+            {
+                pkt.task_time_max_us[i] =
+                    BitConverter.ToUInt16(data, idx);
+                idx += 2;
+            }
+
+            // --- Task Avg Time ---
+            for (int i = 0; i < 7; i++)
+            {
+                pkt.task_time_avg_us[i] =
+                    BitConverter.ToUInt16(data, idx);
+                idx += 2;
+            }
+
+            return pkt;
+        }
+
+        public static CommDiagPacket ParseCommDiag(byte[] data)
+        {
+            CommDiagPacket pkt = new CommDiagPacket();
+
+            int idx = 4;
+
+            pkt.tx_packet_count =
+                BitConverter.ToUInt32(data, idx);
+            idx += 4;
+
+            pkt.rx_packet_count =
+                BitConverter.ToUInt32(data, idx);
+            idx += 4;
+
+            pkt.tx_byte_count =
+                BitConverter.ToUInt32(data, idx);
+            idx += 4;
+
+            pkt.rx_byte_count =
+                BitConverter.ToUInt32(data, idx);
+            idx += 4;
+
+            pkt.header_error_count =
+                BitConverter.ToUInt32(data, idx);
+            idx += 4;
+
+            pkt.crc_error_count =
+                BitConverter.ToUInt32(data, idx);
+
+            return pkt;
+        }
+
+        public static TelemetryPacket ParseTelemetry(byte[] data)
         {
             TelemetryPacket pkt = new TelemetryPacket();
 

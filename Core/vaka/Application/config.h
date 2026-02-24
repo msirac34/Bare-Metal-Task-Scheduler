@@ -12,7 +12,7 @@
  * PERFORMANCE MEASUREMENT CONFIGURATION
  * ============================================================ */
 
-#define MAX_TASKS 					8
+#define MAX_TASKS 					16
 
 /* Master switch */
 #define PERF_ENABLE                1
@@ -24,7 +24,7 @@
 #define PERF_TASK_ENABLE          1
 
 /* Loop Buffer size */
-#define PERF_LOOP_BUFFER_SIZE     1000
+#define PERF_LOOP_BUFFER_SIZE     2000
 
 /* Task Buffer size */
 #define PERF_TASK_BUFFER_SIZE     50

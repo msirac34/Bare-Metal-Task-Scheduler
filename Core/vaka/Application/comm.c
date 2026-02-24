@@ -12,14 +12,14 @@
 #include "uart_dma.h"
 #include "packet.h"
 
-extern uint8_t uart_data_buffer[];
+extern uint8_t uart_data_buffer[6];
 extern uint8_t g_rx_cmplt;
 extern uint8_t g_tx_cmplt;
 
 static uint32_t telemetry_counter = 0;
 static uint8_t telemetry_buffer[256];
 
-static uint8_t tx_buffer[256];
+static uint8_t uart_tx_buffer[256];
 static uint8_t requested_type;
 static int async_task_id;
 
@@ -102,22 +102,23 @@ void Comm_AsyncHandler(void)
     switch(requested_type)
     {
         case PACKET_TYPE_VERSION_REQ:
-            len = Packet_BuildVersion(tx_buffer);
+            len = Packet_BuildVersion(uart_tx_buffer);
             break;
 
         case PACKET_TYPE_COMM_DIAG_REQ:
-            len = Packet_BuildCommDiag(tx_buffer);
+            len = Packet_BuildCommDiag(uart_tx_buffer);
             break;
 
         case PACKET_TYPE_MCU_DIAG_REQ:
-            len = Packet_BuildMCUDiag(tx_buffer);
+            len = Packet_BuildMCUDiag(uart_tx_buffer);
+            Diagnostics_ClearResetReason();
             break;
 
         default:
             return;
     }
-
-    UART_DMA_TX_Config((uint32_t)tx_buffer, len);
+    while(!g_tx_cmplt);
+    UART_DMA_TX_Config((uint32_t)uart_tx_buffer, len);
 
     diag->tx_packet_count++;
     diag->tx_byte_count += len;

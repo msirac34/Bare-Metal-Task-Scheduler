@@ -1,20 +1,358 @@
 ﻿<Window x:Class="TelemetryMonitor.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:TelemetryMonitor"
-        mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
+        xmlns:h="clr-namespace:HelixToolkit.Wpf;assembly=HelixToolkit.Wpf"
+        Title="Telemetry Monitor"
+        Height="600"
+        Width="1000">
+
     <Grid>
-        <TextBox x:Name="LogBox"
-             Margin="10"
-             FontFamily="Consolas"
-             FontSize="14"
-             IsReadOnly="True"
-             VerticalScrollBarVisibility="Auto"/>
+
+        <!-- 3 kolon oluştur -->
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="250"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="200"/>
+        </Grid.ColumnDefinitions>
+
+        <TabControl Grid.Column="0" Margin="5">
+
+            
+
+            <!-- PERFORMANCE -->
+            <TabItem Header="Version">
+                <StackPanel Margin="10">
+                    <TextBlock Text="Major Version:"/>
+                    <TextBlock x:Name="VersionMajorText" FontWeight="Bold"/>
+
+                    <TextBlock Text="Minor Version:" Margin="0 10 0 0"/>
+                    <TextBlock x:Name="VersionMinorText" FontWeight="Bold"/>
+
+                    <TextBlock Text="Build:" Margin="0 10 0 0"/>
+                    <TextBlock x:Name="VersionBuildText" FontWeight="Bold"/>
+
+                </StackPanel>
+            </TabItem>
+
+
+            <!-- MCU DIAGNOSTICS -->
+            <TabItem Header="Communication Diagnostics">
+                <StackPanel Margin="10">
+                    
+                    <TextBlock Text="TX Packet Count:"/>
+                    <TextBlock x:Name="TxPacketText"/>
+
+                    <TextBlock Text="RX Packet Count:" Margin="0 10 0 0"/>
+                    <TextBlock x:Name="RxPacketText"/>
+
+                    <TextBlock Text="TX Byte Count:" Margin="0 10 0 0"/>
+                    <TextBlock x:Name="TxByteText"/>
+
+                    <TextBlock Text="RX Byte Count:" Margin="0 10 0 0"/>
+                    <TextBlock x:Name="RxByteText"/>
+
+                    <TextBlock Text="Header Error Count:" Margin="0 10 0 0"/>
+                    <TextBlock x:Name="HeaderErrorText"/>
+
+                    <TextBlock Text="CRC Error Count:" Margin="0 10 0 0"/>
+                    <TextBlock x:Name="CrcErrorText"/>
+                    
+                </StackPanel>
+            </TabItem>
+
+            <TabItem Header="MCU Diagnostics">
+                <ScrollViewer>
+                    <StackPanel Margin="10">
+                    
+                        <TextBlock Text="Uptime [ms]:"/>
+                        <TextBlock x:Name="MCUUptimeText"/>
+
+                        <TextBlock Text="Reset Reason:" Margin="0 10 0 0"/>
+                        <TextBlock x:Name="MCUResetText"/>
+
+                        <TextBlock Text="CPU Load [%]:" Margin="0 10 0 0"/>
+                        <TextBlock x:Name="MCUCpuText"/>
+
+                        <Separator Margin="0 15"/>
+
+                        <TextBlock Text="TASK RUN COUNTS" FontWeight="Bold"/>
+
+                        <TextBlock x:Name="TaskRunCountTextBlock"/>
+
+                        <TextBlock Text="1 Hz:"/>
+                        <TextBlock x:Name="Task1HzCountText"/>
+
+                        <TextBlock Text="5 Hz:"/>
+                        <TextBlock x:Name="Task5HzCountText"/>
+
+                        <TextBlock Text="10 Hz:"/>
+                        <TextBlock x:Name="Task10HzCountText"/>
+
+                        <TextBlock Text="20 Hz:"/>
+                        <TextBlock x:Name="Task20HzCountText"/>
+
+                        <TextBlock Text="50 Hz:"/>
+                        <TextBlock x:Name="Task50HzCountText"/>
+
+                        <TextBlock Text="100 Hz:"/>
+                        <TextBlock x:Name="Task100HzCountText"/>
+
+                        <TextBlock Text="200 Hz:"/>
+                        <TextBlock x:Name="Task200HzCountText"/>
+
+                        <Separator Margin="0 15"/>
+
+                        <TextBlock Text="TASK MAX TIME [us]" FontWeight="Bold"/>
+
+                        <TextBlock x:Name="TaskMaxTextBlock"/>
+
+                        <TextBlock Text="1 Hz:"/>
+                        <TextBlock x:Name="Task1HzMaxText"/>
+
+                        <TextBlock Text="5 Hz:"/>
+                        <TextBlock x:Name="Task5HzMaxText"/>
+
+                        <TextBlock Text="10 Hz:"/>
+                        <TextBlock x:Name="Task10HzMaxText"/>
+
+                        <TextBlock Text="20 Hz:"/>
+                        <TextBlock x:Name="Task20HzMaxText"/>
+
+                        <TextBlock Text="50 Hz:"/>
+                        <TextBlock x:Name="Task50HzMaxText"/>
+
+                        <TextBlock Text="100 Hz:"/>
+                        <TextBlock x:Name="Task100HzMaxText"/>
+
+                        <TextBlock Text="200 Hz:"/>
+                        <TextBlock x:Name="Task200HzMaxText"/>
+
+                        <Separator Margin="0 15"/>
+
+                        <TextBlock Text="TASK AVG TIME [us]" FontWeight="Bold"/>
+
+                        <TextBlock x:Name="TaskAvgTextBlock"/>
+
+                        <TextBlock Text="1 Hz:"/>
+                        <TextBlock x:Name="Task1HzAvgText"/>
+
+                        <TextBlock Text="5 Hz:"/>
+                        <TextBlock x:Name="Task5HzAvgText"/>
+
+                        <TextBlock Text="10 Hz:"/>
+                        <TextBlock x:Name="Task10HzAvgText"/>
+
+                        <TextBlock Text="20 Hz:"/>
+                        <TextBlock x:Name="Task20HzAvgText"/>
+
+                        <TextBlock Text="50 Hz:"/>
+                        <TextBlock x:Name="Task50HzAvgText"/>
+
+                        <TextBlock Text="100 Hz:"/>
+                        <TextBlock x:Name="Task100HzAvgText"/>
+
+                        <TextBlock Text="200 Hz:"/>
+                        <TextBlock x:Name="Task200HzAvgText"/>
+
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- TELEMETRY -->
+            <TabItem Header="Telemetry">
+                <ScrollViewer>
+                    <StackPanel Margin="10">
+                        <!-- Sistem -->
+                        <TextBlock Text="Uptime [ms]:"/>
+                        <TextBlock x:Name="UptimeText"/>
+                        <TextBlock Text="Telemetry Counter:"/>
+                        <TextBlock x:Name="CounterText"/>
+                        <!-- İvme Ham -->
+                        <TextBlock Text="Accel X Raw:"/>
+                        <TextBlock x:Name="AccelXRawText"/>
+                        <TextBlock Text="Accel Y Raw:"/>
+                        <TextBlock x:Name="AccelYRawText"/>
+                        <TextBlock Text="Accel Z Raw:"/>
+                        <TextBlock x:Name="AccelZRawText"/>
+                        <!-- İvme Filtre -->
+                        <TextBlock Text="Accel X Filtered:"/>
+                        <TextBlock x:Name="AccelXFilteredText"/>
+                        <TextBlock Text="Accel Y Filtered:"/>
+                        <TextBlock x:Name="AccelYFilteredText"/>
+                        <TextBlock Text="Accel Z Filtered:"/>
+                        <TextBlock x:Name="AccelZFilteredText"/>
+                        <!-- Sıcaklık -->
+                        <TextBlock Text="MCU Temp Raw:"/>
+                        <TextBlock x:Name="TempRawText"/>
+                        <TextBlock Text="MCU Temp Filtered:"/>
+                        <TextBlock x:Name="TempFilteredText"/>
+                        <!-- Durum -->
+                        <TextBlock Text="Sensor Flags:"/>
+                        <TextBlock x:Name="SensorFlagsText"/>
+                        <TextBlock Text="DMA Flags:"/>
+                        <TextBlock x:Name="DMAFlagsText"/>
+                        <TextBlock Text="Scheduler Status:"/>
+                        <TextBlock x:Name="SchedulerText"/>
+                        <!-- Performans -->
+                        <TextBlock Text="Loop Time [ms]:"/>
+                        <TextBlock x:Name="LoopTimeText"/>
+                        <TextBlock Text="Loop Avg [ms]:"/>
+                        <TextBlock x:Name="LoopAvgText"/>
+                        <TextBlock Text="Loop Max [ms]:"/>
+                        <TextBlock x:Name="LoopMaxText"/>
+                        <TextBlock Text="CPU Load [%]:"/>
+                        <TextBlock x:Name="CpuText"/>
+
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+
+        </TabControl>
+
+        <h:HelixViewport3D Grid.Column="1"
+                   Background="SkyBlue"
+                   x:Name="view">
+
+            <!-- CAMERA -->
+            <h:HelixViewport3D.Camera>
+                <PerspectiveCamera Position="8 8 6"
+                           LookDirection="-8 -8 -6"
+                           UpDirection="0 0 1"
+                           FieldOfView="60"/>
+            </h:HelixViewport3D.Camera>
+
+            <h:SunLight/>
+
+            <h:CoordinateSystemVisual3D ArrowLengths="5">
+                <h:CoordinateSystemVisual3D.Transform>
+                    <TranslateTransform3D OffsetZ="1"/>
+                </h:CoordinateSystemVisual3D.Transform>
+            </h:CoordinateSystemVisual3D>
+
+            <!-- ACCEL VECTOR -->
+            <h:ArrowVisual3D x:Name="AccelArrow"
+    Point1="0 0 1"
+    Point2="0 0 3"
+    Diameter="0.3"
+    Fill="Yellow"/>
+
+            <h:GridLinesVisual3D
+    Width="10"
+    Length="10"
+    MajorDistance="1"
+    Thickness="0.02"/>
+
+            <h:BillboardTextVisual3D
+    Text="X"
+    Position="6 0 1"
+    Foreground="Red"/>
+
+            <h:BillboardTextVisual3D
+    Text="Y"
+    Position="0 6 1"
+    Foreground="Green"/>
+
+            <h:BillboardTextVisual3D
+    Text="Z"
+    Position="0 0 7"
+    Foreground="Blue"/>
+
+            <!-- UÇAK MODELİ -->
+            <ModelVisual3D x:Name="PlaneModel"/>
+        </h:HelixViewport3D>
+
+        <StackPanel Grid.Column="2"
+Background="#333"
+Margin="10">
+
+            <TextBlock Text="CONNECTION"
+Foreground="White"
+FontSize="16"
+FontWeight="Bold"
+Margin="0 0 0 10"/>
+
+            <Button Content="Connect"
+Click="ConnectButton_Click"
+Margin="0 5"/>
+
+            <Button Content="Disconnect"
+Click="DisconnectButton_Click"
+Margin="0 5"/>
+
+            <!-- LOGGING -->
+            <TextBlock Text="LOGGING"
+           Foreground="White"
+           FontSize="16"
+           FontWeight="Bold"
+           Margin="0 0 0 10"/>
+
+            <Button x:Name="StartLogButton"
+        Content="Start Logging"
+        Click="StartLogButton_Click"
+        Margin="0 5"/>
+
+            <Button x:Name="StopLogButton"
+        Content="Stop Logging"
+        Click="StopLogButton_Click"
+        Margin="0 5"/>
+
+            <TextBlock Text="Status:"
+           Foreground="White"
+           Margin="0 10 0 0"/>
+
+            <TextBlock x:Name="LogStatusText"
+           Foreground="Lime"
+           Text="Stopped"/>
+
+            <TextBlock Text="VIEW"
+           Foreground="White"
+           FontSize="16"
+           FontWeight="Bold"
+           Margin="0 20 0 10"/>
+
+            <ToggleButton x:Name="ToggleAircraft"
+              Content="Show Aircraft"
+              IsChecked="True"
+              Checked="ToggleAircraft_Checked"
+              Unchecked="ToggleAircraft_Checked"
+              Margin="0 5"/>
+
+            <ToggleButton x:Name="ToggleAccel"
+              Content="Show Accel Vector"
+              IsChecked="True"
+              Checked="ToggleAccel_Checked"
+              Unchecked="ToggleAccel_Checked"
+              Margin="0 5"/>
+
+
+            <!-- AYIRICI -->
+            <Separator Margin="0 20"/>
+
+
+            <!-- ASYNC REQUEST -->
+            <TextBlock Text="DIAGNOSTICS"
+           Foreground="White"
+           FontSize="16"
+           FontWeight="Bold"
+           Margin="0 0 0 10"/>
+
+
+            <Button Content="Get Version"
+        Click="VersionButton_Click"
+        Margin="0 5"/>
+
+
+            <Button Content="Comm Diagnostics"
+        Click="CommDiagButton_Click"
+        Margin="0 5"/>
+
+
+            <Button Content="MCU Diagnostics"
+        Click="MCUDiagButton_Click"
+        Margin="0 5"/>
+
+
+        </StackPanel>
     </Grid>
-
 </Window>
-    
-
