@@ -11,6 +11,7 @@
 #include "task.h"
 #include "uart_dma.h"
 #include "packet.h"
+#include "alarm.h"
 
 extern uint8_t uart_data_buffer[6];
 extern uint8_t g_rx_cmplt;
@@ -113,6 +114,9 @@ void Comm_AsyncHandler(void)
             len = Packet_BuildMCUDiag(uart_tx_buffer);
             Diagnostics_ClearResetReason();
             break;
+        case PACKET_TYPE_ALARM_CLEAR_REQ:
+			Alarm_Clear();
+			break;
 
         default:
             return;

@@ -8,6 +8,8 @@
 #ifndef ACCELERATION_H_
 #define ACCELERATION_H_
 
+#include <stdint.h>
+
 void Acceleration_Update(void);
 
 

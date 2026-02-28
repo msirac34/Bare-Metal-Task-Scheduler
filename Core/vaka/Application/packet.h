@@ -22,11 +22,13 @@
 #define PACKET_TYPE_MCU_DIAG_REQ    0x03
 #define PACKET_TYPE_MCU_DIAG_RESP   0x83
 
+#define PACKET_TYPE_ALARM_CLEAR_REQ   0x04
+
 #define PACKET_TYPE_TELEMETRY   0x10
 
 #define FW_MAJOR        1
 #define FW_MINOR        0
-#define BUILD_NUMBER    42
+#define BUILD_NUMBER    9
 
 uint16_t Packet_BuildVersion(uint8_t *buf);
 uint16_t Packet_BuildCommDiag(uint8_t *buf);

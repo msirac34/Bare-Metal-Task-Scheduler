@@ -9,6 +9,9 @@
 
 #include "stm32f4xx.h"
 
+#define DIAG_TEMP_MAX_INIT 32767
+#define DIAG_TEMP_MIN_INIT -32767
+
 static Diagnostics_t g_diagnostics;
 
 void Diagnostics_Init(void)
@@ -49,9 +52,9 @@ void Diagnostics_Init(void)
 
     g_diagnostics.temp_filtered = 0;
 
-    g_diagnostics.temp_min = 32767;
+    g_diagnostics.temp_min = DIAG_TEMP_MAX_INIT;
 
-    g_diagnostics.temp_max = -32768;
+    g_diagnostics.temp_max = DIAG_TEMP_MIN_INIT;
 
     g_diagnostics.temp_last_update_ms = 0;
 

@@ -1,11 +1,13 @@
 ﻿<Window x:Class="TelemetryMonitor.MainWindow"
+        
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:h="clr-namespace:HelixToolkit.Wpf;assembly=HelixToolkit.Wpf"
+        xmlns:lvc="clr-namespace:LiveChartsCore.SkiaSharpView.WPF;assembly=LiveChartsCore.SkiaSharpView.WPF"
+        
         Title="Telemetry Monitor"
         Height="600"
         Width="1000">
-
     <Grid>
 
         <!-- 3 kolon oluştur -->
@@ -51,12 +53,20 @@
                     <TextBlock Text="RX Byte Count:" Margin="0 10 0 0"/>
                     <TextBlock x:Name="RxByteText"/>
 
-                    <TextBlock Text="Header Error Count:" Margin="0 10 0 0"/>
+                    <TextBlock Text="MCU Header Error Count:" Margin="0 10 0 0"/>
                     <TextBlock x:Name="HeaderErrorText"/>
 
-                    <TextBlock Text="CRC Error Count:" Margin="0 10 0 0"/>
+                    <TextBlock Text="MCU CRC Error Count:" Margin="0 10 0 0"/>
                     <TextBlock x:Name="CrcErrorText"/>
+
+                    <TextBlock Text="UI Header Error Count:" Margin="0 10 0 0"/>
+                    <TextBlock x:Name="HeaderDropUiText"/>
+
+                    <TextBlock Text="UI CRC Error Count:" Margin="0 10 0 0"/>
+                    <TextBlock x:Name="CrcFailUiText"/>
+
                     
+
                 </StackPanel>
             </TabItem>
 
@@ -206,7 +216,163 @@
                     </StackPanel>
                 </ScrollViewer>
             </TabItem>
+            <TabItem Header="Graphs">
+                <Grid Margin="10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="2*"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="1.5*"/>
+                    </Grid.RowDefinitions>
 
+                    <Border Grid.Row="0" CornerRadius="10" Padding="10" Margin="0,0,0,10"
+        BorderBrush="#D0D0D0" BorderThickness="1" Background="White">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+
+                            <TextBlock Grid.Row="0"
+                   Text="Acceleration (Ax, Ay, Az) - Time"
+                   FontSize="12"
+                   FontWeight="SemiBold"
+                   Margin="2,0,0,8"/>
+
+                            <lvc:CartesianChart Grid.Row="1" x:Name="AccelChart"/>
+                        </Grid>
+                    </Border>
+
+                    <!-- 2) Orta: Anlık 3 blok (alt alta) -->
+                    <Border Grid.Row="1" CornerRadius="10" Padding="10" Margin="0,0,0,10"
+                BorderBrush="#D0D0D0" BorderThickness="1" Background="White">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <!-- AX -->
+                            <Grid Grid.Row="0" Margin="0,4">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="35"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="55"/>
+                                </Grid.ColumnDefinitions>
+
+                                <TextBlock Text="Ax" VerticalAlignment="Center" FontWeight="Bold"/>
+
+                                <!-- bar: sol negatif, sağ pozitif -->
+                                <Grid Grid.Column="1" Height="18" Margin="8,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="2"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <!-- negatif bölge -->
+                                    <Border Grid.Column="0" CornerRadius="4" Background="#F2F2F2"/>
+                                    <Border x:Name="AxNegFill" Grid.Column="0" CornerRadius="4"
+                                HorizontalAlignment="Right" Width="0"/>
+
+                                    <!-- orta çizgi -->
+                                    <Border Grid.Column="1" Background="#B0B0B0"/>
+
+                                    <!-- pozitif bölge -->
+                                    <Border Grid.Column="2" CornerRadius="4" Background="#F2F2F2"/>
+                                    <Border x:Name="AxPosFill" Grid.Column="2" CornerRadius="4"
+                                HorizontalAlignment="Left" Width="0"/>
+                                </Grid>
+
+                                <TextBlock x:Name="AxNowText" Grid.Column="2"
+                               VerticalAlignment="Center" TextAlignment="Right"/>
+                            </Grid>
+
+                            <!-- AY -->
+                            <Grid Grid.Row="1" Margin="0,4">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="35"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="55"/>
+                                </Grid.ColumnDefinitions>
+
+                                <TextBlock Text="Ay" VerticalAlignment="Center" FontWeight="Bold"/>
+
+                                <Grid Grid.Column="1" Height="18" Margin="8,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="2"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <Border Grid.Column="0" CornerRadius="4" Background="#F2F2F2"/>
+                                    <Border x:Name="AyNegFill" Grid.Column="0" CornerRadius="4"
+                                HorizontalAlignment="Right" Width="0"/>
+
+                                    <Border Grid.Column="1" Background="#B0B0B0"/>
+
+                                    <Border Grid.Column="2" CornerRadius="4" Background="#F2F2F2"/>
+                                    <Border x:Name="AyPosFill" Grid.Column="2" CornerRadius="4"
+                                HorizontalAlignment="Left" Width="0"/>
+                                </Grid>
+
+                                <TextBlock x:Name="AyNowText" Grid.Column="2"
+                               VerticalAlignment="Center" TextAlignment="Right"/>
+                            </Grid>
+
+                            <!-- AZ -->
+                            <Grid Grid.Row="2" Margin="0,4">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="35"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="55"/>
+                                </Grid.ColumnDefinitions>
+
+                                <TextBlock Text="Az" VerticalAlignment="Center" FontWeight="Bold"/>
+
+                                <Grid Grid.Column="1" Height="18" Margin="8,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="2"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <Border Grid.Column="0" CornerRadius="4" Background="#F2F2F2"/>
+                                    <Border x:Name="AzNegFill" Grid.Column="0" CornerRadius="4"
+                                HorizontalAlignment="Right" Width="0"/>
+
+                                    <Border Grid.Column="1" Background="#B0B0B0"/>
+
+                                    <Border Grid.Column="2" CornerRadius="4" Background="#F2F2F2"/>
+                                    <Border x:Name="AzPosFill" Grid.Column="2" CornerRadius="4"
+                                HorizontalAlignment="Left" Width="0"/>
+                                </Grid>
+
+                                <TextBlock x:Name="AzNowText" Grid.Column="2"
+                               VerticalAlignment="Center" TextAlignment="Right"/>
+                            </Grid>
+                        </Grid>
+                    </Border>
+
+                    <Border Grid.Row="2" CornerRadius="10" Padding="10"
+        BorderBrush="#D0D0D0" BorderThickness="1" Background="White">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+
+                            <TextBlock Grid.Row="0"
+                   Text="Acceleration Magnitude |a| - Time"
+                   FontSize="12"
+                   FontWeight="SemiBold"
+                   Margin="2,0,0,8"/>
+
+                            <lvc:CartesianChart Grid.Row="1" x:Name="AccelMagChart"/>
+                        </Grid>
+                    </Border>
+                </Grid>
+            </TabItem>
 
         </TabControl>
 
@@ -351,6 +517,8 @@ Margin="0 5"/>
             <Button Content="MCU Diagnostics"
         Click="MCUDiagButton_Click"
         Margin="0 5"/>
+
+            <Button Content="Alarm Clear" Click="AlarmClearButton_Click" Margin="0 5"/>
 
 
         </StackPanel>

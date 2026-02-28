@@ -25,22 +25,6 @@ void SysTick_Init(void)
     SysTick->CTRL = CTRL_CLCKSRC | CTRL_ENABLE | CTRL_TICKINT;
 }
 
-void SysTick_msDelay(uint32_t delay)
-{
-    SysTick->LOAD = ONE_MSEC_LOAD - 1;
-    SysTick->VAL  = 0;
-
-    SysTick->CTRL = CTRL_CLCKSRC;
-    SysTick->CTRL |= CTRL_ENABLE;
-
-    for (uint32_t i = 0; i < delay; i++)
-    {
-        while ((SysTick->CTRL & CTRL_COUNTFLAG) == 0) {}
-    }
-
-    SysTick->CTRL = 0;
-}
-
 void SysTick_Handler(void)
 {
     system_tick++;

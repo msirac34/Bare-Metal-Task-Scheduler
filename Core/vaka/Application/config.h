@@ -42,6 +42,10 @@
 
 #define EMA_ALPHA           0.1f
 
+//ADC DMA CHANNEL NUMBER
+
+#define NUM_OF_CHANNELS		8
+
 
 
 

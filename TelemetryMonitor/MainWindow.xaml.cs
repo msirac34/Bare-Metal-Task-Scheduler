@@ -1,19 +1,34 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.IO;
 using System.IO.Ports;
 using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Media.Media3D;
 using HelixToolkit.Wpf;
+using LiveChartsCore;
+using LiveChartsCore.Defaults;
+using LiveChartsCore.SkiaSharpView;
+using LiveChartsCore.SkiaSharpView.Painting;
+using SkiaSharp;
 
 namespace TelemetryMonitor
 {
     public partial class MainWindow : Window
     {
+        private const int CHART_WINDOW = 300;
+        private readonly ObservableCollection<ObservablePoint> _ax = new();
+        private readonly ObservableCollection<ObservablePoint> _ay = new();
+        private readonly ObservableCollection<ObservablePoint> _az = new();
+        private readonly ObservableCollection<ObservablePoint> _amag = new();
+        private long _xIndex = 0;
+
         private TelemetryPacket? latestPacket;
         private readonly object packetLock = new object();
+        private const double INSTANT_RANGE = 32768.0; // yorum
 
         private bool isLogging = false;
 
@@ -34,10 +49,76 @@ namespace TelemetryMonitor
 
         private Model3D planeOriginalModel = null!;
 
+        private long _crcFailCount = 0;
+        private long _headerDropCount = 0;
+
+
         public MainWindow()
         {
 
             InitializeComponent();
+
+            AxPosFill.Background = Brushes.RoyalBlue;
+            AxNegFill.Background = Brushes.RoyalBlue;
+            AyPosFill.Background = Brushes.OrangeRed;
+            AyNegFill.Background = Brushes.OrangeRed;
+            AzPosFill.Background = Brushes.SeaGreen;
+            AzNegFill.Background = Brushes.SeaGreen;
+
+            // Series
+            AccelChart.Series = new ISeries[]
+            {
+    new LineSeries<ObservablePoint> { Name="Ax", Values=_ax, GeometrySize=0 },
+    new LineSeries<ObservablePoint> { Name="Ay", Values=_ay, GeometrySize=0 },
+    new LineSeries<ObservablePoint> { Name="Az", Values=_az, GeometrySize=0 },
+            };
+
+            AccelMagChart.Series = new ISeries[]
+            {
+    new LineSeries<ObservablePoint> { Name="|a|", Values=_amag, GeometrySize=0}
+            };
+
+            // Axis font küçültme (rc sürümünde Axis.TextSize ile)
+            var xAxis1 = new Axis
+            {
+                LabelsPaint = new SolidColorPaint(SKColors.DimGray),
+                TextSize = 9
+            };
+            var yAxis1 = new Axis
+            {
+                LabelsPaint = new SolidColorPaint(SKColors.DimGray),
+                TextSize = 9
+            };
+
+            var xAxis2 = new Axis
+            {
+                LabelsPaint = new SolidColorPaint(SKColors.DimGray),
+                TextSize = 9
+            };
+            var yAxis2 = new Axis
+            {
+                LabelsPaint = new SolidColorPaint(SKColors.DimGray),
+                TextSize = 9
+            };
+
+            AccelChart.XAxes = new[] { xAxis1 };
+            AccelChart.YAxes = new[] { yAxis1 };
+            AccelMagChart.XAxes = new[] { xAxis2 };
+            AccelMagChart.YAxes = new[] { yAxis2 };
+
+            // zoom/pan kapat
+            AccelChart.ZoomMode = LiveChartsCore.Measure.ZoomAndPanMode.None;
+            AccelMagChart.ZoomMode = LiveChartsCore.Measure.ZoomAndPanMode.None;
+
+            // başlangıçta boş görünmesin
+            for (int i = 0; i < 50; i++)
+            {
+                _ax.Add(new ObservablePoint(i, 0));
+                _ay.Add(new ObservablePoint(i, 0));
+                _az.Add(new ObservablePoint(i, 0));
+                _amag.Add(new ObservablePoint(i, 0));
+                _xIndex = i + 1;
+            }
 
             ModelImporter importer = new ModelImporter();
 
@@ -65,7 +146,6 @@ namespace TelemetryMonitor
 
             planeGroup.Children.Add(
                 new ScaleTransform3D(0.01, 0.01, 0.01));
-
 
             PlaneModel.Transform =
                 planeGroup;
@@ -142,6 +222,11 @@ namespace TelemetryMonitor
         private void MCUDiagButton_Click(object sender, RoutedEventArgs e)
         {
             SendPacket(0x03);
+        }
+
+        private void AlarmClearButton_Click(object sender, RoutedEventArgs e)
+        {
+            SendPacket(0x04);
         }
 
 
@@ -226,7 +311,71 @@ namespace TelemetryMonitor
                 AccelArrow.Visible = false;
         }
 
-        private void UiTimer_Tick(object? sendersender, EventArgs e)
+        private void AppendSample(double ax, double ay, double az)
+        {
+            double amag = Math.Sqrt(ax * ax + ay * ay + az * az);
+
+            _ax.Add(new ObservablePoint(_xIndex, ax));
+            _ay.Add(new ObservablePoint(_xIndex, ay));
+            _az.Add(new ObservablePoint(_xIndex, az));
+            _amag.Add(new ObservablePoint(_xIndex, amag));
+            _xIndex++;
+
+            while (_ax.Count > CHART_WINDOW) _ax.RemoveAt(0);
+            while (_ay.Count > CHART_WINDOW) _ay.RemoveAt(0);
+            while (_az.Count > CHART_WINDOW) _az.RemoveAt(0);
+            while (_amag.Count > CHART_WINDOW) _amag.RemoveAt(0);
+        }
+
+        private void UpdateInstantBars(double ax, double ay, double az)
+        {
+            SetSignedBar(ax, AxNegFill, AxPosFill, AxNowText);
+            SetSignedBar(ay, AyNegFill, AyPosFill, AyNowText);
+            SetSignedBar(az, AzNegFill, AzPosFill, AzNowText);
+        }
+
+        private void SetSignedBar(double v, FrameworkElement negFill, FrameworkElement posFill, TextBlock text)
+        {
+            // -INSTANT_RANGE .. +INSTANT_RANGE aralığına sıkıştır
+            if (v > INSTANT_RANGE) v = INSTANT_RANGE;
+            if (v < -INSTANT_RANGE) v = -INSTANT_RANGE;
+
+            // orta çizginin bir tarafı yarım genişlik kadar
+            // (Grid.Column=0 veya 2'nin ActualWidth'ünü kullanacağız)
+            // Negatif/pozitif doldurma için: Width = ratio * halfWidth
+            double ratio = Math.Abs(v) / INSTANT_RANGE;
+
+            // Half width: parent Grid’in ilgili yarısının genişliği
+            // negFill ve posFill, kendi column’unda yer aldığı için ActualWidth'lerini ölçmek zor.
+            // Pratik çözüm: onların Parent’ı Grid ise, column genişliğini çek.
+            if (negFill.Parent is Grid g && g.ColumnDefinitions.Count >= 3)
+            {
+                // Column 0 ve 2 aynı (*) olduğundan ActualWidth’leri yakın olur
+                double halfWidth = g.ColumnDefinitions[0].ActualWidth;
+
+                double w = halfWidth * ratio;
+
+                if (v < 0)
+                {
+                    negFill.Width = w;
+                    posFill.Width = 0;
+                }
+                else if (v > 0)
+                {
+                    negFill.Width = 0;
+                    posFill.Width = w;
+                }
+                else
+                {
+                    negFill.Width = 0;
+                    posFill.Width = 0;
+                }
+            }
+
+            text.Text = v.ToString("F0");
+        }
+
+        private void UiTimer_Tick(object? sender, EventArgs e)
         {
             TelemetryPacket t;
 
@@ -244,6 +393,12 @@ namespace TelemetryMonitor
             double ay = t.mems_y_filt;
             double az = t.mems_z_filt;
 
+            // --- CHART UPDATE (UI thread) ---
+            AppendSample(ax, ay, az);
+
+            // 2) anlık blokları güncelle (offset ile)
+            UpdateInstantBars(ax, ay, az);
+
             double pitch = Math.Atan2(-ay, az) * 180 / Math.PI;
             double roll = Math.Atan2(ax, Math.Sqrt(ay * ay + az * az)) * 180 / Math.PI;
 
@@ -251,7 +406,7 @@ namespace TelemetryMonitor
             rotPitch.Angle = pitch;
             rotRoll.Angle = roll;
 
-            double scale = 4000;
+            double scale = 4000; // For UI purposes, scale the accel vector down to a reasonable length
 
             AccelArrow.Point2 =
                 new Point3D(ax / scale,
@@ -290,10 +445,10 @@ namespace TelemetryMonitor
 
             // Temp
             TempRawText.Text =
-                t.temp_raw.ToString();
+                (t.temp_raw).ToString();
 
             TempFilteredText.Text =
-                t.temp_filt.ToString("F2");
+                (t.temp_filt / 100.0).ToString("F2");
 
 
             // Flags
@@ -309,18 +464,21 @@ namespace TelemetryMonitor
 
             // Performance
             LoopTimeText.Text =
-                t.loop_time.ToString();
+                (t.loop_time / 1000.0).ToString("F2");
 
             LoopAvgText.Text =
-                t.loop_avg.ToString();
+                (t.loop_avg / 1000.0).ToString("F2");
 
             LoopMaxText.Text =
-                t.loop_max.ToString();
+                (t.loop_max / 1000.0).ToString("F2");
 
 
             // CPU
             CpuText.Text =
-                "%" + t.cpu_load.ToString("F1");
+                "%" + (t.cpu_load/100.0).ToString("F2");
+
+            CrcFailUiText.Text = _crcFailCount.ToString();
+            HeaderDropUiText.Text = _headerDropCount.ToString();
         }
 
         private void ParseBuffer()
@@ -332,6 +490,7 @@ namespace TelemetryMonitor
                 if (rxBuffer[0] != 0xAA || rxBuffer[1] != 0x55)
                 {
                     rxBuffer.RemoveAt(0);
+                    _headerDropCount++;
                     continue;
                 }
 
@@ -355,7 +514,10 @@ namespace TelemetryMonitor
                 UInt16 calc_crc = CRC16.Calculate(pkt, 2, len + 2);
 
                 if (received_crc != calc_crc)
+                {
+                    _crcFailCount++;
                     continue;
+                }
 
                 TelemetryPacket? t = null;
 
@@ -404,7 +566,7 @@ namespace TelemetryMonitor
                     {
                         MCUUptimeText.Text = m.uptime.ToString();
                         MCUResetText.Text = m.reset_reason.ToString();
-                        MCUCpuText.Text = m.cpu_load.ToString();
+                        MCUCpuText.Text = "%" + (m.cpu_load / 100.0).ToString("F2");
 
                         Task1HzCountText.Text = m.task_run_count[0].ToString();
                         Task5HzCountText.Text = m.task_run_count[1].ToString();
@@ -434,7 +596,7 @@ namespace TelemetryMonitor
 
                 if (isLogging)
                 {
-                    if (t == null) return;
+                    if (t == null) continue;
                     logFile.WriteLine(
 
                 DateTime.Now.ToString("HH:mm:ss.fff") + "," +

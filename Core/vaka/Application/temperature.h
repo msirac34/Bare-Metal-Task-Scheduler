@@ -8,7 +8,8 @@
 #ifndef TEMPERATURE_H_
 #define TEMPERATURE_H_
 
-#include <stdio.h>
+#include <stdint.h>
+
 void Temperature_Update(void);
 
 #endif /* TEMPERATURE_H_ */

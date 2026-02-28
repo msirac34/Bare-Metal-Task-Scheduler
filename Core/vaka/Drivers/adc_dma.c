@@ -6,6 +6,7 @@
  */
 
 #include "adc_dma.h"
+#include "config.h"
 
 #define CR1_SCAN		(1U<<8)
 #define CR2_DMA			(1U<<8)
@@ -27,7 +28,9 @@
 #define ADC_CHANNEL_VREF     17
 
 
-uint16_t adc_raw_data[NUM_OF_CHANNELS];
+volatile uint16_t adc_raw_data[NUM_OF_CHANNELS];
+
+#include "stm32f4xx.h"
 
 void ADC_Init(void)
 {
@@ -107,7 +110,7 @@ uint16_t ADC_GetTempRaw(void)
 
     for(int i = 0; i < NUM_OF_CHANNELS; i += 2)
     {
-        sum += adc_raw_data[i];   // çift index = TEMP
+        sum += adc_raw_data[i];
     }
 
     return (uint16_t)(sum / (NUM_OF_CHANNELS / 2));
@@ -119,7 +122,7 @@ uint16_t ADC_GetVrefRaw(void)
 
     for(int i = 1; i < NUM_OF_CHANNELS; i += 2)
     {
-        sum += adc_raw_data[i];   // çift index = TEMP
+        sum += adc_raw_data[i];
     }
 
     return (uint16_t)(sum / (NUM_OF_CHANNELS / 2));

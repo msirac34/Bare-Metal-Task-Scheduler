@@ -79,9 +79,9 @@ void Perf_LoopEnd(void)
     /* CPU LOAD */
 
     if(loop_time < PERF_LOOP_PERIOD_US)
-        diag->cpu_load_percent = (loop_time * 100) / PERF_LOOP_PERIOD_US;
+        diag->cpu_load_percent = (loop_time * 10000) / PERF_LOOP_PERIOD_US;
     else
-        diag->cpu_load_percent = 100;
+        diag->cpu_load_percent = 10000;
 
 
     /* ---------- RING BUFFER ---------- */

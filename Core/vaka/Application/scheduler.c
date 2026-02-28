@@ -15,6 +15,13 @@
 #include "performance.h"
 #endif
 
+#define TASK_1HZ_PERIOD 	1000
+#define TASK_5HZ_PERIOD 	200
+#define TASK_10HZ_PERIOD 	100
+#define TASK_20HZ_PERIOD 	50
+#define TASK_50HZ_PERIOD	20
+#define TASK_100HZ_PERIOD 	10
+#define TASK_200HZ_PERIOD 	5
 
 static task_t tasks[MAX_TASKS];
 
@@ -26,19 +33,19 @@ void Scheduler_Init(void)
 
     task_count = 0;
 
-    Scheduler_AddTask(Task_1Hz, 1000);
+    Scheduler_AddTask(Task_1Hz, TASK_1HZ_PERIOD);
 
-    Scheduler_AddTask(Task_5Hz, 200);
+    Scheduler_AddTask(Task_5Hz, TASK_5HZ_PERIOD);
 
-    Scheduler_AddTask(Task_10Hz, 100);
+    Scheduler_AddTask(Task_10Hz, TASK_10HZ_PERIOD);
 
-    Scheduler_AddTask(Task_20Hz, 50);
+    Scheduler_AddTask(Task_20Hz, TASK_20HZ_PERIOD);
 
-    Scheduler_AddTask(Task_50Hz, 20);
+    Scheduler_AddTask(Task_50Hz, TASK_50HZ_PERIOD);
 
-    Scheduler_AddTask(Task_100Hz, 10);
+    Scheduler_AddTask(Task_100Hz, TASK_100HZ_PERIOD);
 
-    Scheduler_AddTask(Task_200Hz, 5);
+    Scheduler_AddTask(Task_200Hz, TASK_200HZ_PERIOD);
 
 }
 
