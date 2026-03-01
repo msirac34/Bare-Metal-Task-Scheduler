@@ -1,15 +1,31 @@
-/*
- * lis3dsh.h
+/**
+ * @file lis3dsh.h
+ * @brief LIS3DSH accelerometer minimal configuration driver.
  *
- *  Created on: 16 Şub 2026
- *      Author: M. Sirac
+ * Initializes LIS3DSH registers for desired ODR/axes and FIFO mode.
+ *
+ * @author M. Sirac
+ * @date 16 Feb 2026
  */
 
 #ifndef LIS3DSH_H_
 #define LIS3DSH_H_
 
-#include "stm32f4xx.h"
+#ifdef __cplusplus
+extern "C" {
+#endif
 
-void LIS3DSH_Init();
+/**
+ * @brief Initialize LIS3DSH configuration registers.
+ *
+ * This function writes control registers over SPI.
+ *
+ * @pre SPI1 peripheral and PE3 (CS) GPIO must be initialized before calling.
+ */
+void LIS3DSH_Init(void);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif /* LIS3DSH_H_ */

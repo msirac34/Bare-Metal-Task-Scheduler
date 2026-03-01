@@ -1,97 +1,111 @@
-/*
- * temperature.c
+/**
+ * @file temperature.c
+ * @brief Internal temperature estimation and filtering.
  *
- *  Created on: 12 Şub 2026
- *      Author: M. Sirac
+ * Computes temperature from:
+ * - ADC temperature sensor channel (Vsense)
+ * - ADC Vrefint channel (to estimate actual Vref)
+ *
+ * Temperature equation (typical STM32 internal sensor model):
+ *   Temp(C) = ((Vsense - V25) / AvgSlope) + 25
+ *
+ * Filter:
+ * - Exponential moving average (EMA) using EMA_ALPHA (from config.h)
+ *
+ * Diagnostics:
+ * - temp_filtered is stored as x100 (centi-degrees C) int16_t.
+ *
+ * @author M. Sirac
+ * @date 12 Feb 2026
  */
 
 #include "temperature.h"
+#include "systick.h"
 
-#include "stm32f4xx.h"
 #include "config.h"
 #include "diagnostics.h"
-#include "systick.h"
 #include "adc_dma.h"
 
+/* ADC constants */
+#define ADC_MAX_COUNTS      (4095.0f)
 
+/* STM32 internal reference voltage (typical) */
+#define VREFINT_V           (1.21f)
 
-#define ADC_MAX    	 	4095.0f
-#define VREFINT			1.21f
-#define VREFINT_CAL_V   3.3f
+/* STM32 internal temperature sensor calibration constants (typical) */
+#define V25_V               (0.76f)
+#define AVG_SLOPE_V_PER_C   (0.0025f)
 
-#define V25            	0.76f
-#define AVG_SLOPE      	0.0025f
-#define TEMP_MIN		-40
-#define TEMP_MAX		125
+/* Valid temperature window */
+#define TEMP_MIN_C          (-40.0f)
+#define TEMP_MAX_C          (125.0f)
+
+/* Diagnostics scaling */
+#define TEMP_SCALE_X100     (100.0f)
 
 static float temp_filtered = 0.0f;
-static uint8_t temp_initialized = 0;
+static uint8_t temp_initialized = 0U;
+static uint8_t temp_minmax_initialized = 0U;
 
 void Temperature_Update(void)
 {
     Diagnostics_t* diag = Diagnostics_Get();
 
-    uint16_t raw_temp = ADC_GetTempRaw();
-    uint16_t raw_vref = ADC_GetVrefRaw();
+    const uint16_t raw_temp = ADC_GetTempRaw();
+    const uint16_t raw_vref = ADC_GetVrefRaw();
 
-    if(raw_vref == 0)
+    if (raw_vref == 0U)
     {
-        diag->temp_valid = 0;
+        diag->temp_valid = 0U;
         return;
     }
 
-    float vref =
-    (VREFINT * ADC_MAX)
-    /
-    raw_vref;
+    /* Estimate actual Vref using Vrefint */
+    const float vref = (VREFINT_V * ADC_MAX_COUNTS) / (float)raw_vref;
 
-    float vsense =
-    (vref * raw_temp)
-    /
-    ADC_MAX;
+    /* Compute Vsense from raw_temp */
+    const float vsense = (vref * (float)raw_temp) / ADC_MAX_COUNTS;
 
-    float temp =
-    ((vsense - V25)
-    /
-    AVG_SLOPE)
-    +
-    25.0f;
+    /* Convert to temperature (°C) */
+    const float temp_c = ((vsense - V25_V) / AVG_SLOPE_V_PER_C) + 25.0f;
 
-
-    if(temp < TEMP_MIN || temp > TEMP_MAX)
+    /* Sanity check */
+    if ((temp_c < TEMP_MIN_C) || (temp_c > TEMP_MAX_C))
     {
-        diag->temp_valid = 0;
+        diag->temp_valid = 0U;
         return;
     }
 
-
-    if(!temp_initialized)
+    /* EMA filter */
+    if (temp_initialized == 0U)
     {
-        temp_filtered = temp;
-        temp_initialized = 1;
+        temp_filtered = temp_c;
+        temp_initialized = 1U;
     }
     else
     {
-        temp_filtered =
-        (EMA_ALPHA * temp)
-        +
-        ((1.0f - EMA_ALPHA) * temp_filtered);
+        temp_filtered = (EMA_ALPHA * temp_c) + ((1.0f - EMA_ALPHA) * temp_filtered);
     }
-
 
     diag->temp_raw = raw_temp;
 
-    diag->temp_filtered = (int16_t)(temp_filtered * 100.0f);
+    /* Store as x100 (centi-degrees C) */
+    const int16_t temp_x100 = (int16_t)(temp_filtered * TEMP_SCALE_X100);
+    diag->temp_filtered = temp_x100;
 
     diag->temp_last_update_ms = GetTick();
+    diag->temp_valid = 1U;
 
-    diag->temp_valid = 1;
-
-
-    if(temp_filtered < diag->temp_min)
-        diag->temp_min = (int16_t)(temp_filtered * 100.0f);
-
-    if(temp_filtered > diag->temp_max)
-        diag->temp_max = (int16_t)(temp_filtered * 100.0f);
+    /* Update min/max */
+    if (temp_minmax_initialized == 0U)
+    {
+        diag->temp_min = temp_x100;
+        diag->temp_max = temp_x100;
+        temp_minmax_initialized = 1U;
+    }
+    else
+    {
+        if (temp_x100 < diag->temp_min) { diag->temp_min = temp_x100; }
+        if (temp_x100 > diag->temp_max) { diag->temp_max = temp_x100; }
+    }
 }
-

@@ -1,55 +1,54 @@
-/*
- * spi_dma.h
+/**
+ * @file spi_dma.h
+ * @brief SPI1 + DMA2 circular MEMS readout driver.
  *
- *  Created on: 12 Şub 2026
- *      Author: M. Sirac
+ * The driver performs circular SPI transfers using DMA:
+ * - RX DMA writes incoming bytes to a fixed-size buffer.
+ * - TX DMA continuously sends a command frame (e.g., read-out register address + dummy bytes).
+ * - DMA RX Transfer Complete interrupt sets a data-ready flag.
+ *
+ * The application should poll SPI_DMA_IsDataReady(), read SPI_DMA_GetRxBuffer(),
+ * then call SPI_DMA_ClearDataReady().
+ *
+ * @author M. Sirac
+ * @date 12 Feb 2026
  */
 
 #ifndef SPI_DMA_H_
 #define SPI_DMA_H_
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 #include <stdint.h>
-#include "stm32f4xx.h"
 
-/* ============================
-   Global Flags
-   ============================ */
+/** @brief Size of one MEMS SPI frame in bytes. */
+#define SPI_DMA_FRAME_SIZE   (6U)
 
-extern volatile uint8_t mems_data_ready;
-
-
-/* ============================
-   Function Prototypes
-   ============================ */
-
-/**
- * @brief SPI1 and DMA initialization
- */
 void SPI_DMA_Init(void);
-
-
-/**
- * @brief Start SPI DMA circular transfer
- */
 void SPI_DMA_Start(void);
 
+uint8_t SPI_DMA_IsDataReady(void);
+void SPI_DMA_ClearDataReady(void);
 
 /**
- * @brief Check if new MEMS data is ready
+ * @brief Get pointer to latest RX buffer.
+ * @return Pointer to a buffer of size SPI_DMA_FRAME_SIZE.
  */
-uint8_t DMA_Data_Ready(void);
+const uint8_t* SPI_DMA_GetRxBuffer(void);
 
+uint8_t SPI_DMA_IsBusy(void);
 
 /**
- * @brief Clear data ready flag
+ * @brief Return 1 if a DMA/SPI error was detected.
+ *
+ * @note Optional. If not used, it can always return 0.
  */
-void ClearFlag(void);
+uint8_t SPI_DMA_HasError(void);
 
-
-/**
- * @brief Get pointer to DMA RX buffer
- */
-uint8_t* SPI_DMA_GetBuffer(void);
-
+#ifdef __cplusplus
+}
+#endif
 
 #endif /* SPI_DMA_H_ */

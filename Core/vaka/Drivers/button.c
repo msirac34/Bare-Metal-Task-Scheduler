@@ -1,37 +1,44 @@
-/*
- * button.c
+/**
+ * @file button.c
+ * @brief External interrupt button driver (PA0 / EXTI0).
  *
- *  Created on: 17 Şub 2026
- *      Author: M. Sirac
+ * Hardware:
+ * - Button input: PA0
+ * - EXTI line: EXTI0
+ *
+ * On EXTI0 IRQ, this module triggers a scheduler event task (Task_ButtonEvent).
+ *
+ * @author M. Sirac
+ * @date 17 Feb 2026
  */
 
 #include "button.h"
 
+#include "stm32f4xx.h"
 #include "scheduler.h"
 #include "task.h"
 
-static int button_task_id;
+static volatile int button_task_id;
 
 void Button_Init(void)
 {
-
     /* GPIOA clock enable */
-    RCC->AHB1ENR |= (1<<0);
+    RCC->AHB1ENR |= RCC_AHB1ENR_GPIOAEN;
 
     /* SYSCFG clock enable */
-    RCC->APB2ENR |= (1<<14);
+    RCC->APB2ENR |= RCC_APB2ENR_SYSCFGEN;
 
     /* PA0 input */
-    GPIOA->MODER &= ~(3<<0);
+    GPIOA->MODER &= ~(GPIO_MODER_MODER0_Msk);
 
-    /* EXTI0 select PA0 */
-    SYSCFG->EXTICR[0] &= ~(0xF<<0);
+    /* EXTI0 select PA0 (EXTICR1 line0 = 0000 -> Port A) */
+    SYSCFG->EXTICR[0] &= ~(SYSCFG_EXTICR1_EXTI0_Msk);
 
-    /* Interrupt mask */
-    EXTI->IMR |= (1<<0);
+    /* Interrupt mask for EXTI0 */
+    EXTI->IMR |= EXTI_IMR_MR0;
 
-    /* Rising edge */
-    EXTI->RTSR |= (1<<0);
+    /* Rising edge trigger */
+    EXTI->RTSR |= EXTI_RTSR_TR0;
 
     /* NVIC enable */
     NVIC_EnableIRQ(EXTI0_IRQn);
@@ -41,12 +48,11 @@ void Button_Init(void)
 
 void EXTI0_IRQHandler(void)
 {
-
-    if(EXTI->PR & EXTI_PR_PR0)
+    if (EXTI->PR & EXTI_PR_PR0)
     {
+        Scheduler_TriggerEvent((int)button_task_id);
 
-        Scheduler_TriggerEvent(button_task_id);
-
+        /* Clear pending */
         EXTI->PR = EXTI_PR_PR0;
     }
 }

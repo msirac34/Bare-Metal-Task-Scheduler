@@ -1,19 +1,35 @@
-/*
- * iwdg.h
+/**
+ * @file iwdg.h
+ * @brief Independent Watchdog (IWDG) driver.
  *
- *  Created on: 11 Şub 2026
- *      Author: M. Sirac
+ * Provides init and refresh API for STM32F4 IWDG.
+ *
+ * @author M. Sirac
+ * @date 11 Feb 2026
  */
 
+#ifndef IWDG_H_
+#define IWDG_H_
 
-#ifndef __IWDG_H__
-#define __IWDG_H__
+#ifdef __cplusplus
+extern "C" {
+#endif
 
-#include <stdint.h>
-#include "stm32f4xx.h"
-
-
+/**
+ * @brief Initialize IWDG and start watchdog.
+ *
+ * @note Timeout depends on LSI frequency and selected prescaler/reload values.
+ *       Call IWDG_Refresh() periodically before timeout expires.
+ */
 void IWDG_Init(void);
+
+/**
+ * @brief Refresh (kick) the watchdog counter.
+ */
 void IWDG_Refresh(void);
 
+#ifdef __cplusplus
+}
 #endif
+
+#endif /* IWDG_H_ */

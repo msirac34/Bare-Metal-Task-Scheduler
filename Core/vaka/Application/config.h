@@ -1,52 +1,82 @@
-/*
- * config.h
+/**
+ * @file config.h
+ * @brief Project-wide compile-time configuration macros.
  *
- *  Created on: 18 Şub 2026
- *      Author: M. Sirac
+ * This file centralizes tunable parameters to avoid magic numbers in the codebase.
+ * It includes scheduler sizing, performance instrumentation, and filter settings.
+ *
+ * @author M. Sirac
+ * @date 18 Feb 2026
  */
 
 #ifndef CONFIG_H_
 #define CONFIG_H_
 
 /* ============================================================
+ * SCHEDULER CONFIGURATION
+ * ============================================================ */
+
+/** Maximum number of tasks (periodic + event) supported by the scheduler. */
+#define MAX_TASKS                 16U
+
+/* ============================================================
  * PERFORMANCE MEASUREMENT CONFIGURATION
  * ============================================================ */
 
-#define MAX_TASKS 					16
+/** Master switch for performance instrumentation. */
+#define PERF_ENABLE               1U
 
-/* Master switch */
-#define PERF_ENABLE                1
+/** Enable loop timing (Scheduler_Run cycle time and statistics). */
+#define PERF_LOOP_ENABLE          1U
 
-/* Loop measurement */
-#define PERF_LOOP_ENABLE          1
+/** Enable per-task timing (task execution time measurement). */
+#define PERF_TASK_ENABLE          1U
 
-/* Task measurement */
-#define PERF_TASK_ENABLE          1
+/** Enable N-sample min/max recomputation for loop statistics (higher overhead). */
+#define PERF_LOOP_MINMAX_ENABLE   1U
 
-/* Loop Buffer size */
-#define PERF_LOOP_BUFFER_SIZE     2000
+/** Enable N-sample min/max recomputation for task statistics (higher overhead). */
+#define PERF_TASK_MINMAX_ENABLE   1U
 
-/* Task Buffer size */
-#define PERF_TASK_BUFFER_SIZE     50
+/** Loop ring buffer size (number of samples). */
+#define PERF_LOOP_BUFFER_SIZE     2000U
 
-/* Scheduler period */
-#define PERF_LOOP_PERIOD_US      5000
+/** Task ring buffer size per task (number of samples). */
+#define PERF_TASK_BUFFER_SIZE     50U
 
-#define PERF_TASK_COUNT 		MAX_TASKS
+/** Scheduler frame budget in microseconds (200 Hz => 5000 us). */
+#define PERF_FRAME_PERIOD_US      5000U
 
-//ACCELERATION FILTER
+/**
+ * Number of tasks tracked in diagnostics/performance arrays.
+ * Typically equals MAX_TASKS, but can be set smaller to reduce telemetry size.
+ */
+#define PERF_TASK_COUNT           MAX_TASKS
 
-#define FILTER_SIZE 8
+/* ============================================================
+ * FILTER CONFIGURATION
+ * ============================================================ */
 
-//TEMPERATURE FILTER
+/** Acceleration moving average filter window size. */
+#define FILTER_SIZE               8U
 
-#define EMA_ALPHA           0.1f
+/** Temperature exponential moving average alpha coefficient. */
+#define EMA_ALPHA                 0.1f
 
-//ADC DMA CHANNEL NUMBER
+/* ============================================================
+ * ADC / DMA CONFIGURATION
+ * ============================================================ */
 
-#define NUM_OF_CHANNELS		8
+/** Number of ADC channels sampled via DMA. */
+#define NUM_OF_CHANNELS           8U
 
+/** UART RX command buffer size (bytes). */
+#define COMM_RX_BUFFER_SIZE       6U
 
+/** UART TX buffer size (bytes). */
+#define COMM_TX_BUFFER_SIZE       256U
 
+/** Telemetry build buffer size (bytes). */
+#define COMM_TLM_BUFFER_SIZE      256U
 
 #endif /* CONFIG_H_ */

@@ -59,7 +59,7 @@ namespace TelemetryMonitor
     {
         public UInt32 uptime;
         public byte reset_reason;
-        public byte cpu_load;
+        public UInt16 cpu_load;
 
         public UInt32[] task_run_count = new UInt32[7];
         public UInt16[] task_time_max_us = new UInt16[7];
@@ -80,6 +80,7 @@ namespace TelemetryMonitor
             pkt.minor = data[idx++];
 
             pkt.build = BitConverter.ToUInt16(data, idx);
+            idx+= 2;
 
             return pkt;
         }
@@ -94,7 +95,9 @@ namespace TelemetryMonitor
             idx += 4;
 
             pkt.reset_reason = data[idx++];
-            pkt.cpu_load = data[idx++];
+
+            pkt.cpu_load = BitConverter.ToUInt16(data, idx);
+            idx += 2;
 
             // --- Task Run Count ---
             for (int i = 0; i < 7; i++)

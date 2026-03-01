@@ -5,8 +5,8 @@
  *      Author: M. Sirac
  */
 #include <stdio.h>
+#include <systick.h>
 #include "system.h"
-#include "systick.h"
 #include "timer.h"
 #include "adc_dma.h"
 #include "button.h"
@@ -44,6 +44,10 @@ int main(void)
     Button_Init();
 
     Comm_Init();
+
+#if PERF_ENABLE
+    Perf_Init();
+#endif
 
     IWDG_Init();
 

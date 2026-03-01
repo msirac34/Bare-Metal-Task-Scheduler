@@ -1,8 +1,11 @@
-/*
- * diagnostics.c
+/**
+ * @file diagnostics.c
+ * @brief Diagnostics initialization and access API.
  *
- *  Created on: 11 Şub 2026
- *      Author: M. Sirac
+ * Reads MCU reset flags and maintains a global Diagnostics_t structure.
+ *
+ * @author M. Sirac
+ * @date 11 Feb 2026
  */
 
 #include "diagnostics.h"
@@ -11,6 +14,8 @@
 
 #define DIAG_TEMP_MAX_INIT 32767
 #define DIAG_TEMP_MIN_INIT -32767
+
+#define DIAG_U16_MAX 0xFFFFU
 
 static Diagnostics_t g_diagnostics;
 
@@ -38,7 +43,7 @@ void Diagnostics_Init(void)
     if (RCC->CSR & RCC_CSR_BORRSTF)
         g_diagnostics.reset_reason |= DIAG_RESET_BROWN_OUT;
 
-    RCC->CSR |= RCC_CSR_RMVF;
+    RCC->CSR |= RCC_CSR_RMVF; /* Clear reset flags */
 
 
     /* ================= SYSTEM ================= */
@@ -88,13 +93,19 @@ void Diagnostics_Init(void)
 
     g_diagnostics.loop_time_avg_us = 0;
 
-    g_diagnostics.loop_time_min_us = 0xFFFF;
+    g_diagnostics.loop_time_min_us = DIAG_U16_MAX;
 
     g_diagnostics.loop_time_max_us = 0;
 
     g_diagnostics.loop_count = 0;
 
+    g_diagnostics.loop_idle_us = 0;
+
+    g_diagnostics.frame_idle_us = 0;
+    g_diagnostics.frame_time_us = 0;
+
     g_diagnostics.cpu_load_percent = 0;
+    g_diagnostics.cpu_activity_percent = 0;
 
 
     /* ================= TASK ================= */

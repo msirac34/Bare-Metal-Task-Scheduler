@@ -267,7 +267,7 @@ namespace TelemetryMonitor
 
 
                 // CSV HEADER (MATLAB uyumlu)
-                logFile.WriteLine("time,uptime,counter,ax_filt,ay_filt,az_filt,temp");
+                logFile.WriteLine("time,uptime,counter,ax_filt,ay_filt,az_filt,temp_c,cpu_percent");
 
 
                 isLogging = true;
@@ -598,22 +598,15 @@ namespace TelemetryMonitor
                 {
                     if (t == null) continue;
                     logFile.WriteLine(
-
-                DateTime.Now.ToString("HH:mm:ss.fff") + "," +
-
-                t.uptime + "," +
-
-                t.counter + "," +
-
-                t.mems_x_filt + "," +
-                t.mems_y_filt + "," +
-                t.mems_z_filt + "," +
-
-                t.temp_filt + "," +
-
-                t.cpu_load
-
-                );
+                        DateTime.Now.ToString("HH:mm:ss.fff") + "," +
+                        t.uptime + "," +
+                        t.counter + "," +
+                        t.mems_x_filt + "," +
+                        t.mems_y_filt + "," +
+                        t.mems_z_filt + "," +
+                        (t.temp_filt / 100.0).ToString("F2") + "," +
+                        (t.cpu_load / 100.0).ToString("F2")
+                    );
 
                 }
                 if (type == 0x10 && received_crc == calc_crc)
