@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.IO;
 using System.IO.Ports;
+using System.Net.Sockets;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
@@ -15,10 +16,14 @@ using LiveChartsCore.SkiaSharpView;
 using LiveChartsCore.SkiaSharpView.Painting;
 using SkiaSharp;
 
+
 namespace TelemetryMonitor
 {
     public partial class MainWindow : Window
     {
+
+        private readonly object rxLock = new object();
+
         private const int CHART_WINDOW = 300;
         private readonly ObservableCollection<ObservablePoint> _ax = new();
         private readonly ObservableCollection<ObservablePoint> _ay = new();
@@ -168,6 +173,7 @@ namespace TelemetryMonitor
                 if (!serial.IsOpen)
                 {
                     serial.Open();
+
                     LogStatusText.Text = "Connected";
                 }
             }
@@ -206,7 +212,7 @@ namespace TelemetryMonitor
             pkt[4] = (byte)(crc & 0xFF);
             pkt[5] = (byte)(crc >> 8);
 
-            serial.Write(pkt, 0, pkt.Length);
+            serial.Write(pkt, 2, pkt.Length - 2);
         }
 
         private void VersionButton_Click(object sender, RoutedEventArgs e)
@@ -235,6 +241,7 @@ namespace TelemetryMonitor
 
             try
             {
+
                 int len = serial.BytesToRead;
 
                 byte[] temp = new byte[len];
@@ -242,11 +249,11 @@ namespace TelemetryMonitor
                 serial.Read(temp, 0, len);
 
 
-                foreach (byte b in temp)
-                    rxBuffer.Add(b);
-
-
-                ParseBuffer();
+                lock (rxLock)
+                {
+                    foreach (byte b in temp) rxBuffer.Add(b);
+                    ParseBuffer();
+                }
             }
             catch { }
 
@@ -256,7 +263,6 @@ namespace TelemetryMonitor
 
             try
             {
-
                 string name =
                 "log_" +
                 DateTime.Now.ToString("yyyyMMdd_HHmmss")
@@ -267,7 +273,7 @@ namespace TelemetryMonitor
 
 
                 // CSV HEADER (MATLAB uyumlu)
-                logFile.WriteLine("time,uptime,counter,ax_filt,ay_filt,az_filt,temp_c,cpu_percent");
+                logFile.WriteLine("uptime,counter,ax_filt,ay_filt,az_filt,temp_c,cpu_percent");
 
 
                 isLogging = true;
@@ -530,8 +536,23 @@ namespace TelemetryMonitor
                 if (type == 0x10)
                 {
                     t = PacketParser.ParseTelemetry(pkt);
-                }
 
+
+                    if (isLogging && t != null)
+                    {
+
+                        logFile.WriteLine(
+                            DateTime.Now.ToString("HH:mm:ss.fff") + "," +
+                            t.uptime + "," +
+                            t.counter + "," +
+                            t.mems_x_filt + "," +
+                            t.mems_y_filt + "," +
+                            t.mems_z_filt + "," +
+                            (t.temp_filt / 100.0).ToString("F2") + "," +
+                            (t.cpu_load / 100.0).ToString("F2")
+                        );
+                    }
+                }
                 else if (type == 0x81)
                 {
                     v = PacketParser.ParseVersion(pkt);
@@ -592,22 +613,6 @@ namespace TelemetryMonitor
                         Task100HzAvgText.Text = m.task_time_avg_us[5].ToString();
                         Task200HzAvgText.Text = m.task_time_avg_us[6].ToString();
                     });
-                }
-
-                if (isLogging)
-                {
-                    if (t == null) continue;
-                    logFile.WriteLine(
-                        DateTime.Now.ToString("HH:mm:ss.fff") + "," +
-                        t.uptime + "," +
-                        t.counter + "," +
-                        t.mems_x_filt + "," +
-                        t.mems_y_filt + "," +
-                        t.mems_z_filt + "," +
-                        (t.temp_filt / 100.0).ToString("F2") + "," +
-                        (t.cpu_load / 100.0).ToString("F2")
-                    );
-
                 }
                 if (type == 0x10 && received_crc == calc_crc)
                 {

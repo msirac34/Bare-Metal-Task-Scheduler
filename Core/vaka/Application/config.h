@@ -17,7 +17,7 @@
  * ============================================================ */
 
 /** Maximum number of tasks (periodic + event) supported by the scheduler. */
-#define MAX_TASKS                 16U
+#define MAX_TASKS                 10U
 
 /* ============================================================
  * PERFORMANCE MEASUREMENT CONFIGURATION
