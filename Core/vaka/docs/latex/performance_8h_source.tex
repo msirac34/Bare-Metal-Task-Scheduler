@@ -1,0 +1,45 @@
+\doxysection{performance.\+h}
+\hypertarget{performance_8h_source}{}\label{performance_8h_source}\index{Application/performance.h@{Application/performance.h}}
+\doxymbox{\hyperlink{performance_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ }
+\DoxyCodeLine{00018\ }
+\DoxyCodeLine{00019\ \textcolor{preprocessor}{\#ifndef\ PERFORMANCE\_H\_}}
+\DoxyCodeLine{00020\ \textcolor{preprocessor}{\#define\ PERFORMANCE\_H\_}}
+\DoxyCodeLine{00021\ }
+\DoxyCodeLine{00022\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
+\DoxyCodeLine{00023\ \textcolor{keyword}{extern}\ \textcolor{stringliteral}{"{}C"{}}\ \{}
+\DoxyCodeLine{00024\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00025\ }
+\DoxyCodeLine{00026\ \textcolor{preprocessor}{\#include\ <stdint.h>}}
+\DoxyCodeLine{00027\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{config_8h}{config.h}}"{}}}
+\DoxyCodeLine{00028\ }
+\DoxyCodeLine{00029\ \textcolor{preprocessor}{\#if\ PERF\_ENABLE}}
+\DoxyCodeLine{00030\ }
+\DoxyCodeLine{00032\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{performance_8h_abc3905246dbf3ee8d50da7130536c6f5}{Perf\_Init}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00033\ }
+\DoxyCodeLine{00035\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{performance_8h_a76e69c056377d94812b0b7031b589b52}{Perf\_LoopStart}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00036\ }
+\DoxyCodeLine{00038\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{performance_8h_a23466f932060b9e81cbaa256f42bc816}{Perf\_LoopEnd}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00039\ }
+\DoxyCodeLine{00045\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{performance_8h_a6f4597647aae1172f6d866a3e7080404}{Perf\_IdleStart}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00046\ }
+\DoxyCodeLine{00052\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{performance_8h_a06ffb3a509cadef6a67f9790bfdb7d39}{Perf\_IdleEnd}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00053\ }
+\DoxyCodeLine{00064\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{performance_8h_a57950bb98ea36e525482fa0bc174b176}{Perf\_FrameMark}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00065\ }
+\DoxyCodeLine{00066\ \textcolor{preprocessor}{\#if\ PERF\_TASK\_ENABLE}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00068\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{performance_8h_ae875f02e110abebc50ba1c049318c4a1}{Perf\_TaskStart}}(uint32\_t\ task\_id);}
+\DoxyCodeLine{00069\ }
+\DoxyCodeLine{00071\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{performance_8h_a9b258084c6e87467ac21295b291e0c1e}{Perf\_TaskEnd}}(uint32\_t\ task\_id);}
+\DoxyCodeLine{00072\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ PERF\_TASK\_ENABLE\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00073\ }
+\DoxyCodeLine{00074\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ PERF\_ENABLE\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00075\ }
+\DoxyCodeLine{00076\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
+\DoxyCodeLine{00077\ \}}
+\DoxyCodeLine{00078\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00079\ }
+\DoxyCodeLine{00080\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ PERFORMANCE\_H\_\ */}\textcolor{preprocessor}{}}
+
+\end{DoxyCode}

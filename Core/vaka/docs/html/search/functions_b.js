@@ -1,0 +1,16 @@
+var searchData=
+[
+  ['packet_5fbuildcommdiag_0',['Packet_BuildCommDiag',['../packet_8c.html#a9931cd5c37ccd129618680e73ed62238',1,'Packet_BuildCommDiag(uint8_t *buf):&#160;packet.c'],['../packet_8h.html#a9931cd5c37ccd129618680e73ed62238',1,'Packet_BuildCommDiag(uint8_t *buf):&#160;packet.c']]],
+  ['packet_5fbuildmcudiag_1',['Packet_BuildMCUDiag',['../packet_8c.html#a4b0138f6dfd42bd87d2ac75bda54e9d5',1,'Packet_BuildMCUDiag(uint8_t *buf):&#160;packet.c'],['../packet_8h.html#a4b0138f6dfd42bd87d2ac75bda54e9d5',1,'Packet_BuildMCUDiag(uint8_t *buf):&#160;packet.c']]],
+  ['packet_5fbuildtelemetry_2',['Packet_BuildTelemetry',['../packet_8c.html#a8291c8a70380e5f7dcc82146a2715570',1,'Packet_BuildTelemetry(uint8_t *buf, uint32_t telemetry_counter):&#160;packet.c'],['../packet_8h.html#a8291c8a70380e5f7dcc82146a2715570',1,'Packet_BuildTelemetry(uint8_t *buf, uint32_t telemetry_counter):&#160;packet.c']]],
+  ['packet_5fbuildversion_3',['Packet_BuildVersion',['../packet_8c.html#a7d193ea13c7b6d741450a9f24d2b4807',1,'Packet_BuildVersion(uint8_t *buf):&#160;packet.c'],['../packet_8h.html#a7d193ea13c7b6d741450a9f24d2b4807',1,'Packet_BuildVersion(uint8_t *buf):&#160;packet.c']]],
+  ['packet_5ffinalize_4',['Packet_Finalize',['../packet_8c.html#ae38114f357f8c93b027297f7e294deca',1,'packet.c']]],
+  ['perf_5fframemark_5',['Perf_FrameMark',['../performance_8c.html#a57950bb98ea36e525482fa0bc174b176',1,'Perf_FrameMark(void):&#160;performance.c'],['../performance_8h.html#a57950bb98ea36e525482fa0bc174b176',1,'Perf_FrameMark(void):&#160;performance.c']]],
+  ['perf_5fidleend_6',['Perf_IdleEnd',['../performance_8c.html#a06ffb3a509cadef6a67f9790bfdb7d39',1,'Perf_IdleEnd(void):&#160;performance.c'],['../performance_8h.html#a06ffb3a509cadef6a67f9790bfdb7d39',1,'Perf_IdleEnd(void):&#160;performance.c']]],
+  ['perf_5fidlestart_7',['Perf_IdleStart',['../performance_8c.html#a6f4597647aae1172f6d866a3e7080404',1,'Perf_IdleStart(void):&#160;performance.c'],['../performance_8h.html#a6f4597647aae1172f6d866a3e7080404',1,'Perf_IdleStart(void):&#160;performance.c']]],
+  ['perf_5finit_8',['Perf_Init',['../performance_8c.html#abc3905246dbf3ee8d50da7130536c6f5',1,'Perf_Init(void):&#160;performance.c'],['../performance_8h.html#abc3905246dbf3ee8d50da7130536c6f5',1,'Perf_Init(void):&#160;performance.c']]],
+  ['perf_5floopend_9',['Perf_LoopEnd',['../performance_8c.html#a23466f932060b9e81cbaa256f42bc816',1,'Perf_LoopEnd(void):&#160;performance.c'],['../performance_8h.html#a23466f932060b9e81cbaa256f42bc816',1,'Perf_LoopEnd(void):&#160;performance.c']]],
+  ['perf_5floopstart_10',['Perf_LoopStart',['../performance_8c.html#a76e69c056377d94812b0b7031b589b52',1,'Perf_LoopStart(void):&#160;performance.c'],['../performance_8h.html#a76e69c056377d94812b0b7031b589b52',1,'Perf_LoopStart(void):&#160;performance.c']]],
+  ['perf_5ftaskend_11',['Perf_TaskEnd',['../performance_8c.html#a2e7fe27ccbb272fd846c4aa543664452',1,'Perf_TaskEnd(uint32_t id):&#160;performance.c'],['../performance_8h.html#a9b258084c6e87467ac21295b291e0c1e',1,'Perf_TaskEnd(uint32_t task_id):&#160;performance.c']]],
+  ['perf_5ftaskstart_12',['Perf_TaskStart',['../performance_8c.html#a0684351221dc2e11c3d09523d5375a92',1,'Perf_TaskStart(uint32_t id):&#160;performance.c'],['../performance_8h.html#ae875f02e110abebc50ba1c049318c4a1',1,'Perf_TaskStart(uint32_t task_id):&#160;performance.c']]]
+];

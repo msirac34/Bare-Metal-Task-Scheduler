@@ -1,0 +1,339 @@
+\doxysection{Application/\+packet.h File Reference}
+\hypertarget{packet_8h}{}\label{packet_8h}\index{Application/packet.h@{Application/packet.h}}
+
+
+Packet format definitions and packet builder API.  
+
+
+{\ttfamily \+\#include $<$stdint.\+h$>$}\newline
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\+\#define \doxymbox{\hyperlink{packet_8h_a5dbd563ccf71e378f9faeb227eb73599}{PACKET\+\_\+\+HEADER1}}~0x\+AAU
+\item 
+\+\#define \doxymbox{\hyperlink{packet_8h_aef5b1e456ae456efda87bf0094c5c75c}{PACKET\+\_\+\+HEADER2}}~0x55U
+\item 
+\+\#define \doxymbox{\hyperlink{packet_8h_a8c9f7d6f1b018a66020f895dcf13b36f}{PACKET\+\_\+\+TYPE\+\_\+\+VERSION\+\_\+\+REQ}}~0x01U
+\item 
+\+\#define \doxymbox{\hyperlink{packet_8h_aed746f4bd547f3d8d005f577aa6d1821}{PACKET\+\_\+\+TYPE\+\_\+\+VERSION\+\_\+\+RESP}}~0x81U
+\item 
+\+\#define \doxymbox{\hyperlink{packet_8h_aab5a355df5108e212ddf9ea84856ffcd}{PACKET\+\_\+\+TYPE\+\_\+\+COMM\+\_\+\+DIAG\+\_\+\+REQ}}~0x02U
+\item 
+\+\#define \doxymbox{\hyperlink{packet_8h_a6e5b5f012497518e1a23fb469e8375b8}{PACKET\+\_\+\+TYPE\+\_\+\+COMM\+\_\+\+DIAG\+\_\+\+RESP}}~0x82U
+\item 
+\+\#define \doxymbox{\hyperlink{packet_8h_aac3fa11bcdcb82e6b8c749bcce85a4b4}{PACKET\+\_\+\+TYPE\+\_\+\+MCU\+\_\+\+DIAG\+\_\+\+REQ}}~0x03U
+\item 
+\+\#define \doxymbox{\hyperlink{packet_8h_a69cc97345b427e8d6ae8d9f32aa13b57}{PACKET\+\_\+\+TYPE\+\_\+\+MCU\+\_\+\+DIAG\+\_\+\+RESP}}~0x83U
+\item 
+\+\#define \doxymbox{\hyperlink{packet_8h_a1e92eba674dd3f8812a765460094424f}{PACKET\+\_\+\+TYPE\+\_\+\+ALARM\+\_\+\+CLEAR\+\_\+\+REQ}}~0x04U
+\item 
+\+\#define \doxymbox{\hyperlink{packet_8h_ab851073e039cdf1999bf010573ad8c2e}{PACKET\+\_\+\+TYPE\+\_\+\+TELEMETRY}}~0x10U
+\item 
+\+\#define \doxymbox{\hyperlink{packet_8h_a8bbde8ff380c17d9778c95a00a5d70ae}{PACKET\+\_\+\+SENSOR\+\_\+\+FLAG\+\_\+\+MEMS\+\_\+\+VALID}}~(1U $<$$<$ 0)
+\item 
+\+\#define \doxymbox{\hyperlink{packet_8h_a65c464fc8b11fe4157e890488729e30d}{PACKET\+\_\+\+SENSOR\+\_\+\+FLAG\+\_\+\+TEMP\+\_\+\+VALID}}~(1U $<$$<$ 1)
+\item 
+\+\#define \doxymbox{\hyperlink{packet_8h_af8e2f31f9628652f0bb880cafc6975f9}{FW\+\_\+\+MAJOR}}~1U
+\item 
+\+\#define \doxymbox{\hyperlink{packet_8h_ac544ea0164f2964bd0e44b91e01dcffd}{FW\+\_\+\+MINOR}}~0U
+\item 
+\+\#define \doxymbox{\hyperlink{packet_8h_ae7f90861d8c4d5b1cbdcf71d325feea2}{BUILD\+\_\+\+NUMBER}}~11U
+\item 
+\+\#define \doxymbox{\hyperlink{packet_8h_a72b5fc10f47c9884d1297697b3476720}{PACKET\+\_\+\+TASK\+\_\+\+COUNT}}~7U
+\end{DoxyCompactItemize}
+\begin{Indent}\textbf{ Telemetry DMA flags (byte)}\par
+\begin{DoxyCompactItemize}
+\item 
+\+\#define \doxymbox{\hyperlink{packet_8h_a5934a0c34a042228dc7efa599c1662f9}{TLM\+\_\+\+DMA\+\_\+\+UART\+\_\+\+TX\+\_\+\+BUSY}}~(1U$<$$<$0)
+\item 
+\+\#define \doxymbox{\hyperlink{packet_8h_aac107dd1a570e62bd1a9c5a25e020921}{TLM\+\_\+\+DMA\+\_\+\+UART\+\_\+\+RX\+\_\+\+READY}}~(1U$<$$<$1)
+\item 
+\+\#define \doxymbox{\hyperlink{packet_8h_ad4a3caa01c2a240a9217130dc5662450}{TLM\+\_\+\+DMA\+\_\+\+SPI\+\_\+\+BUSY}}~(1U$<$$<$2)
+\item 
+\+\#define \doxymbox{\hyperlink{packet_8h_abdea7401b348b81d7ac4f4ac804a83ca}{TLM\+\_\+\+DMA\+\_\+\+MEMS\+\_\+\+READY}}~(1U$<$$<$3)
+\item 
+\+\#define \doxymbox{\hyperlink{packet_8h_a77500023408e77bfa56a04b25a39aee0}{TLM\+\_\+\+DMA\+\_\+\+ADC\+\_\+\+ACTIVE}}~(1U$<$$<$4)
+\end{DoxyCompactItemize}
+\end{Indent}
+\begin{Indent}\textbf{ Telemetry scheduler flags (byte)}\par
+\begin{DoxyCompactItemize}
+\item 
+\+\#define \doxymbox{\hyperlink{packet_8h_a9627972af45be3b3044c2ad5fba891ca}{TLM\+\_\+\+SCH\+\_\+\+DEADLINE\+\_\+\+MISS}}~(1U $<$$<$ 0)
+\item 
+\+\#define \doxymbox{\hyperlink{packet_8h_af764432b60d1cde83d500aed116d1cbf}{TLM\+\_\+\+SCH\+\_\+\+FRAME\+\_\+\+OVERRUN}}~(1U $<$$<$ 1)
+\end{DoxyCompactItemize}
+\end{Indent}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+uint16\+\_\+t \doxymbox{\hyperlink{packet_8h_a7d193ea13c7b6d741450a9f24d2b4807}{Packet\+\_\+\+Build\+Version}} (uint8\+\_\+t \texorpdfstring{$\ast$}{*}buf)
+\begin{DoxyCompactList}\small\item\em Build firmware version response packet. \end{DoxyCompactList}\item 
+uint16\+\_\+t \doxymbox{\hyperlink{packet_8h_a9931cd5c37ccd129618680e73ed62238}{Packet\+\_\+\+Build\+Comm\+Diag}} (uint8\+\_\+t \texorpdfstring{$\ast$}{*}buf)
+\begin{DoxyCompactList}\small\item\em Build communication diagnostics response packet. \end{DoxyCompactList}\item 
+uint16\+\_\+t \doxymbox{\hyperlink{packet_8h_a4b0138f6dfd42bd87d2ac75bda54e9d5}{Packet\+\_\+\+Build\+MCUDiag}} (uint8\+\_\+t \texorpdfstring{$\ast$}{*}buf)
+\begin{DoxyCompactList}\small\item\em Build MCU diagnostics response packet (uptime, reset, load, task stats). \end{DoxyCompactList}\item 
+uint16\+\_\+t \doxymbox{\hyperlink{packet_8h_a8291c8a70380e5f7dcc82146a2715570}{Packet\+\_\+\+Build\+Telemetry}} (uint8\+\_\+t \texorpdfstring{$\ast$}{*}buf, uint32\+\_\+t telemetry\+\_\+counter)
+\begin{DoxyCompactList}\small\item\em Build telemetry packet. \end{DoxyCompactList}\item 
+uint16\+\_\+t \doxymbox{\hyperlink{packet_8h_a9e9d6c5731033c8d900194bc166f871d}{CRC16\+\_\+\+Calc}} (const uint8\+\_\+t \texorpdfstring{$\ast$}{*}data, uint16\+\_\+t len)
+\begin{DoxyCompactList}\small\item\em Compute CRC16 over a byte buffer. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Packet format definitions and packet builder API. 
+
+Packet format (common):\+ \+[0]\+ HEADER1 (0x\+AA) \+[1]\+ HEADER2 (0x55) \+[2]\+ TYPE \+[3]\+ LEN (payload length in bytes) \+[4..]\+ PAYLOAD (LEN bytes) \+[end-\/2]\+ CRC\+\_\+L (CRC16 low byte) \+[end-\/1]\+ CRC\+\_\+H (CRC16 high byte)
+
+CRC16:\+
+\begin{DoxyItemize}
+\item Polynomial:\+ 0x\+A001 (Modbus style), init 0x\+FFFF
+\item Computed over:\+ TYPE + LEN + PAYLOAD =\texorpdfstring{$>$}{>} starting at buf\+[2]\+, length (2 + LEN)
+\end{DoxyItemize}
+
+\begin{DoxyAuthor}{Author}
+M. Sirac 
+\end{DoxyAuthor}
+\begin{DoxyDate}{Date}
+19 Feb 2026 
+\end{DoxyDate}
+
+
+\label{doc-define-members}
+\Hypertarget{packet_8h_doc-define-members}
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{packet_8h_ae7f90861d8c4d5b1cbdcf71d325feea2}\index{packet.h@{packet.h}!BUILD\_NUMBER@{BUILD\_NUMBER}}
+\index{BUILD\_NUMBER@{BUILD\_NUMBER}!packet.h@{packet.h}}
+\doxysubsubsection{\texorpdfstring{BUILD\_NUMBER}{BUILD\_NUMBER}}
+{\footnotesize\ttfamily \label{packet_8h_ae7f90861d8c4d5b1cbdcf71d325feea2} 
+\+\#define BUILD\+\_\+\+NUMBER~11U}
+
+\Hypertarget{packet_8h_af8e2f31f9628652f0bb880cafc6975f9}\index{packet.h@{packet.h}!FW\_MAJOR@{FW\_MAJOR}}
+\index{FW\_MAJOR@{FW\_MAJOR}!packet.h@{packet.h}}
+\doxysubsubsection{\texorpdfstring{FW\_MAJOR}{FW\_MAJOR}}
+{\footnotesize\ttfamily \label{packet_8h_af8e2f31f9628652f0bb880cafc6975f9} 
+\+\#define FW\+\_\+\+MAJOR~1U}
+
+\Hypertarget{packet_8h_ac544ea0164f2964bd0e44b91e01dcffd}\index{packet.h@{packet.h}!FW\_MINOR@{FW\_MINOR}}
+\index{FW\_MINOR@{FW\_MINOR}!packet.h@{packet.h}}
+\doxysubsubsection{\texorpdfstring{FW\_MINOR}{FW\_MINOR}}
+{\footnotesize\ttfamily \label{packet_8h_ac544ea0164f2964bd0e44b91e01dcffd} 
+\+\#define FW\+\_\+\+MINOR~0U}
+
+\Hypertarget{packet_8h_a5dbd563ccf71e378f9faeb227eb73599}\index{packet.h@{packet.h}!PACKET\_HEADER1@{PACKET\_HEADER1}}
+\index{PACKET\_HEADER1@{PACKET\_HEADER1}!packet.h@{packet.h}}
+\doxysubsubsection{\texorpdfstring{PACKET\_HEADER1}{PACKET\_HEADER1}}
+{\footnotesize\ttfamily \label{packet_8h_a5dbd563ccf71e378f9faeb227eb73599} 
+\+\#define PACKET\+\_\+\+HEADER1~0x\+AAU}
+
+Packet header byte 1. \Hypertarget{packet_8h_aef5b1e456ae456efda87bf0094c5c75c}\index{packet.h@{packet.h}!PACKET\_HEADER2@{PACKET\_HEADER2}}
+\index{PACKET\_HEADER2@{PACKET\_HEADER2}!packet.h@{packet.h}}
+\doxysubsubsection{\texorpdfstring{PACKET\_HEADER2}{PACKET\_HEADER2}}
+{\footnotesize\ttfamily \label{packet_8h_aef5b1e456ae456efda87bf0094c5c75c} 
+\+\#define PACKET\+\_\+\+HEADER2~0x55U}
+
+Packet header byte 2. \Hypertarget{packet_8h_a8bbde8ff380c17d9778c95a00a5d70ae}\index{packet.h@{packet.h}!PACKET\_SENSOR\_FLAG\_MEMS\_VALID@{PACKET\_SENSOR\_FLAG\_MEMS\_VALID}}
+\index{PACKET\_SENSOR\_FLAG\_MEMS\_VALID@{PACKET\_SENSOR\_FLAG\_MEMS\_VALID}!packet.h@{packet.h}}
+\doxysubsubsection{\texorpdfstring{PACKET\_SENSOR\_FLAG\_MEMS\_VALID}{PACKET\_SENSOR\_FLAG\_MEMS\_VALID}}
+{\footnotesize\ttfamily \label{packet_8h_a8bbde8ff380c17d9778c95a00a5d70ae} 
+\+\#define PACKET\+\_\+\+SENSOR\+\_\+\+FLAG\+\_\+\+MEMS\+\_\+\+VALID~(1U $<$$<$ 0)}
+
+Telemetry flag bit:\+ MEMS valid. \Hypertarget{packet_8h_a65c464fc8b11fe4157e890488729e30d}\index{packet.h@{packet.h}!PACKET\_SENSOR\_FLAG\_TEMP\_VALID@{PACKET\_SENSOR\_FLAG\_TEMP\_VALID}}
+\index{PACKET\_SENSOR\_FLAG\_TEMP\_VALID@{PACKET\_SENSOR\_FLAG\_TEMP\_VALID}!packet.h@{packet.h}}
+\doxysubsubsection{\texorpdfstring{PACKET\_SENSOR\_FLAG\_TEMP\_VALID}{PACKET\_SENSOR\_FLAG\_TEMP\_VALID}}
+{\footnotesize\ttfamily \label{packet_8h_a65c464fc8b11fe4157e890488729e30d} 
+\+\#define PACKET\+\_\+\+SENSOR\+\_\+\+FLAG\+\_\+\+TEMP\+\_\+\+VALID~(1U $<$$<$ 1)}
+
+Telemetry flag bit:\+ temperature valid. \Hypertarget{packet_8h_a72b5fc10f47c9884d1297697b3476720}\index{packet.h@{packet.h}!PACKET\_TASK\_COUNT@{PACKET\_TASK\_COUNT}}
+\index{PACKET\_TASK\_COUNT@{PACKET\_TASK\_COUNT}!packet.h@{packet.h}}
+\doxysubsubsection{\texorpdfstring{PACKET\_TASK\_COUNT}{PACKET\_TASK\_COUNT}}
+{\footnotesize\ttfamily \label{packet_8h_a72b5fc10f47c9884d1297697b3476720} 
+\+\#define PACKET\+\_\+\+TASK\+\_\+\+COUNT~7U}
+
+Number of periodic tasks included in MCU diagnostic packet. Matches the application periodic task set:\+ 1Hz..200Hz (7 tasks). \Hypertarget{packet_8h_a1e92eba674dd3f8812a765460094424f}\index{packet.h@{packet.h}!PACKET\_TYPE\_ALARM\_CLEAR\_REQ@{PACKET\_TYPE\_ALARM\_CLEAR\_REQ}}
+\index{PACKET\_TYPE\_ALARM\_CLEAR\_REQ@{PACKET\_TYPE\_ALARM\_CLEAR\_REQ}!packet.h@{packet.h}}
+\doxysubsubsection{\texorpdfstring{PACKET\_TYPE\_ALARM\_CLEAR\_REQ}{PACKET\_TYPE\_ALARM\_CLEAR\_REQ}}
+{\footnotesize\ttfamily \label{packet_8h_a1e92eba674dd3f8812a765460094424f} 
+\+\#define PACKET\+\_\+\+TYPE\+\_\+\+ALARM\+\_\+\+CLEAR\+\_\+\+REQ~0x04U}
+
+Request:\+ clear alarm. \Hypertarget{packet_8h_aab5a355df5108e212ddf9ea84856ffcd}\index{packet.h@{packet.h}!PACKET\_TYPE\_COMM\_DIAG\_REQ@{PACKET\_TYPE\_COMM\_DIAG\_REQ}}
+\index{PACKET\_TYPE\_COMM\_DIAG\_REQ@{PACKET\_TYPE\_COMM\_DIAG\_REQ}!packet.h@{packet.h}}
+\doxysubsubsection{\texorpdfstring{PACKET\_TYPE\_COMM\_DIAG\_REQ}{PACKET\_TYPE\_COMM\_DIAG\_REQ}}
+{\footnotesize\ttfamily \label{packet_8h_aab5a355df5108e212ddf9ea84856ffcd} 
+\+\#define PACKET\+\_\+\+TYPE\+\_\+\+COMM\+\_\+\+DIAG\+\_\+\+REQ~0x02U}
+
+Request:\+ communication diagnostics. \Hypertarget{packet_8h_a6e5b5f012497518e1a23fb469e8375b8}\index{packet.h@{packet.h}!PACKET\_TYPE\_COMM\_DIAG\_RESP@{PACKET\_TYPE\_COMM\_DIAG\_RESP}}
+\index{PACKET\_TYPE\_COMM\_DIAG\_RESP@{PACKET\_TYPE\_COMM\_DIAG\_RESP}!packet.h@{packet.h}}
+\doxysubsubsection{\texorpdfstring{PACKET\_TYPE\_COMM\_DIAG\_RESP}{PACKET\_TYPE\_COMM\_DIAG\_RESP}}
+{\footnotesize\ttfamily \label{packet_8h_a6e5b5f012497518e1a23fb469e8375b8} 
+\+\#define PACKET\+\_\+\+TYPE\+\_\+\+COMM\+\_\+\+DIAG\+\_\+\+RESP~0x82U}
+
+Response:\+ communication diagnostics. \Hypertarget{packet_8h_aac3fa11bcdcb82e6b8c749bcce85a4b4}\index{packet.h@{packet.h}!PACKET\_TYPE\_MCU\_DIAG\_REQ@{PACKET\_TYPE\_MCU\_DIAG\_REQ}}
+\index{PACKET\_TYPE\_MCU\_DIAG\_REQ@{PACKET\_TYPE\_MCU\_DIAG\_REQ}!packet.h@{packet.h}}
+\doxysubsubsection{\texorpdfstring{PACKET\_TYPE\_MCU\_DIAG\_REQ}{PACKET\_TYPE\_MCU\_DIAG\_REQ}}
+{\footnotesize\ttfamily \label{packet_8h_aac3fa11bcdcb82e6b8c749bcce85a4b4} 
+\+\#define PACKET\+\_\+\+TYPE\+\_\+\+MCU\+\_\+\+DIAG\+\_\+\+REQ~0x03U}
+
+Request:\+ MCU/\+performance diagnostics. \Hypertarget{packet_8h_a69cc97345b427e8d6ae8d9f32aa13b57}\index{packet.h@{packet.h}!PACKET\_TYPE\_MCU\_DIAG\_RESP@{PACKET\_TYPE\_MCU\_DIAG\_RESP}}
+\index{PACKET\_TYPE\_MCU\_DIAG\_RESP@{PACKET\_TYPE\_MCU\_DIAG\_RESP}!packet.h@{packet.h}}
+\doxysubsubsection{\texorpdfstring{PACKET\_TYPE\_MCU\_DIAG\_RESP}{PACKET\_TYPE\_MCU\_DIAG\_RESP}}
+{\footnotesize\ttfamily \label{packet_8h_a69cc97345b427e8d6ae8d9f32aa13b57} 
+\+\#define PACKET\+\_\+\+TYPE\+\_\+\+MCU\+\_\+\+DIAG\+\_\+\+RESP~0x83U}
+
+Response:\+ MCU/\+performance diagnostics. \Hypertarget{packet_8h_ab851073e039cdf1999bf010573ad8c2e}\index{packet.h@{packet.h}!PACKET\_TYPE\_TELEMETRY@{PACKET\_TYPE\_TELEMETRY}}
+\index{PACKET\_TYPE\_TELEMETRY@{PACKET\_TYPE\_TELEMETRY}!packet.h@{packet.h}}
+\doxysubsubsection{\texorpdfstring{PACKET\_TYPE\_TELEMETRY}{PACKET\_TYPE\_TELEMETRY}}
+{\footnotesize\ttfamily \label{packet_8h_ab851073e039cdf1999bf010573ad8c2e} 
+\+\#define PACKET\+\_\+\+TYPE\+\_\+\+TELEMETRY~0x10U}
+
+Telemetry packet (stream). \Hypertarget{packet_8h_a8c9f7d6f1b018a66020f895dcf13b36f}\index{packet.h@{packet.h}!PACKET\_TYPE\_VERSION\_REQ@{PACKET\_TYPE\_VERSION\_REQ}}
+\index{PACKET\_TYPE\_VERSION\_REQ@{PACKET\_TYPE\_VERSION\_REQ}!packet.h@{packet.h}}
+\doxysubsubsection{\texorpdfstring{PACKET\_TYPE\_VERSION\_REQ}{PACKET\_TYPE\_VERSION\_REQ}}
+{\footnotesize\ttfamily \label{packet_8h_a8c9f7d6f1b018a66020f895dcf13b36f} 
+\+\#define PACKET\+\_\+\+TYPE\+\_\+\+VERSION\+\_\+\+REQ~0x01U}
+
+Request:\+ firmware version. \Hypertarget{packet_8h_aed746f4bd547f3d8d005f577aa6d1821}\index{packet.h@{packet.h}!PACKET\_TYPE\_VERSION\_RESP@{PACKET\_TYPE\_VERSION\_RESP}}
+\index{PACKET\_TYPE\_VERSION\_RESP@{PACKET\_TYPE\_VERSION\_RESP}!packet.h@{packet.h}}
+\doxysubsubsection{\texorpdfstring{PACKET\_TYPE\_VERSION\_RESP}{PACKET\_TYPE\_VERSION\_RESP}}
+{\footnotesize\ttfamily \label{packet_8h_aed746f4bd547f3d8d005f577aa6d1821} 
+\+\#define PACKET\+\_\+\+TYPE\+\_\+\+VERSION\+\_\+\+RESP~0x81U}
+
+Response:\+ firmware version. \Hypertarget{packet_8h_a77500023408e77bfa56a04b25a39aee0}\index{packet.h@{packet.h}!TLM\_DMA\_ADC\_ACTIVE@{TLM\_DMA\_ADC\_ACTIVE}}
+\index{TLM\_DMA\_ADC\_ACTIVE@{TLM\_DMA\_ADC\_ACTIVE}!packet.h@{packet.h}}
+\doxysubsubsection{\texorpdfstring{TLM\_DMA\_ADC\_ACTIVE}{TLM\_DMA\_ADC\_ACTIVE}}
+{\footnotesize\ttfamily \label{packet_8h_a77500023408e77bfa56a04b25a39aee0} 
+\+\#define TLM\+\_\+\+DMA\+\_\+\+ADC\+\_\+\+ACTIVE~(1U$<$$<$4)}
+
+\Hypertarget{packet_8h_abdea7401b348b81d7ac4f4ac804a83ca}\index{packet.h@{packet.h}!TLM\_DMA\_MEMS\_READY@{TLM\_DMA\_MEMS\_READY}}
+\index{TLM\_DMA\_MEMS\_READY@{TLM\_DMA\_MEMS\_READY}!packet.h@{packet.h}}
+\doxysubsubsection{\texorpdfstring{TLM\_DMA\_MEMS\_READY}{TLM\_DMA\_MEMS\_READY}}
+{\footnotesize\ttfamily \label{packet_8h_abdea7401b348b81d7ac4f4ac804a83ca} 
+\+\#define TLM\+\_\+\+DMA\+\_\+\+MEMS\+\_\+\+READY~(1U$<$$<$3)}
+
+\Hypertarget{packet_8h_ad4a3caa01c2a240a9217130dc5662450}\index{packet.h@{packet.h}!TLM\_DMA\_SPI\_BUSY@{TLM\_DMA\_SPI\_BUSY}}
+\index{TLM\_DMA\_SPI\_BUSY@{TLM\_DMA\_SPI\_BUSY}!packet.h@{packet.h}}
+\doxysubsubsection{\texorpdfstring{TLM\_DMA\_SPI\_BUSY}{TLM\_DMA\_SPI\_BUSY}}
+{\footnotesize\ttfamily \label{packet_8h_ad4a3caa01c2a240a9217130dc5662450} 
+\+\#define TLM\+\_\+\+DMA\+\_\+\+SPI\+\_\+\+BUSY~(1U$<$$<$2)}
+
+\Hypertarget{packet_8h_aac107dd1a570e62bd1a9c5a25e020921}\index{packet.h@{packet.h}!TLM\_DMA\_UART\_RX\_READY@{TLM\_DMA\_UART\_RX\_READY}}
+\index{TLM\_DMA\_UART\_RX\_READY@{TLM\_DMA\_UART\_RX\_READY}!packet.h@{packet.h}}
+\doxysubsubsection{\texorpdfstring{TLM\_DMA\_UART\_RX\_READY}{TLM\_DMA\_UART\_RX\_READY}}
+{\footnotesize\ttfamily \label{packet_8h_aac107dd1a570e62bd1a9c5a25e020921} 
+\+\#define TLM\+\_\+\+DMA\+\_\+\+UART\+\_\+\+RX\+\_\+\+READY~(1U$<$$<$1)}
+
+\Hypertarget{packet_8h_a5934a0c34a042228dc7efa599c1662f9}\index{packet.h@{packet.h}!TLM\_DMA\_UART\_TX\_BUSY@{TLM\_DMA\_UART\_TX\_BUSY}}
+\index{TLM\_DMA\_UART\_TX\_BUSY@{TLM\_DMA\_UART\_TX\_BUSY}!packet.h@{packet.h}}
+\doxysubsubsection{\texorpdfstring{TLM\_DMA\_UART\_TX\_BUSY}{TLM\_DMA\_UART\_TX\_BUSY}}
+{\footnotesize\ttfamily \label{packet_8h_a5934a0c34a042228dc7efa599c1662f9} 
+\+\#define TLM\+\_\+\+DMA\+\_\+\+UART\+\_\+\+TX\+\_\+\+BUSY~(1U$<$$<$0)}
+
+\Hypertarget{packet_8h_a9627972af45be3b3044c2ad5fba891ca}\index{packet.h@{packet.h}!TLM\_SCH\_DEADLINE\_MISS@{TLM\_SCH\_DEADLINE\_MISS}}
+\index{TLM\_SCH\_DEADLINE\_MISS@{TLM\_SCH\_DEADLINE\_MISS}!packet.h@{packet.h}}
+\doxysubsubsection{\texorpdfstring{TLM\_SCH\_DEADLINE\_MISS}{TLM\_SCH\_DEADLINE\_MISS}}
+{\footnotesize\ttfamily \label{packet_8h_a9627972af45be3b3044c2ad5fba891ca} 
+\+\#define TLM\+\_\+\+SCH\+\_\+\+DEADLINE\+\_\+\+MISS~(1U $<$$<$ 0)}
+
+\Hypertarget{packet_8h_af764432b60d1cde83d500aed116d1cbf}\index{packet.h@{packet.h}!TLM\_SCH\_FRAME\_OVERRUN@{TLM\_SCH\_FRAME\_OVERRUN}}
+\index{TLM\_SCH\_FRAME\_OVERRUN@{TLM\_SCH\_FRAME\_OVERRUN}!packet.h@{packet.h}}
+\doxysubsubsection{\texorpdfstring{TLM\_SCH\_FRAME\_OVERRUN}{TLM\_SCH\_FRAME\_OVERRUN}}
+{\footnotesize\ttfamily \label{packet_8h_af764432b60d1cde83d500aed116d1cbf} 
+\+\#define TLM\+\_\+\+SCH\+\_\+\+FRAME\+\_\+\+OVERRUN~(1U $<$$<$ 1)}
+
+
+
+\label{doc-func-members}
+\Hypertarget{packet_8h_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{packet_8h_a9e9d6c5731033c8d900194bc166f871d}\index{packet.h@{packet.h}!CRC16\_Calc@{CRC16\_Calc}}
+\index{CRC16\_Calc@{CRC16\_Calc}!packet.h@{packet.h}}
+\doxysubsubsection{\texorpdfstring{CRC16\_Calc()}{CRC16\_Calc()}}
+{\footnotesize\ttfamily \label{packet_8h_a9e9d6c5731033c8d900194bc166f871d} 
+uint16\+\_\+t CRC16\+\_\+\+Calc (\begin{DoxyParamCaption}\item[{const uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{data}{, }\item[{uint16\+\_\+t}]{len}{}\end{DoxyParamCaption})}
+
+
+
+Compute CRC16 over a byte buffer. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em data} & Input buffer. \\
+\hline
+{\em len} & Number of bytes. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+CRC16 value. 
+\end{DoxyReturn}
+\Hypertarget{packet_8h_a9931cd5c37ccd129618680e73ed62238}\index{packet.h@{packet.h}!Packet\_BuildCommDiag@{Packet\_BuildCommDiag}}
+\index{Packet\_BuildCommDiag@{Packet\_BuildCommDiag}!packet.h@{packet.h}}
+\doxysubsubsection{\texorpdfstring{Packet\_BuildCommDiag()}{Packet\_BuildCommDiag()}}
+{\footnotesize\ttfamily \label{packet_8h_a9931cd5c37ccd129618680e73ed62238} 
+uint16\+\_\+t Packet\+\_\+\+Build\+Comm\+Diag (\begin{DoxyParamCaption}\item[{uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{buf}{}\end{DoxyParamCaption})}
+
+
+
+Build communication diagnostics response packet. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em buf} & Output buffer. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Total packet length in bytes. 
+\end{DoxyReturn}
+\Hypertarget{packet_8h_a4b0138f6dfd42bd87d2ac75bda54e9d5}\index{packet.h@{packet.h}!Packet\_BuildMCUDiag@{Packet\_BuildMCUDiag}}
+\index{Packet\_BuildMCUDiag@{Packet\_BuildMCUDiag}!packet.h@{packet.h}}
+\doxysubsubsection{\texorpdfstring{Packet\_BuildMCUDiag()}{Packet\_BuildMCUDiag()}}
+{\footnotesize\ttfamily \label{packet_8h_a4b0138f6dfd42bd87d2ac75bda54e9d5} 
+uint16\+\_\+t Packet\+\_\+\+Build\+MCUDiag (\begin{DoxyParamCaption}\item[{uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{buf}{}\end{DoxyParamCaption})}
+
+
+
+Build MCU diagnostics response packet (uptime, reset, load, task stats). 
+
+
+\begin{DoxyParams}{Parameters}
+{\em buf} & Output buffer. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Total packet length in bytes. 
+\end{DoxyReturn}
+\Hypertarget{packet_8h_a8291c8a70380e5f7dcc82146a2715570}\index{packet.h@{packet.h}!Packet\_BuildTelemetry@{Packet\_BuildTelemetry}}
+\index{Packet\_BuildTelemetry@{Packet\_BuildTelemetry}!packet.h@{packet.h}}
+\doxysubsubsection{\texorpdfstring{Packet\_BuildTelemetry()}{Packet\_BuildTelemetry()}}
+{\footnotesize\ttfamily \label{packet_8h_a8291c8a70380e5f7dcc82146a2715570} 
+uint16\+\_\+t Packet\+\_\+\+Build\+Telemetry (\begin{DoxyParamCaption}\item[{uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{buf}{, }\item[{uint32\+\_\+t}]{telemetry\+\_\+counter}{}\end{DoxyParamCaption})}
+
+
+
+Build telemetry packet. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em buf} & Output buffer. \\
+\hline
+{\em telemetry\+\_\+counter} & Monotonic counter added to telemetry payload. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Total packet length in bytes. 
+\end{DoxyReturn}
+\Hypertarget{packet_8h_a7d193ea13c7b6d741450a9f24d2b4807}\index{packet.h@{packet.h}!Packet\_BuildVersion@{Packet\_BuildVersion}}
+\index{Packet\_BuildVersion@{Packet\_BuildVersion}!packet.h@{packet.h}}
+\doxysubsubsection{\texorpdfstring{Packet\_BuildVersion()}{Packet\_BuildVersion()}}
+{\footnotesize\ttfamily \label{packet_8h_a7d193ea13c7b6d741450a9f24d2b4807} 
+uint16\+\_\+t Packet\+\_\+\+Build\+Version (\begin{DoxyParamCaption}\item[{uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{buf}{}\end{DoxyParamCaption})}
+
+
+
+Build firmware version response packet. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em buf} & Output buffer. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Total packet length in bytes. 
+\end{DoxyReturn}

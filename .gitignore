@@ -54,7 +54,3 @@ PC_Tool/
 .DS_Store
 Thumbs.db
 
-# Doxygen
-html/
-latex/
-docs/

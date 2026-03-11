@@ -1,0 +1,45 @@
+\doxysection{Drivers/\+lis3dsh.h File Reference}
+\hypertarget{lis3dsh_8h}{}\label{lis3dsh_8h}\index{Drivers/lis3dsh.h@{Drivers/lis3dsh.h}}
+
+
+LIS3\+DSH accelerometer minimal configuration driver.  
+
+
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{lis3dsh_8h_a19b572121e9e4d4ea85062e61f5e1d1d}{LIS3\+DSH\+\_\+\+Init}} (void)
+\begin{DoxyCompactList}\small\item\em Initialize LIS3\+DSH configuration registers. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+LIS3\+DSH accelerometer minimal configuration driver. 
+
+Initializes LIS3\+DSH registers for desired ODR/\+axes and FIFO mode.
+
+\begin{DoxyAuthor}{Author}
+M. Sirac 
+\end{DoxyAuthor}
+\begin{DoxyDate}{Date}
+16 Feb 2026 
+\end{DoxyDate}
+
+
+\label{doc-func-members}
+\Hypertarget{lis3dsh_8h_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{lis3dsh_8h_a19b572121e9e4d4ea85062e61f5e1d1d}\index{lis3dsh.h@{lis3dsh.h}!LIS3DSH\_Init@{LIS3DSH\_Init}}
+\index{LIS3DSH\_Init@{LIS3DSH\_Init}!lis3dsh.h@{lis3dsh.h}}
+\doxysubsubsection{\texorpdfstring{LIS3DSH\_Init()}{LIS3DSH\_Init()}}
+{\footnotesize\ttfamily \label{lis3dsh_8h_a19b572121e9e4d4ea85062e61f5e1d1d} 
+void LIS3\+DSH\+\_\+\+Init (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Initialize LIS3\+DSH configuration registers. 
+
+This function writes control registers over SPI.
+
+\begin{DoxyPrecond}{Precondition}
+SPI1 peripheral and PE3 (CS) GPIO must be initialized before calling. 
+\end{DoxyPrecond}

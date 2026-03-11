@@ -1,0 +1,153 @@
+\doxysection{Application/\+alarm.c File Reference}
+\hypertarget{alarm_8c}{}\label{alarm_8c}\index{Application/alarm.c@{Application/alarm.c}}
+
+
+Dynamic acceleration alarm (latched) implementation.  
+
+
+{\ttfamily \+\#include "{}alarm.\+h"{}}\newline
+{\ttfamily \+\#include $<$math.\+h$>$}\newline
+\doxysubsubsection*{Macros}
+\begin{Indent}\textbf{ Alarm configuration}\par
+\begin{DoxyCompactItemize}
+\item 
+\+\#define \doxymbox{\hyperlink{alarm_8c_a4ed5dceb2ae5bcec891f770d73ad7de2}{LIS3\+DSH\+\_\+\+SENSITIVITY\+\_\+\+G\+\_\+\+PER\+\_\+\+LSB}}~(0.\+00006f)
+\begin{DoxyCompactList}\small\item\em LIS3\+DSH sensitivity in g/\+\+LSB. \end{DoxyCompactList}\item 
+\+\#define \doxymbox{\hyperlink{alarm_8c_a3bae5e639c00edc943c122f072030017}{GRAVITY\+\_\+G}}~(1.\+0f)
+\begin{DoxyCompactList}\small\item\em Gravity magnitude in g (used to remove static 1g component). \end{DoxyCompactList}\item 
+\+\#define \doxymbox{\hyperlink{alarm_8c_aeb3a2384e5b85f7238c9dc6bf022872d}{ALARM\+\_\+\+THRESHOLD\+\_\+G}}~(0.\+5f)
+\begin{DoxyCompactList}\small\item\em Alarm threshold in g. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\end{Indent}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{alarm_8c_aa239ab4f1d8122b68b584f614f4ea12b}{Alarm\+\_\+\+Check}} (int16\+\_\+t ax\+\_\+filt, int16\+\_\+t ay\+\_\+filt, int16\+\_\+t az\+\_\+filt)
+\begin{DoxyCompactList}\small\item\em Update alarm state using filtered accelerometer samples (LSB). \end{DoxyCompactList}\item 
+uint8\+\_\+t \doxymbox{\hyperlink{alarm_8c_adebf93d36d588dcb5bb58084601e6d7e}{Alarm\+\_\+\+Is\+Active}} (void)
+\begin{DoxyCompactList}\small\item\em Query whether the alarm is active. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{alarm_8c_afb2d327c761812d3f50457fef40fd8a8}{Alarm\+\_\+\+Clear}} (void)
+\begin{DoxyCompactList}\small\item\em Clear (reset) the latched alarm state. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+static uint8\+\_\+t \doxymbox{\hyperlink{alarm_8c_a4596e94bd46f94477b8fdf716b1b3c0d}{alarm\+\_\+active}} = 0U
+\begin{DoxyCompactList}\small\item\em Latched alarm state (0 = inactive, 1 = active). \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Dynamic acceleration alarm (latched) implementation. 
+
+The alarm converts filtered accelerometer samples (LSB) to g units using the sensor sensitivity, computes the magnitude \texorpdfstring{$\vert$}{|}a\texorpdfstring{$\vert$}{|}, and compares the dynamic component:\+
+
+dynamic\+\_\+acc = \texorpdfstring{$\vert$}{|} \texorpdfstring{$\vert$}{|}a\texorpdfstring{$\vert$}{|} -\/ 1g \texorpdfstring{$\vert$}{|}
+
+If dynamic\+\_\+acc exceeds the configured threshold, the alarm becomes active and remains active until cleared by \doxylink{alarm_8c_afb2d327c761812d3f50457fef40fd8a8}{Alarm\+\_\+\+Clear()}.
+
+\begin{DoxyAuthor}{Author}
+M. Sirac 
+\end{DoxyAuthor}
+\begin{DoxyDate}{Date}
+17 Feb 2026 
+\end{DoxyDate}
+
+
+\label{doc-define-members}
+\Hypertarget{alarm_8c_doc-define-members}
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{alarm_8c_aeb3a2384e5b85f7238c9dc6bf022872d}\index{alarm.c@{alarm.c}!ALARM\_THRESHOLD\_G@{ALARM\_THRESHOLD\_G}}
+\index{ALARM\_THRESHOLD\_G@{ALARM\_THRESHOLD\_G}!alarm.c@{alarm.c}}
+\doxysubsubsection{\texorpdfstring{ALARM\_THRESHOLD\_G}{ALARM\_THRESHOLD\_G}}
+{\footnotesize\ttfamily \label{alarm_8c_aeb3a2384e5b85f7238c9dc6bf022872d} 
+\+\#define ALARM\+\_\+\+THRESHOLD\+\_\+G~(0.\+5f)}
+
+
+
+Alarm threshold in g. 
+
+Example:\+ 0.\+5 g corresponds to approximately 4.\+9 m/\+s\texorpdfstring{$^\wedge$}{\string^}2. \Hypertarget{alarm_8c_a3bae5e639c00edc943c122f072030017}\index{alarm.c@{alarm.c}!GRAVITY\_G@{GRAVITY\_G}}
+\index{GRAVITY\_G@{GRAVITY\_G}!alarm.c@{alarm.c}}
+\doxysubsubsection{\texorpdfstring{GRAVITY\_G}{GRAVITY\_G}}
+{\footnotesize\ttfamily \label{alarm_8c_a3bae5e639c00edc943c122f072030017} 
+\+\#define GRAVITY\+\_\+G~(1.\+0f)}
+
+
+
+Gravity magnitude in g (used to remove static 1g component). 
+
+\Hypertarget{alarm_8c_a4ed5dceb2ae5bcec891f770d73ad7de2}\index{alarm.c@{alarm.c}!LIS3DSH\_SENSITIVITY\_G\_PER\_LSB@{LIS3DSH\_SENSITIVITY\_G\_PER\_LSB}}
+\index{LIS3DSH\_SENSITIVITY\_G\_PER\_LSB@{LIS3DSH\_SENSITIVITY\_G\_PER\_LSB}!alarm.c@{alarm.c}}
+\doxysubsubsection{\texorpdfstring{LIS3DSH\_SENSITIVITY\_G\_PER\_LSB}{LIS3DSH\_SENSITIVITY\_G\_PER\_LSB}}
+{\footnotesize\ttfamily \label{alarm_8c_a4ed5dceb2ae5bcec891f770d73ad7de2} 
+\+\#define LIS3\+DSH\+\_\+\+SENSITIVITY\+\_\+\+G\+\_\+\+PER\+\_\+\+LSB~(0.\+00006f)}
+
+
+
+LIS3\+DSH sensitivity in g/\+\+LSB. 
+
+Typical value:\+ 0.\+06 mg/\+\+LSB = 0.\+00006 g/\+\+LSB. Adjust according to the selected full-\/scale setting and sensor datasheet. 
+
+\label{doc-func-members}
+\Hypertarget{alarm_8c_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{alarm_8c_aa239ab4f1d8122b68b584f614f4ea12b}\index{alarm.c@{alarm.c}!Alarm\_Check@{Alarm\_Check}}
+\index{Alarm\_Check@{Alarm\_Check}!alarm.c@{alarm.c}}
+\doxysubsubsection{\texorpdfstring{Alarm\_Check()}{Alarm\_Check()}}
+{\footnotesize\ttfamily \label{alarm_8c_aa239ab4f1d8122b68b584f614f4ea12b} 
+void Alarm\+\_\+\+Check (\begin{DoxyParamCaption}\item[{int16\+\_\+t}]{ax\+\_\+filt}{, }\item[{int16\+\_\+t}]{ay\+\_\+filt}{, }\item[{int16\+\_\+t}]{az\+\_\+filt}{}\end{DoxyParamCaption})}
+
+
+
+Update alarm state using filtered accelerometer samples (LSB). 
+
+This function computes the acceleration magnitude, removes the 1g gravity component, and triggers the alarm if the configured threshold is exceeded.
+
+
+\begin{DoxyParams}{Parameters}
+{\em ax\+\_\+filt} & Filtered acceleration on X axis in LSB. \\
+\hline
+{\em ay\+\_\+filt} & Filtered acceleration on Y axis in LSB. \\
+\hline
+{\em az\+\_\+filt} & Filtered acceleration on Z axis in LSB.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyNote}{Note}
+The alarm is latched. When active, it will not automatically clear even if the acceleration returns below the threshold. 
+\end{DoxyNote}
+\Hypertarget{alarm_8c_afb2d327c761812d3f50457fef40fd8a8}\index{alarm.c@{alarm.c}!Alarm\_Clear@{Alarm\_Clear}}
+\index{Alarm\_Clear@{Alarm\_Clear}!alarm.c@{alarm.c}}
+\doxysubsubsection{\texorpdfstring{Alarm\_Clear()}{Alarm\_Clear()}}
+{\footnotesize\ttfamily \label{alarm_8c_afb2d327c761812d3f50457fef40fd8a8} 
+void Alarm\+\_\+\+Clear (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Clear (reset) the latched alarm state. 
+
+\Hypertarget{alarm_8c_adebf93d36d588dcb5bb58084601e6d7e}\index{alarm.c@{alarm.c}!Alarm\_IsActive@{Alarm\_IsActive}}
+\index{Alarm\_IsActive@{Alarm\_IsActive}!alarm.c@{alarm.c}}
+\doxysubsubsection{\texorpdfstring{Alarm\_IsActive()}{Alarm\_IsActive()}}
+{\footnotesize\ttfamily \label{alarm_8c_adebf93d36d588dcb5bb58084601e6d7e} 
+uint8\+\_\+t Alarm\+\_\+\+Is\+Active (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Query whether the alarm is active. 
+
+\begin{DoxyReturn}{Returns}
+1 if alarm is active (latched), 0 otherwise. 
+\end{DoxyReturn}
+
+
+\label{doc-var-members}
+\Hypertarget{alarm_8c_doc-var-members}
+\doxysubsection{Variable Documentation}
+\Hypertarget{alarm_8c_a4596e94bd46f94477b8fdf716b1b3c0d}\index{alarm.c@{alarm.c}!alarm\_active@{alarm\_active}}
+\index{alarm\_active@{alarm\_active}!alarm.c@{alarm.c}}
+\doxysubsubsection{\texorpdfstring{alarm\_active}{alarm\_active}}
+{\footnotesize\ttfamily \label{alarm_8c_a4596e94bd46f94477b8fdf716b1b3c0d} 
+uint8\+\_\+t alarm\+\_\+active = 0U\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Latched alarm state (0 = inactive, 1 = active). 
+

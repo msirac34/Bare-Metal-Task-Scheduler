@@ -1,0 +1,78 @@
+\doxysection{packet.\+h}
+\hypertarget{packet_8h_source}{}\label{packet_8h_source}\index{Application/packet.h@{Application/packet.h}}
+\doxymbox{\hyperlink{packet_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ }
+\DoxyCodeLine{00021\ }
+\DoxyCodeLine{00022\ \textcolor{preprocessor}{\#ifndef\ PACKET\_H\_}}
+\DoxyCodeLine{00023\ \textcolor{preprocessor}{\#define\ PACKET\_H\_}}
+\DoxyCodeLine{00024\ }
+\DoxyCodeLine{00025\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
+\DoxyCodeLine{00026\ \textcolor{keyword}{extern}\ \textcolor{stringliteral}{"{}C"{}}\ \{}
+\DoxyCodeLine{00027\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00028\ }
+\DoxyCodeLine{00029\ \textcolor{preprocessor}{\#include\ <stdint.h>}}
+\DoxyCodeLine{00030\ }
+\DoxyCodeLine{00031\ \textcolor{comment}{/*\ =====================\ Frame\ header\ =====================\ */}}
+\DoxyCodeLine{00032\ }
+\DoxyCodeLine{00034\ \textcolor{preprocessor}{\#define\ PACKET\_HEADER1\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 0xAAU}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00036\ \textcolor{preprocessor}{\#define\ PACKET\_HEADER2\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 0x55U}}
+\DoxyCodeLine{00037\ }
+\DoxyCodeLine{00038\ \textcolor{comment}{/*\ =====================\ Packet\ types\ =====================\ */}}
+\DoxyCodeLine{00039\ }
+\DoxyCodeLine{00041\ \textcolor{preprocessor}{\#define\ PACKET\_TYPE\_VERSION\_REQ\ \ \ \ \ \ \ \ \ 0x01U}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00043\ \textcolor{preprocessor}{\#define\ PACKET\_TYPE\_VERSION\_RESP\ \ \ \ \ \ \ \ 0x81U}}
+\DoxyCodeLine{00044\ }
+\DoxyCodeLine{00046\ \textcolor{preprocessor}{\#define\ PACKET\_TYPE\_COMM\_DIAG\_REQ\ \ \ \ \ \ \ 0x02U}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00048\ \textcolor{preprocessor}{\#define\ PACKET\_TYPE\_COMM\_DIAG\_RESP\ \ \ \ \ \ 0x82U}}
+\DoxyCodeLine{00049\ }
+\DoxyCodeLine{00051\ \textcolor{preprocessor}{\#define\ PACKET\_TYPE\_MCU\_DIAG\_REQ\ \ \ \ \ \ \ \ 0x03U}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00053\ \textcolor{preprocessor}{\#define\ PACKET\_TYPE\_MCU\_DIAG\_RESP\ \ \ \ \ \ \ 0x83U}}
+\DoxyCodeLine{00054\ }
+\DoxyCodeLine{00056\ \textcolor{preprocessor}{\#define\ PACKET\_TYPE\_ALARM\_CLEAR\_REQ\ \ \ \ \ 0x04U}}
+\DoxyCodeLine{00057\ }
+\DoxyCodeLine{00059\ \textcolor{preprocessor}{\#define\ PACKET\_TYPE\_TELEMETRY\ \ \ \ \ \ \ \ \ \ \ 0x10U}}
+\DoxyCodeLine{00060\ }
+\DoxyCodeLine{00061\ \textcolor{comment}{/*\ =====================\ Telemetry\ flags\ =====================\ */}}
+\DoxyCodeLine{00062\ }
+\DoxyCodeLine{00064\ \textcolor{preprocessor}{\#define\ PACKET\_SENSOR\_FLAG\_MEMS\_VALID\ \ \ (1U\ <<\ 0)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00066\ \textcolor{preprocessor}{\#define\ PACKET\_SENSOR\_FLAG\_TEMP\_VALID\ \ \ (1U\ <<\ 1)}}
+\DoxyCodeLine{00067\ }
+\DoxyCodeLine{00068\ \textcolor{comment}{/*\ =====================\ Firmware\ version\ =====================\ */}}
+\DoxyCodeLine{00069\ \textcolor{comment}{/*\ Preferably\ move\ these\ to\ config.h\ or\ a\ version.h\ */}}
+\DoxyCodeLine{00070\ \textcolor{preprocessor}{\#define\ FW\_MAJOR\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 1U}}
+\DoxyCodeLine{00071\ \textcolor{preprocessor}{\#define\ FW\_MINOR\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 0U}}
+\DoxyCodeLine{00072\ \textcolor{preprocessor}{\#define\ BUILD\_NUMBER\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 11U}}
+\DoxyCodeLine{00073\ }
+\DoxyCodeLine{00077\ \textcolor{preprocessor}{\#define\ TLM\_DMA\_UART\_TX\_BUSY\ \ \ (1U<<0)}}
+\DoxyCodeLine{00078\ \textcolor{preprocessor}{\#define\ TLM\_DMA\_UART\_RX\_READY\ \ (1U<<1)}}
+\DoxyCodeLine{00079\ \textcolor{preprocessor}{\#define\ TLM\_DMA\_SPI\_BUSY\ \ \ \ \ \ \ (1U<<2)}}
+\DoxyCodeLine{00080\ \textcolor{preprocessor}{\#define\ TLM\_DMA\_MEMS\_READY\ \ \ \ \ (1U<<3)}}
+\DoxyCodeLine{00081\ \textcolor{preprocessor}{\#define\ TLM\_DMA\_ADC\_ACTIVE\ \ \ \ \ (1U<<4)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00083\ }
+\DoxyCodeLine{00087\ \textcolor{preprocessor}{\#define\ TLM\_SCH\_DEADLINE\_MISS\ \ \ \ \ (1U\ <<\ 0)}}
+\DoxyCodeLine{00088\ \textcolor{preprocessor}{\#define\ TLM\_SCH\_FRAME\_OVERRUN\ \ \ \ \ (1U\ <<\ 1)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00090\ }
+\DoxyCodeLine{00091\ \textcolor{comment}{/*\ =====================\ Application-\/specific\ constants\ =====================\ */}}
+\DoxyCodeLine{00092\ }
+\DoxyCodeLine{00097\ \textcolor{preprocessor}{\#define\ PACKET\_TASK\_COUNT\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 7U}}
+\DoxyCodeLine{00098\ }
+\DoxyCodeLine{00099\ \textcolor{comment}{/*\ =====================\ Packet\ builder\ API\ =====================\ */}}
+\DoxyCodeLine{00100\ }
+\DoxyCodeLine{00106\ uint16\_t\ \doxymbox{\hyperlink{packet_8h_a7d193ea13c7b6d741450a9f24d2b4807}{Packet\_BuildVersion}}(uint8\_t\ *buf);}
+\DoxyCodeLine{00107\ }
+\DoxyCodeLine{00113\ uint16\_t\ \doxymbox{\hyperlink{packet_8h_a9931cd5c37ccd129618680e73ed62238}{Packet\_BuildCommDiag}}(uint8\_t\ *buf);}
+\DoxyCodeLine{00114\ }
+\DoxyCodeLine{00120\ uint16\_t\ \doxymbox{\hyperlink{packet_8h_a4b0138f6dfd42bd87d2ac75bda54e9d5}{Packet\_BuildMCUDiag}}(uint8\_t\ *buf);}
+\DoxyCodeLine{00121\ }
+\DoxyCodeLine{00128\ uint16\_t\ \doxymbox{\hyperlink{packet_8h_a8291c8a70380e5f7dcc82146a2715570}{Packet\_BuildTelemetry}}(uint8\_t\ *buf,\ uint32\_t\ telemetry\_counter);}
+\DoxyCodeLine{00129\ }
+\DoxyCodeLine{00136\ uint16\_t\ \doxymbox{\hyperlink{packet_8h_a9e9d6c5731033c8d900194bc166f871d}{CRC16\_Calc}}(\textcolor{keyword}{const}\ uint8\_t\ *data,\ uint16\_t\ len);}
+\DoxyCodeLine{00137\ }
+\DoxyCodeLine{00138\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
+\DoxyCodeLine{00139\ \}}
+\DoxyCodeLine{00140\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00141\ }
+\DoxyCodeLine{00142\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ PACKET\_H\_\ */}\textcolor{preprocessor}{}}
+
+\end{DoxyCode}

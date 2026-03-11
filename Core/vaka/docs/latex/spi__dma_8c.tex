@@ -1,0 +1,237 @@
+\doxysection{Drivers/\+spi\+\_\+dma.c File Reference}
+\hypertarget{spi__dma_8c}{}\label{spi__dma_8c}\index{Drivers/spi\_dma.c@{Drivers/spi\_dma.c}}
+
+
+SPI1 + DMA2 circular MEMS readout driver implementation.  
+
+
+{\ttfamily \+\#include "{}spi\+\_\+dma.\+h"{}}\newline
+{\ttfamily \+\#include "{}stm32f4xx.\+h"{}}\newline
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\+\#define \doxymbox{\hyperlink{spi__dma_8c_a66f1191833185a28be230649fd9e9874}{SPI\+\_\+\+DMA\+\_\+\+FRAME\+\_\+\+SIZE}}~(6U)
+\begin{DoxyCompactList}\small\item\em 6-\/byte output frame:\+ XL,XH,YL,YH,ZL,ZH (OUT\+\_\+\+X\+\_\+L..OUT\+\_\+\+Z\+\_\+H). \end{DoxyCompactList}\item 
+\+\#define \doxymbox{\hyperlink{spi__dma_8c_abae9abcb4891d8d427f43643f5513943}{LIS3\+DSH\+\_\+\+CMD\+\_\+\+READ\+\_\+\+OUT\+\_\+\+XYZ}}
+\begin{DoxyCompactList}\small\item\em Burst-\/read command for output registers (OUT\+\_\+\+X\+\_\+L..OUT\+\_\+\+Z\+\_\+H). \end{DoxyCompactList}\item 
+\+\#define \doxymbox{\hyperlink{spi__dma_8c_ae6e35f5383aa41184472901c635631e3}{MEMS\+\_\+\+CS\+\_\+\+LOW}}()
+\item 
+\+\#define \doxymbox{\hyperlink{spi__dma_8c_a4ea9e9df254162a78132863e13263e7c}{MEMS\+\_\+\+CS\+\_\+\+HIGH}}()
+\end{DoxyCompactItemize}
+\begin{Indent}\textbf{ LIS3\+DSH SPI command masks}\par
+\begin{DoxyCompactItemize}
+\item 
+\+\#define \doxymbox{\hyperlink{spi__dma_8c_ac81e61b2c668ecffc7296d57c7927ee9}{LIS3\+DSH\+\_\+\+SPI\+\_\+\+READ\+\_\+\+MASK}}~(0x80U)
+\item 
+\+\#define \doxymbox{\hyperlink{spi__dma_8c_a0bdf74d73d80cbd1e83caae8053da750}{LIS3\+DSH\+\_\+\+SPI\+\_\+\+AUTO\+\_\+\+INC\+\_\+\+MASK}}~(0x40U)
+\item 
+\+\#define \doxymbox{\hyperlink{spi__dma_8c_a6d6791cb9d400ac86f150148d300d5e3}{LIS3\+DSH\+\_\+\+REG\+\_\+\+OUT\+\_\+\+X\+\_\+L}}~(0x28U)
+\end{DoxyCompactItemize}
+\end{Indent}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+uint8\+\_\+t \doxymbox{\hyperlink{spi__dma_8c_ae58b2268b2fb497b377dcd767da4b9d3}{SPI\+\_\+\+DMA\+\_\+\+Is\+Data\+Ready}} (void)
+\item 
+void \doxymbox{\hyperlink{spi__dma_8c_a0def66d6543ae2d9ab55f91d9f70e7a4}{SPI\+\_\+\+DMA\+\_\+\+Clear\+Data\+Ready}} (void)
+\item 
+const uint8\+\_\+t \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{spi__dma_8c_a153ff5c8c585268307aa684c5bca55dc}{SPI\+\_\+\+DMA\+\_\+\+Get\+Rx\+Buffer}} (void)
+\begin{DoxyCompactList}\small\item\em Get pointer to latest RX buffer. \end{DoxyCompactList}\item 
+uint8\+\_\+t \doxymbox{\hyperlink{spi__dma_8c_accf64a9857672a64c8294b1f38488a7b}{SPI\+\_\+\+DMA\+\_\+\+Is\+Busy}} (void)
+\item 
+void \doxymbox{\hyperlink{spi__dma_8c_a6f7e269a4b847dd9643cdc477fd8608f}{SPI\+\_\+\+DMA\+\_\+\+Init}} (void)
+\item 
+void \doxymbox{\hyperlink{spi__dma_8c_a1c2ee005b37750b380aa5591e5ad7165}{SPI\+\_\+\+DMA\+\_\+\+Start}} (void)
+\item 
+void \doxymbox{\hyperlink{spi__dma_8c_a7e367d7c7b74485c4c75cdef30ad01e1}{DMA2\+\_\+\+Stream2\+\_\+\+IRQHandler}} (void)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+static uint8\+\_\+t \doxymbox{\hyperlink{spi__dma_8c_af05bff7d9f6db5e52b32a6e0ecb10afa}{tx\+\_\+buffer}} \+[\doxymbox{\hyperlink{spi__dma_8c_a66f1191833185a28be230649fd9e9874}{SPI\+\_\+\+DMA\+\_\+\+FRAME\+\_\+\+SIZE}}]\+ = \{ \doxymbox{\hyperlink{spi__dma_8c_abae9abcb4891d8d427f43643f5513943}{LIS3\+DSH\+\_\+\+CMD\+\_\+\+READ\+\_\+\+OUT\+\_\+\+XYZ}}, 0U, 0U, 0U, 0U, 0U \}
+\begin{DoxyCompactList}\small\item\em SPI TX command frame for LIS3\+DSH burst read. \end{DoxyCompactList}\item 
+static volatile uint8\+\_\+t \doxymbox{\hyperlink{spi__dma_8c_a50dc534fff28f8afd10a4480cd138dfa}{rx\+\_\+buffer}} \+[\doxymbox{\hyperlink{spi__dma_8c_a66f1191833185a28be230649fd9e9874}{SPI\+\_\+\+DMA\+\_\+\+FRAME\+\_\+\+SIZE}}]\+
+\item 
+static volatile uint8\+\_\+t \doxymbox{\hyperlink{spi__dma_8c_a5cf4a292f66e976d7ba0d706e2c116cf}{mems\+\_\+data\+\_\+ready}} = 0U
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+SPI1 + DMA2 circular MEMS readout driver implementation. 
+
+Hardware:\+
+\begin{DoxyItemize}
+\item SPI1 on PA5(\+SCK), PA6(\+MISO), PA7(\+MOSI) AF5
+\item CS on PE3 (manual control)
+\item DMA2 Stream2 (RX), Stream3 (TX), Channel 3
+\end{DoxyItemize}
+
+\begin{DoxyAuthor}{Author}
+M. Sirac 
+\end{DoxyAuthor}
+\begin{DoxyDate}{Date}
+12 Feb 2026 
+\end{DoxyDate}
+
+
+\label{doc-define-members}
+\Hypertarget{spi__dma_8c_doc-define-members}
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{spi__dma_8c_abae9abcb4891d8d427f43643f5513943}\index{spi\_dma.c@{spi\_dma.c}!LIS3DSH\_CMD\_READ\_OUT\_XYZ@{LIS3DSH\_CMD\_READ\_OUT\_XYZ}}
+\index{LIS3DSH\_CMD\_READ\_OUT\_XYZ@{LIS3DSH\_CMD\_READ\_OUT\_XYZ}!spi\_dma.c@{spi\_dma.c}}
+\doxysubsubsection{\texorpdfstring{LIS3DSH\_CMD\_READ\_OUT\_XYZ}{LIS3DSH\_CMD\_READ\_OUT\_XYZ}}
+{\footnotesize\ttfamily \label{spi__dma_8c_abae9abcb4891d8d427f43643f5513943} 
+\+\#define LIS3\+DSH\+\_\+\+CMD\+\_\+\+READ\+\_\+\+OUT\+\_\+\+XYZ}
+
+{\bfseries Value:\+}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{(uint8\_t)(\doxymbox{\hyperlink{spi__dma_8c_ac81e61b2c668ecffc7296d57c7927ee9}{LIS3DSH\_SPI\_READ\_MASK}}\ |\ \(\backslash\)}
+\DoxyCodeLine{\doxymbox{\hyperlink{spi__dma_8c_a0bdf74d73d80cbd1e83caae8053da750}{LIS3DSH\_SPI\_AUTO\_INC\_MASK}}\ |\ \(\backslash\)}
+\DoxyCodeLine{\doxymbox{\hyperlink{spi__dma_8c_a6d6791cb9d400ac86f150148d300d5e3}{LIS3DSH\_REG\_OUT\_X\_L}})}
+
+\end{DoxyCode}
+
+
+Burst-\/read command for output registers (OUT\+\_\+\+X\+\_\+L..OUT\+\_\+\+Z\+\_\+H). 
+
+\Hypertarget{spi__dma_8c_a6d6791cb9d400ac86f150148d300d5e3}\index{spi\_dma.c@{spi\_dma.c}!LIS3DSH\_REG\_OUT\_X\_L@{LIS3DSH\_REG\_OUT\_X\_L}}
+\index{LIS3DSH\_REG\_OUT\_X\_L@{LIS3DSH\_REG\_OUT\_X\_L}!spi\_dma.c@{spi\_dma.c}}
+\doxysubsubsection{\texorpdfstring{LIS3DSH\_REG\_OUT\_X\_L}{LIS3DSH\_REG\_OUT\_X\_L}}
+{\footnotesize\ttfamily \label{spi__dma_8c_a6d6791cb9d400ac86f150148d300d5e3} 
+\+\#define LIS3\+DSH\+\_\+\+REG\+\_\+\+OUT\+\_\+\+X\+\_\+L~(0x28U)}
+
+Start address of output registers \Hypertarget{spi__dma_8c_a0bdf74d73d80cbd1e83caae8053da750}\index{spi\_dma.c@{spi\_dma.c}!LIS3DSH\_SPI\_AUTO\_INC\_MASK@{LIS3DSH\_SPI\_AUTO\_INC\_MASK}}
+\index{LIS3DSH\_SPI\_AUTO\_INC\_MASK@{LIS3DSH\_SPI\_AUTO\_INC\_MASK}!spi\_dma.c@{spi\_dma.c}}
+\doxysubsubsection{\texorpdfstring{LIS3DSH\_SPI\_AUTO\_INC\_MASK}{LIS3DSH\_SPI\_AUTO\_INC\_MASK}}
+{\footnotesize\ttfamily \label{spi__dma_8c_a0bdf74d73d80cbd1e83caae8053da750} 
+\+\#define LIS3\+DSH\+\_\+\+SPI\+\_\+\+AUTO\+\_\+\+INC\+\_\+\+MASK~(0x40U)}
+
+Auto-\/increment for multi-\/byte \Hypertarget{spi__dma_8c_ac81e61b2c668ecffc7296d57c7927ee9}\index{spi\_dma.c@{spi\_dma.c}!LIS3DSH\_SPI\_READ\_MASK@{LIS3DSH\_SPI\_READ\_MASK}}
+\index{LIS3DSH\_SPI\_READ\_MASK@{LIS3DSH\_SPI\_READ\_MASK}!spi\_dma.c@{spi\_dma.c}}
+\doxysubsubsection{\texorpdfstring{LIS3DSH\_SPI\_READ\_MASK}{LIS3DSH\_SPI\_READ\_MASK}}
+{\footnotesize\ttfamily \label{spi__dma_8c_ac81e61b2c668ecffc7296d57c7927ee9} 
+\+\#define LIS3\+DSH\+\_\+\+SPI\+\_\+\+READ\+\_\+\+MASK~(0x80U)}
+
+READ bit \Hypertarget{spi__dma_8c_a4ea9e9df254162a78132863e13263e7c}\index{spi\_dma.c@{spi\_dma.c}!MEMS\_CS\_HIGH@{MEMS\_CS\_HIGH}}
+\index{MEMS\_CS\_HIGH@{MEMS\_CS\_HIGH}!spi\_dma.c@{spi\_dma.c}}
+\doxysubsubsection{\texorpdfstring{MEMS\_CS\_HIGH}{MEMS\_CS\_HIGH}}
+{\footnotesize\ttfamily \label{spi__dma_8c_a4ea9e9df254162a78132863e13263e7c} 
+\+\#define MEMS\+\_\+\+CS\+\_\+\+HIGH(\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+{\bfseries Value:\+}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keywordflow}{do}\ \{\ GPIOE-\/>BSRR\ =\ GPIO\_BSRR\_BS3;\ \}\ \textcolor{keywordflow}{while}\ (0)}
+
+\end{DoxyCode}
+\Hypertarget{spi__dma_8c_ae6e35f5383aa41184472901c635631e3}\index{spi\_dma.c@{spi\_dma.c}!MEMS\_CS\_LOW@{MEMS\_CS\_LOW}}
+\index{MEMS\_CS\_LOW@{MEMS\_CS\_LOW}!spi\_dma.c@{spi\_dma.c}}
+\doxysubsubsection{\texorpdfstring{MEMS\_CS\_LOW}{MEMS\_CS\_LOW}}
+{\footnotesize\ttfamily \label{spi__dma_8c_ae6e35f5383aa41184472901c635631e3} 
+\+\#define MEMS\+\_\+\+CS\+\_\+\+LOW(\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+{\bfseries Value:\+}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keywordflow}{do}\ \{\ GPIOE-\/>BSRR\ =\ GPIO\_BSRR\_BR3;\ \}\ \textcolor{keywordflow}{while}\ (0)}
+
+\end{DoxyCode}
+\Hypertarget{spi__dma_8c_a66f1191833185a28be230649fd9e9874}\index{spi\_dma.c@{spi\_dma.c}!SPI\_DMA\_FRAME\_SIZE@{SPI\_DMA\_FRAME\_SIZE}}
+\index{SPI\_DMA\_FRAME\_SIZE@{SPI\_DMA\_FRAME\_SIZE}!spi\_dma.c@{spi\_dma.c}}
+\doxysubsubsection{\texorpdfstring{SPI\_DMA\_FRAME\_SIZE}{SPI\_DMA\_FRAME\_SIZE}}
+{\footnotesize\ttfamily \label{spi__dma_8c_a66f1191833185a28be230649fd9e9874} 
+\+\#define SPI\+\_\+\+DMA\+\_\+\+FRAME\+\_\+\+SIZE~(6U)}
+
+
+
+6-\/byte output frame:\+ XL,XH,YL,YH,ZL,ZH (OUT\+\_\+\+X\+\_\+L..OUT\+\_\+\+Z\+\_\+H). 
+
+
+
+\label{doc-func-members}
+\Hypertarget{spi__dma_8c_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{spi__dma_8c_a7e367d7c7b74485c4c75cdef30ad01e1}\index{spi\_dma.c@{spi\_dma.c}!DMA2\_Stream2\_IRQHandler@{DMA2\_Stream2\_IRQHandler}}
+\index{DMA2\_Stream2\_IRQHandler@{DMA2\_Stream2\_IRQHandler}!spi\_dma.c@{spi\_dma.c}}
+\doxysubsubsection{\texorpdfstring{DMA2\_Stream2\_IRQHandler()}{DMA2\_Stream2\_IRQHandler()}}
+{\footnotesize\ttfamily \label{spi__dma_8c_a7e367d7c7b74485c4c75cdef30ad01e1} 
+void DMA2\+\_\+\+Stream2\+\_\+\+IRQHandler (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{spi__dma_8c_a0def66d6543ae2d9ab55f91d9f70e7a4}\index{spi\_dma.c@{spi\_dma.c}!SPI\_DMA\_ClearDataReady@{SPI\_DMA\_ClearDataReady}}
+\index{SPI\_DMA\_ClearDataReady@{SPI\_DMA\_ClearDataReady}!spi\_dma.c@{spi\_dma.c}}
+\doxysubsubsection{\texorpdfstring{SPI\_DMA\_ClearDataReady()}{SPI\_DMA\_ClearDataReady()}}
+{\footnotesize\ttfamily \label{spi__dma_8c_a0def66d6543ae2d9ab55f91d9f70e7a4} 
+void SPI\+\_\+\+DMA\+\_\+\+Clear\+Data\+Ready (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{spi__dma_8c_a153ff5c8c585268307aa684c5bca55dc}\index{spi\_dma.c@{spi\_dma.c}!SPI\_DMA\_GetRxBuffer@{SPI\_DMA\_GetRxBuffer}}
+\index{SPI\_DMA\_GetRxBuffer@{SPI\_DMA\_GetRxBuffer}!spi\_dma.c@{spi\_dma.c}}
+\doxysubsubsection{\texorpdfstring{SPI\_DMA\_GetRxBuffer()}{SPI\_DMA\_GetRxBuffer()}}
+{\footnotesize\ttfamily \label{spi__dma_8c_a153ff5c8c585268307aa684c5bca55dc} 
+const uint8\+\_\+t \texorpdfstring{$\ast$}{*} SPI\+\_\+\+DMA\+\_\+\+Get\+Rx\+Buffer (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Get pointer to latest RX buffer. 
+
+\begin{DoxyReturn}{Returns}
+Pointer to a buffer of size SPI\+\_\+\+DMA\+\_\+\+FRAME\+\_\+\+SIZE. 
+\end{DoxyReturn}
+\Hypertarget{spi__dma_8c_a6f7e269a4b847dd9643cdc477fd8608f}\index{spi\_dma.c@{spi\_dma.c}!SPI\_DMA\_Init@{SPI\_DMA\_Init}}
+\index{SPI\_DMA\_Init@{SPI\_DMA\_Init}!spi\_dma.c@{spi\_dma.c}}
+\doxysubsubsection{\texorpdfstring{SPI\_DMA\_Init()}{SPI\_DMA\_Init()}}
+{\footnotesize\ttfamily \label{spi__dma_8c_a6f7e269a4b847dd9643cdc477fd8608f} 
+void SPI\+\_\+\+DMA\+\_\+\+Init (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{spi__dma_8c_accf64a9857672a64c8294b1f38488a7b}\index{spi\_dma.c@{spi\_dma.c}!SPI\_DMA\_IsBusy@{SPI\_DMA\_IsBusy}}
+\index{SPI\_DMA\_IsBusy@{SPI\_DMA\_IsBusy}!spi\_dma.c@{spi\_dma.c}}
+\doxysubsubsection{\texorpdfstring{SPI\_DMA\_IsBusy()}{SPI\_DMA\_IsBusy()}}
+{\footnotesize\ttfamily \label{spi__dma_8c_accf64a9857672a64c8294b1f38488a7b} 
+uint8\+\_\+t SPI\+\_\+\+DMA\+\_\+\+Is\+Busy (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{spi__dma_8c_ae58b2268b2fb497b377dcd767da4b9d3}\index{spi\_dma.c@{spi\_dma.c}!SPI\_DMA\_IsDataReady@{SPI\_DMA\_IsDataReady}}
+\index{SPI\_DMA\_IsDataReady@{SPI\_DMA\_IsDataReady}!spi\_dma.c@{spi\_dma.c}}
+\doxysubsubsection{\texorpdfstring{SPI\_DMA\_IsDataReady()}{SPI\_DMA\_IsDataReady()}}
+{\footnotesize\ttfamily \label{spi__dma_8c_ae58b2268b2fb497b377dcd767da4b9d3} 
+uint8\+\_\+t SPI\+\_\+\+DMA\+\_\+\+Is\+Data\+Ready (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{spi__dma_8c_a1c2ee005b37750b380aa5591e5ad7165}\index{spi\_dma.c@{spi\_dma.c}!SPI\_DMA\_Start@{SPI\_DMA\_Start}}
+\index{SPI\_DMA\_Start@{SPI\_DMA\_Start}!spi\_dma.c@{spi\_dma.c}}
+\doxysubsubsection{\texorpdfstring{SPI\_DMA\_Start()}{SPI\_DMA\_Start()}}
+{\footnotesize\ttfamily \label{spi__dma_8c_a1c2ee005b37750b380aa5591e5ad7165} 
+void SPI\+\_\+\+DMA\+\_\+\+Start (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+\label{doc-var-members}
+\Hypertarget{spi__dma_8c_doc-var-members}
+\doxysubsection{Variable Documentation}
+\Hypertarget{spi__dma_8c_a5cf4a292f66e976d7ba0d706e2c116cf}\index{spi\_dma.c@{spi\_dma.c}!mems\_data\_ready@{mems\_data\_ready}}
+\index{mems\_data\_ready@{mems\_data\_ready}!spi\_dma.c@{spi\_dma.c}}
+\doxysubsubsection{\texorpdfstring{mems\_data\_ready}{mems\_data\_ready}}
+{\footnotesize\ttfamily \label{spi__dma_8c_a5cf4a292f66e976d7ba0d706e2c116cf} 
+volatile uint8\+\_\+t mems\+\_\+data\+\_\+ready = 0U\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{spi__dma_8c_a50dc534fff28f8afd10a4480cd138dfa}\index{spi\_dma.c@{spi\_dma.c}!rx\_buffer@{rx\_buffer}}
+\index{rx\_buffer@{rx\_buffer}!spi\_dma.c@{spi\_dma.c}}
+\doxysubsubsection{\texorpdfstring{rx\_buffer}{rx\_buffer}}
+{\footnotesize\ttfamily \label{spi__dma_8c_a50dc534fff28f8afd10a4480cd138dfa} 
+volatile uint8\+\_\+t rx\+\_\+buffer\+[\doxymbox{\hyperlink{spi__dma_8c_a66f1191833185a28be230649fd9e9874}{SPI\+\_\+\+DMA\+\_\+\+FRAME\+\_\+\+SIZE}}]\+\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{spi__dma_8c_af05bff7d9f6db5e52b32a6e0ecb10afa}\index{spi\_dma.c@{spi\_dma.c}!tx\_buffer@{tx\_buffer}}
+\index{tx\_buffer@{tx\_buffer}!spi\_dma.c@{spi\_dma.c}}
+\doxysubsubsection{\texorpdfstring{tx\_buffer}{tx\_buffer}}
+{\footnotesize\ttfamily \label{spi__dma_8c_af05bff7d9f6db5e52b32a6e0ecb10afa} 
+uint8\+\_\+t tx\+\_\+buffer\+[\doxymbox{\hyperlink{spi__dma_8c_a66f1191833185a28be230649fd9e9874}{SPI\+\_\+\+DMA\+\_\+\+FRAME\+\_\+\+SIZE}}]\+ = \{ \doxymbox{\hyperlink{spi__dma_8c_abae9abcb4891d8d427f43643f5513943}{LIS3\+DSH\+\_\+\+CMD\+\_\+\+READ\+\_\+\+OUT\+\_\+\+XYZ}}, 0U, 0U, 0U, 0U, 0U \}\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+SPI TX command frame for LIS3\+DSH burst read. 
+
+First byte combines:\+
+\begin{DoxyItemize}
+\item READ bit (0x80)
+\item Auto-\/increment bit (0x40) for multi-\/byte read
+\item Start address OUT\+\_\+\+X\+\_\+L (0x28)
+\end{DoxyItemize}
+
+Therefore:\+ 0x80 \texorpdfstring{$\vert$}{|} 0x40 \texorpdfstring{$\vert$}{|} 0x28 = 0x\+E8.
+
+The sensor then returns 6 bytes from OUT\+\_\+\+X\+\_\+L..OUT\+\_\+\+Z\+\_\+H:\+ XL, XH, YL, YH, ZL, ZH. 

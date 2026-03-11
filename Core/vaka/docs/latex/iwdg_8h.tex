@@ -1,0 +1,55 @@
+\doxysection{Drivers/\+iwdg.h File Reference}
+\hypertarget{iwdg_8h}{}\label{iwdg_8h}\index{Drivers/iwdg.h@{Drivers/iwdg.h}}
+
+
+Independent Watchdog (IWDG) driver.  
+
+
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{iwdg_8h_a4e2d1e047c366547bc2694f793d76ee3}{IWDG\+\_\+\+Init}} (void)
+\begin{DoxyCompactList}\small\item\em Initialize IWDG and start watchdog. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{iwdg_8h_a60323d3145621241f7829741bb057a2e}{IWDG\+\_\+\+Refresh}} (void)
+\begin{DoxyCompactList}\small\item\em Refresh (kick) the watchdog counter. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Independent Watchdog (IWDG) driver. 
+
+Provides init and refresh API for STM32\+F4 IWDG.
+
+\begin{DoxyAuthor}{Author}
+M. Sirac 
+\end{DoxyAuthor}
+\begin{DoxyDate}{Date}
+11 Feb 2026 
+\end{DoxyDate}
+
+
+\label{doc-func-members}
+\Hypertarget{iwdg_8h_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{iwdg_8h_a4e2d1e047c366547bc2694f793d76ee3}\index{iwdg.h@{iwdg.h}!IWDG\_Init@{IWDG\_Init}}
+\index{IWDG\_Init@{IWDG\_Init}!iwdg.h@{iwdg.h}}
+\doxysubsubsection{\texorpdfstring{IWDG\_Init()}{IWDG\_Init()}}
+{\footnotesize\ttfamily \label{iwdg_8h_a4e2d1e047c366547bc2694f793d76ee3} 
+void IWDG\+\_\+\+Init (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Initialize IWDG and start watchdog. 
+
+\begin{DoxyNote}{Note}
+Timeout depends on LSI frequency and selected prescaler/\+reload values. Call \doxylink{iwdg_8h_a60323d3145621241f7829741bb057a2e}{IWDG\+\_\+\+Refresh()} periodically before timeout expires. 
+\end{DoxyNote}
+\Hypertarget{iwdg_8h_a60323d3145621241f7829741bb057a2e}\index{iwdg.h@{iwdg.h}!IWDG\_Refresh@{IWDG\_Refresh}}
+\index{IWDG\_Refresh@{IWDG\_Refresh}!iwdg.h@{iwdg.h}}
+\doxysubsubsection{\texorpdfstring{IWDG\_Refresh()}{IWDG\_Refresh()}}
+{\footnotesize\ttfamily \label{iwdg_8h_a60323d3145621241f7829741bb057a2e} 
+void IWDG\+\_\+\+Refresh (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Refresh (kick) the watchdog counter. 
+

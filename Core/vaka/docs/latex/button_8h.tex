@@ -1,0 +1,43 @@
+\doxysection{Drivers/\+button.h File Reference}
+\hypertarget{button_8h}{}\label{button_8h}\index{Drivers/button.h@{Drivers/button.h}}
+
+
+External interrupt button driver (PA0 /\+ EXTI0).  
+
+
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{button_8h_a01e70a93b492a83f982418ea60ce5440}{Button\+\_\+\+Init}} (void)
+\begin{DoxyCompactList}\small\item\em Initialize PA0 button interrupt and register event task. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+External interrupt button driver (PA0 /\+ EXTI0). 
+
+Configures PA0 as input and routes it to EXTI0. On rising edge interrupt, an event task is triggered via the scheduler.
+
+\begin{DoxyAuthor}{Author}
+M. Sirac 
+\end{DoxyAuthor}
+\begin{DoxyDate}{Date}
+17 Feb 2026 
+\end{DoxyDate}
+
+
+\label{doc-func-members}
+\Hypertarget{button_8h_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{button_8h_a01e70a93b492a83f982418ea60ce5440}\index{button.h@{button.h}!Button\_Init@{Button\_Init}}
+\index{Button\_Init@{Button\_Init}!button.h@{button.h}}
+\doxysubsubsection{\texorpdfstring{Button\_Init()}{Button\_Init()}}
+{\footnotesize\ttfamily \label{button_8h_a01e70a93b492a83f982418ea60ce5440} 
+void Button\+\_\+\+Init (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Initialize PA0 button interrupt and register event task. 
+
+\begin{DoxyNote}{Note}
+Debounce is not handled in this module unless explicitly added elsewhere. 
+\end{DoxyNote}

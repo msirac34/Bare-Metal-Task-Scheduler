@@ -1,0 +1,150 @@
+\doxysection{Application/\+performance.h File Reference}
+\hypertarget{performance_8h}{}\label{performance_8h}\index{Application/performance.h@{Application/performance.h}}
+
+
+Loop/\+task execution time measurement and frame-\/based load/\+activity estimation.  
+
+
+{\ttfamily \+\#include $<$stdint.\+h$>$}\newline
+{\ttfamily \+\#include "{}config.\+h"{}}\newline
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{performance_8h_abc3905246dbf3ee8d50da7130536c6f5}{Perf\+\_\+\+Init}} (void)
+\begin{DoxyCompactList}\small\item\em Initialize internal buffers/\+statistics. Call once at startup. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{performance_8h_a76e69c056377d94812b0b7031b589b52}{Perf\+\_\+\+Loop\+Start}} (void)
+\begin{DoxyCompactList}\small\item\em Mark start of one scheduler cycle measurement window. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{performance_8h_a23466f932060b9e81cbaa256f42bc816}{Perf\+\_\+\+Loop\+End}} (void)
+\begin{DoxyCompactList}\small\item\em Mark end of one scheduler cycle, update diagnostics/\+statistics. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{performance_8h_a6f4597647aae1172f6d866a3e7080404}{Perf\+\_\+\+Idle\+Start}} (void)
+\begin{DoxyCompactList}\small\item\em Mark beginning of an idle section inside the current loop cycle. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{performance_8h_a06ffb3a509cadef6a67f9790bfdb7d39}{Perf\+\_\+\+Idle\+End}} (void)
+\begin{DoxyCompactList}\small\item\em Mark end of an idle section and accumulate idle time. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{performance_8h_a57950bb98ea36e525482fa0bc174b176}{Perf\+\_\+\+Frame\+Mark}} (void)
+\begin{DoxyCompactList}\small\item\em Mark 200 Hz frame boundary and update frame-\/based metrics. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{performance_8h_ae875f02e110abebc50ba1c049318c4a1}{Perf\+\_\+\+Task\+Start}} (uint32\+\_\+t task\+\_\+id)
+\begin{DoxyCompactList}\small\item\em Mark start time of task execution. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{performance_8h_a9b258084c6e87467ac21295b291e0c1e}{Perf\+\_\+\+Task\+End}} (uint32\+\_\+t task\+\_\+id)
+\begin{DoxyCompactList}\small\item\em Mark end time of task execution and update per-\/task stats. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Loop/\+task execution time measurement and frame-\/based load/\+activity estimation. 
+
+Provides lightweight instrumentation for a bare-\/metal scheduler:\+
+\begin{DoxyItemize}
+\item Loop execution time (us) for each \doxylink{scheduler_8c_a205d6efdbf335f33335b59ba95bbd25b}{Scheduler\+\_\+\+Run()} call.
+\item Loop statistics over last N samples:\+ avg/\+min/\+max using ring buffer + running sum.
+\item Frame-\/based metrics at 200 Hz (PERF\+\_\+\+FRAME\+\_\+\+PERIOD\+\_\+\+US):\+
+\begin{DoxyItemize}
+\item cpu\+\_\+load\+\_\+percent:\+ App Load (tasks only) scaled by 10000.
+\item cpu\+\_\+activity\+\_\+percent:\+ Activity (budget -\/ measured idle window) scaled by 10000.
+\end{DoxyItemize}
+\end{DoxyItemize}
+
+Timing source:\+
+\begin{DoxyItemize}
+\item Requires a microsecond-\/resolution timer (Timer2\+\_\+\+Get\+Us /\+ Timer2\+\_\+\+Elapsed).
+\end{DoxyItemize}
+
+\begin{DoxyAuthor}{Author}
+M. Sirac 
+\end{DoxyAuthor}
+\begin{DoxyDate}{Date}
+18 Feb 2026 
+\end{DoxyDate}
+
+
+\label{doc-func-members}
+\Hypertarget{performance_8h_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{performance_8h_a57950bb98ea36e525482fa0bc174b176}\index{performance.h@{performance.h}!Perf\_FrameMark@{Perf\_FrameMark}}
+\index{Perf\_FrameMark@{Perf\_FrameMark}!performance.h@{performance.h}}
+\doxysubsubsection{\texorpdfstring{Perf\_FrameMark()}{Perf\_FrameMark()}}
+{\footnotesize\ttfamily \label{performance_8h_a57950bb98ea36e525482fa0bc174b176} 
+void Perf\+\_\+\+Frame\+Mark (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Mark 200 Hz frame boundary and update frame-\/based metrics. 
+
+Updates diagnostics fields:\+
+\begin{DoxyItemize}
+\item cpu\+\_\+load\+\_\+percent (tasks-\/only utilization over PERF\+\_\+\+FRAME\+\_\+\+PERIOD\+\_\+\+US)
+\item cpu\+\_\+activity\+\_\+percent (budget -\/ measured idle window over PERF\+\_\+\+FRAME\+\_\+\+PERIOD\+\_\+\+US)
+\item frame\+\_\+time\+\_\+us and frame\+\_\+idle\+\_\+us (debug/\+jitter visibility)
+\end{DoxyItemize}
+
+\begin{DoxyNote}{Note}
+Call from the 200 Hz task (preferably at the end of Task\+\_\+200\+Hz) to finalize the frame. 
+\end{DoxyNote}
+\Hypertarget{performance_8h_a06ffb3a509cadef6a67f9790bfdb7d39}\index{performance.h@{performance.h}!Perf\_IdleEnd@{Perf\_IdleEnd}}
+\index{Perf\_IdleEnd@{Perf\_IdleEnd}!performance.h@{performance.h}}
+\doxysubsubsection{\texorpdfstring{Perf\_IdleEnd()}{Perf\_IdleEnd()}}
+{\footnotesize\ttfamily \label{performance_8h_a06ffb3a509cadef6a67f9790bfdb7d39} 
+void Perf\+\_\+\+Idle\+End (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Mark end of an idle section and accumulate idle time. 
+
+Typically called right before executing a task callback, and again at loop end. \Hypertarget{performance_8h_a6f4597647aae1172f6d866a3e7080404}\index{performance.h@{performance.h}!Perf\_IdleStart@{Perf\_IdleStart}}
+\index{Perf\_IdleStart@{Perf\_IdleStart}!performance.h@{performance.h}}
+\doxysubsubsection{\texorpdfstring{Perf\_IdleStart()}{Perf\_IdleStart()}}
+{\footnotesize\ttfamily \label{performance_8h_a6f4597647aae1172f6d866a3e7080404} 
+void Perf\+\_\+\+Idle\+Start (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Mark beginning of an idle section inside the current loop cycle. 
+
+Call when the scheduler is not executing any task callback (application-\/idle window). \Hypertarget{performance_8h_abc3905246dbf3ee8d50da7130536c6f5}\index{performance.h@{performance.h}!Perf\_Init@{Perf\_Init}}
+\index{Perf\_Init@{Perf\_Init}!performance.h@{performance.h}}
+\doxysubsubsection{\texorpdfstring{Perf\_Init()}{Perf\_Init()}}
+{\footnotesize\ttfamily \label{performance_8h_abc3905246dbf3ee8d50da7130536c6f5} 
+void Perf\+\_\+\+Init (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Initialize internal buffers/\+statistics. Call once at startup. 
+
+\Hypertarget{performance_8h_a23466f932060b9e81cbaa256f42bc816}\index{performance.h@{performance.h}!Perf\_LoopEnd@{Perf\_LoopEnd}}
+\index{Perf\_LoopEnd@{Perf\_LoopEnd}!performance.h@{performance.h}}
+\doxysubsubsection{\texorpdfstring{Perf\_LoopEnd()}{Perf\_LoopEnd()}}
+{\footnotesize\ttfamily \label{performance_8h_a23466f932060b9e81cbaa256f42bc816} 
+void Perf\+\_\+\+Loop\+End (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Mark end of one scheduler cycle, update diagnostics/\+statistics. 
+
+\Hypertarget{performance_8h_a76e69c056377d94812b0b7031b589b52}\index{performance.h@{performance.h}!Perf\_LoopStart@{Perf\_LoopStart}}
+\index{Perf\_LoopStart@{Perf\_LoopStart}!performance.h@{performance.h}}
+\doxysubsubsection{\texorpdfstring{Perf\_LoopStart()}{Perf\_LoopStart()}}
+{\footnotesize\ttfamily \label{performance_8h_a76e69c056377d94812b0b7031b589b52} 
+void Perf\+\_\+\+Loop\+Start (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Mark start of one scheduler cycle measurement window. 
+
+\Hypertarget{performance_8h_a9b258084c6e87467ac21295b291e0c1e}\index{performance.h@{performance.h}!Perf\_TaskEnd@{Perf\_TaskEnd}}
+\index{Perf\_TaskEnd@{Perf\_TaskEnd}!performance.h@{performance.h}}
+\doxysubsubsection{\texorpdfstring{Perf\_TaskEnd()}{Perf\_TaskEnd()}}
+{\footnotesize\ttfamily \label{performance_8h_a9b258084c6e87467ac21295b291e0c1e} 
+void Perf\+\_\+\+Task\+End (\begin{DoxyParamCaption}\item[{uint32\+\_\+t}]{task\+\_\+id}{}\end{DoxyParamCaption})}
+
+
+
+Mark end time of task execution and update per-\/task stats. 
+
+\Hypertarget{performance_8h_ae875f02e110abebc50ba1c049318c4a1}\index{performance.h@{performance.h}!Perf\_TaskStart@{Perf\_TaskStart}}
+\index{Perf\_TaskStart@{Perf\_TaskStart}!performance.h@{performance.h}}
+\doxysubsubsection{\texorpdfstring{Perf\_TaskStart()}{Perf\_TaskStart()}}
+{\footnotesize\ttfamily \label{performance_8h_ae875f02e110abebc50ba1c049318c4a1} 
+void Perf\+\_\+\+Task\+Start (\begin{DoxyParamCaption}\item[{uint32\+\_\+t}]{task\+\_\+id}{}\end{DoxyParamCaption})}
+
+
+
+Mark start time of task execution. 
+

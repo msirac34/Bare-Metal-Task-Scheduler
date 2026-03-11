@@ -1,0 +1,157 @@
+\doxysection{Application/\+config.h File Reference}
+\hypertarget{config_8h}{}\label{config_8h}\index{Application/config.h@{Application/config.h}}
+
+
+Project-\/wide compile-\/time configuration macros.  
+
+
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\+\#define \doxymbox{\hyperlink{config_8h_aac747bed84189f8cfa509b94d488e622}{MAX\+\_\+\+TASKS}}~10U
+\item 
+\+\#define \doxymbox{\hyperlink{config_8h_a583d734e03d5bca187b31dc28ce6372b}{PERF\+\_\+\+ENABLE}}~1U
+\item 
+\+\#define \doxymbox{\hyperlink{config_8h_af9e0b920b7ac35bba87c4688d81abf1b}{PERF\+\_\+\+LOOP\+\_\+\+ENABLE}}~1U
+\item 
+\+\#define \doxymbox{\hyperlink{config_8h_ae79956a4559a47b5557453cf60459ddd}{PERF\+\_\+\+TASK\+\_\+\+ENABLE}}~1U
+\item 
+\+\#define \doxymbox{\hyperlink{config_8h_a1875a88a734a5a0d57f8dbdd0786bac1}{PERF\+\_\+\+LOOP\+\_\+\+MINMAX\+\_\+\+ENABLE}}~1U
+\item 
+\+\#define \doxymbox{\hyperlink{config_8h_a07f83e7a3589a561bcdf4eb9670b117c}{PERF\+\_\+\+TASK\+\_\+\+MINMAX\+\_\+\+ENABLE}}~1U
+\item 
+\+\#define \doxymbox{\hyperlink{config_8h_ad051f72e5eb57360af99dc7b6688390e}{PERF\+\_\+\+LOOP\+\_\+\+BUFFER\+\_\+\+SIZE}}~2000U
+\item 
+\+\#define \doxymbox{\hyperlink{config_8h_a2aae55aaee38cf3904444e432b6620ff}{PERF\+\_\+\+TASK\+\_\+\+BUFFER\+\_\+\+SIZE}}~50U
+\item 
+\+\#define \doxymbox{\hyperlink{config_8h_af73e206f18b0f5c6310a2e0697d0c4cb}{PERF\+\_\+\+FRAME\+\_\+\+PERIOD\+\_\+\+US}}~5000U
+\item 
+\+\#define \doxymbox{\hyperlink{config_8h_a97c4fc0c8184f7595096a17cec043271}{PERF\+\_\+\+TASK\+\_\+\+COUNT}}~\doxymbox{\hyperlink{config_8h_aac747bed84189f8cfa509b94d488e622}{MAX\+\_\+\+TASKS}}
+\item 
+\+\#define \doxymbox{\hyperlink{config_8h_a3c302b6c124bfdb5a873e54a346b997a}{FILTER\+\_\+\+SIZE}}~8U
+\item 
+\+\#define \doxymbox{\hyperlink{config_8h_a5d694bf51f4a7edc7f3b3ff4e59434aa}{EMA\+\_\+\+ALPHA}}~0.\+1f
+\item 
+\+\#define \doxymbox{\hyperlink{config_8h_a9e110db4ce345512a71b6dc84dd92ab1}{NUM\+\_\+\+OF\+\_\+\+CHANNELS}}~8U
+\item 
+\+\#define \doxymbox{\hyperlink{config_8h_a10f18e06ea02d3d4fe50598d59911346}{COMM\+\_\+\+RX\+\_\+\+BUFFER\+\_\+\+SIZE}}~6U
+\item 
+\+\#define \doxymbox{\hyperlink{config_8h_a7030c153fb6ff907af5332009a586efb}{COMM\+\_\+\+TX\+\_\+\+BUFFER\+\_\+\+SIZE}}~256U
+\item 
+\+\#define \doxymbox{\hyperlink{config_8h_aa4a82cd7a032cfc1f3004f154f8c14c4}{COMM\+\_\+\+TLM\+\_\+\+BUFFER\+\_\+\+SIZE}}~256U
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Project-\/wide compile-\/time configuration macros. 
+
+This file centralizes tunable parameters to avoid magic numbers in the codebase. It includes scheduler sizing, performance instrumentation, and filter settings.
+
+\begin{DoxyAuthor}{Author}
+M. Sirac 
+\end{DoxyAuthor}
+\begin{DoxyDate}{Date}
+18 Feb 2026 
+\end{DoxyDate}
+
+
+\label{doc-define-members}
+\Hypertarget{config_8h_doc-define-members}
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{config_8h_a10f18e06ea02d3d4fe50598d59911346}\index{config.h@{config.h}!COMM\_RX\_BUFFER\_SIZE@{COMM\_RX\_BUFFER\_SIZE}}
+\index{COMM\_RX\_BUFFER\_SIZE@{COMM\_RX\_BUFFER\_SIZE}!config.h@{config.h}}
+\doxysubsubsection{\texorpdfstring{COMM\_RX\_BUFFER\_SIZE}{COMM\_RX\_BUFFER\_SIZE}}
+{\footnotesize\ttfamily \label{config_8h_a10f18e06ea02d3d4fe50598d59911346} 
+\+\#define COMM\+\_\+\+RX\+\_\+\+BUFFER\+\_\+\+SIZE~6U}
+
+UART RX command buffer size (bytes). \Hypertarget{config_8h_aa4a82cd7a032cfc1f3004f154f8c14c4}\index{config.h@{config.h}!COMM\_TLM\_BUFFER\_SIZE@{COMM\_TLM\_BUFFER\_SIZE}}
+\index{COMM\_TLM\_BUFFER\_SIZE@{COMM\_TLM\_BUFFER\_SIZE}!config.h@{config.h}}
+\doxysubsubsection{\texorpdfstring{COMM\_TLM\_BUFFER\_SIZE}{COMM\_TLM\_BUFFER\_SIZE}}
+{\footnotesize\ttfamily \label{config_8h_aa4a82cd7a032cfc1f3004f154f8c14c4} 
+\+\#define COMM\+\_\+\+TLM\+\_\+\+BUFFER\+\_\+\+SIZE~256U}
+
+Telemetry build buffer size (bytes). \Hypertarget{config_8h_a7030c153fb6ff907af5332009a586efb}\index{config.h@{config.h}!COMM\_TX\_BUFFER\_SIZE@{COMM\_TX\_BUFFER\_SIZE}}
+\index{COMM\_TX\_BUFFER\_SIZE@{COMM\_TX\_BUFFER\_SIZE}!config.h@{config.h}}
+\doxysubsubsection{\texorpdfstring{COMM\_TX\_BUFFER\_SIZE}{COMM\_TX\_BUFFER\_SIZE}}
+{\footnotesize\ttfamily \label{config_8h_a7030c153fb6ff907af5332009a586efb} 
+\+\#define COMM\+\_\+\+TX\+\_\+\+BUFFER\+\_\+\+SIZE~256U}
+
+UART TX buffer size (bytes). \Hypertarget{config_8h_a5d694bf51f4a7edc7f3b3ff4e59434aa}\index{config.h@{config.h}!EMA\_ALPHA@{EMA\_ALPHA}}
+\index{EMA\_ALPHA@{EMA\_ALPHA}!config.h@{config.h}}
+\doxysubsubsection{\texorpdfstring{EMA\_ALPHA}{EMA\_ALPHA}}
+{\footnotesize\ttfamily \label{config_8h_a5d694bf51f4a7edc7f3b3ff4e59434aa} 
+\+\#define EMA\+\_\+\+ALPHA~0.\+1f}
+
+Temperature exponential moving average alpha coefficient. \Hypertarget{config_8h_a3c302b6c124bfdb5a873e54a346b997a}\index{config.h@{config.h}!FILTER\_SIZE@{FILTER\_SIZE}}
+\index{FILTER\_SIZE@{FILTER\_SIZE}!config.h@{config.h}}
+\doxysubsubsection{\texorpdfstring{FILTER\_SIZE}{FILTER\_SIZE}}
+{\footnotesize\ttfamily \label{config_8h_a3c302b6c124bfdb5a873e54a346b997a} 
+\+\#define FILTER\+\_\+\+SIZE~8U}
+
+Acceleration moving average filter window size. \Hypertarget{config_8h_aac747bed84189f8cfa509b94d488e622}\index{config.h@{config.h}!MAX\_TASKS@{MAX\_TASKS}}
+\index{MAX\_TASKS@{MAX\_TASKS}!config.h@{config.h}}
+\doxysubsubsection{\texorpdfstring{MAX\_TASKS}{MAX\_TASKS}}
+{\footnotesize\ttfamily \label{config_8h_aac747bed84189f8cfa509b94d488e622} 
+\+\#define MAX\+\_\+\+TASKS~10U}
+
+Maximum number of tasks (periodic + event) supported by the scheduler. \Hypertarget{config_8h_a9e110db4ce345512a71b6dc84dd92ab1}\index{config.h@{config.h}!NUM\_OF\_CHANNELS@{NUM\_OF\_CHANNELS}}
+\index{NUM\_OF\_CHANNELS@{NUM\_OF\_CHANNELS}!config.h@{config.h}}
+\doxysubsubsection{\texorpdfstring{NUM\_OF\_CHANNELS}{NUM\_OF\_CHANNELS}}
+{\footnotesize\ttfamily \label{config_8h_a9e110db4ce345512a71b6dc84dd92ab1} 
+\+\#define NUM\+\_\+\+OF\+\_\+\+CHANNELS~8U}
+
+Number of ADC channels sampled via DMA. \Hypertarget{config_8h_a583d734e03d5bca187b31dc28ce6372b}\index{config.h@{config.h}!PERF\_ENABLE@{PERF\_ENABLE}}
+\index{PERF\_ENABLE@{PERF\_ENABLE}!config.h@{config.h}}
+\doxysubsubsection{\texorpdfstring{PERF\_ENABLE}{PERF\_ENABLE}}
+{\footnotesize\ttfamily \label{config_8h_a583d734e03d5bca187b31dc28ce6372b} 
+\+\#define PERF\+\_\+\+ENABLE~1U}
+
+Master switch for performance instrumentation. \Hypertarget{config_8h_af73e206f18b0f5c6310a2e0697d0c4cb}\index{config.h@{config.h}!PERF\_FRAME\_PERIOD\_US@{PERF\_FRAME\_PERIOD\_US}}
+\index{PERF\_FRAME\_PERIOD\_US@{PERF\_FRAME\_PERIOD\_US}!config.h@{config.h}}
+\doxysubsubsection{\texorpdfstring{PERF\_FRAME\_PERIOD\_US}{PERF\_FRAME\_PERIOD\_US}}
+{\footnotesize\ttfamily \label{config_8h_af73e206f18b0f5c6310a2e0697d0c4cb} 
+\+\#define PERF\+\_\+\+FRAME\+\_\+\+PERIOD\+\_\+\+US~5000U}
+
+Scheduler frame budget in microseconds (200 Hz =\texorpdfstring{$>$}{>} 5000 us). \Hypertarget{config_8h_ad051f72e5eb57360af99dc7b6688390e}\index{config.h@{config.h}!PERF\_LOOP\_BUFFER\_SIZE@{PERF\_LOOP\_BUFFER\_SIZE}}
+\index{PERF\_LOOP\_BUFFER\_SIZE@{PERF\_LOOP\_BUFFER\_SIZE}!config.h@{config.h}}
+\doxysubsubsection{\texorpdfstring{PERF\_LOOP\_BUFFER\_SIZE}{PERF\_LOOP\_BUFFER\_SIZE}}
+{\footnotesize\ttfamily \label{config_8h_ad051f72e5eb57360af99dc7b6688390e} 
+\+\#define PERF\+\_\+\+LOOP\+\_\+\+BUFFER\+\_\+\+SIZE~2000U}
+
+Loop ring buffer size (number of samples). \Hypertarget{config_8h_af9e0b920b7ac35bba87c4688d81abf1b}\index{config.h@{config.h}!PERF\_LOOP\_ENABLE@{PERF\_LOOP\_ENABLE}}
+\index{PERF\_LOOP\_ENABLE@{PERF\_LOOP\_ENABLE}!config.h@{config.h}}
+\doxysubsubsection{\texorpdfstring{PERF\_LOOP\_ENABLE}{PERF\_LOOP\_ENABLE}}
+{\footnotesize\ttfamily \label{config_8h_af9e0b920b7ac35bba87c4688d81abf1b} 
+\+\#define PERF\+\_\+\+LOOP\+\_\+\+ENABLE~1U}
+
+Enable loop timing (Scheduler\+\_\+\+Run cycle time and statistics). \Hypertarget{config_8h_a1875a88a734a5a0d57f8dbdd0786bac1}\index{config.h@{config.h}!PERF\_LOOP\_MINMAX\_ENABLE@{PERF\_LOOP\_MINMAX\_ENABLE}}
+\index{PERF\_LOOP\_MINMAX\_ENABLE@{PERF\_LOOP\_MINMAX\_ENABLE}!config.h@{config.h}}
+\doxysubsubsection{\texorpdfstring{PERF\_LOOP\_MINMAX\_ENABLE}{PERF\_LOOP\_MINMAX\_ENABLE}}
+{\footnotesize\ttfamily \label{config_8h_a1875a88a734a5a0d57f8dbdd0786bac1} 
+\+\#define PERF\+\_\+\+LOOP\+\_\+\+MINMAX\+\_\+\+ENABLE~1U}
+
+Enable N-\/sample min/\+max recomputation for loop statistics (higher overhead). \Hypertarget{config_8h_a2aae55aaee38cf3904444e432b6620ff}\index{config.h@{config.h}!PERF\_TASK\_BUFFER\_SIZE@{PERF\_TASK\_BUFFER\_SIZE}}
+\index{PERF\_TASK\_BUFFER\_SIZE@{PERF\_TASK\_BUFFER\_SIZE}!config.h@{config.h}}
+\doxysubsubsection{\texorpdfstring{PERF\_TASK\_BUFFER\_SIZE}{PERF\_TASK\_BUFFER\_SIZE}}
+{\footnotesize\ttfamily \label{config_8h_a2aae55aaee38cf3904444e432b6620ff} 
+\+\#define PERF\+\_\+\+TASK\+\_\+\+BUFFER\+\_\+\+SIZE~50U}
+
+Task ring buffer size per task (number of samples). \Hypertarget{config_8h_a97c4fc0c8184f7595096a17cec043271}\index{config.h@{config.h}!PERF\_TASK\_COUNT@{PERF\_TASK\_COUNT}}
+\index{PERF\_TASK\_COUNT@{PERF\_TASK\_COUNT}!config.h@{config.h}}
+\doxysubsubsection{\texorpdfstring{PERF\_TASK\_COUNT}{PERF\_TASK\_COUNT}}
+{\footnotesize\ttfamily \label{config_8h_a97c4fc0c8184f7595096a17cec043271} 
+\+\#define PERF\+\_\+\+TASK\+\_\+\+COUNT~\doxymbox{\hyperlink{config_8h_aac747bed84189f8cfa509b94d488e622}{MAX\+\_\+\+TASKS}}}
+
+Number of tasks tracked in diagnostics/\+performance arrays. Typically equals MAX\+\_\+\+TASKS, but can be set smaller to reduce telemetry size. \Hypertarget{config_8h_ae79956a4559a47b5557453cf60459ddd}\index{config.h@{config.h}!PERF\_TASK\_ENABLE@{PERF\_TASK\_ENABLE}}
+\index{PERF\_TASK\_ENABLE@{PERF\_TASK\_ENABLE}!config.h@{config.h}}
+\doxysubsubsection{\texorpdfstring{PERF\_TASK\_ENABLE}{PERF\_TASK\_ENABLE}}
+{\footnotesize\ttfamily \label{config_8h_ae79956a4559a47b5557453cf60459ddd} 
+\+\#define PERF\+\_\+\+TASK\+\_\+\+ENABLE~1U}
+
+Enable per-\/task timing (task execution time measurement). \Hypertarget{config_8h_a07f83e7a3589a561bcdf4eb9670b117c}\index{config.h@{config.h}!PERF\_TASK\_MINMAX\_ENABLE@{PERF\_TASK\_MINMAX\_ENABLE}}
+\index{PERF\_TASK\_MINMAX\_ENABLE@{PERF\_TASK\_MINMAX\_ENABLE}!config.h@{config.h}}
+\doxysubsubsection{\texorpdfstring{PERF\_TASK\_MINMAX\_ENABLE}{PERF\_TASK\_MINMAX\_ENABLE}}
+{\footnotesize\ttfamily \label{config_8h_a07f83e7a3589a561bcdf4eb9670b117c} 
+\+\#define PERF\+\_\+\+TASK\+\_\+\+MINMAX\+\_\+\+ENABLE~1U}
+
+Enable N-\/sample min/\+max recomputation for task statistics (higher overhead). 

@@ -1,0 +1,159 @@
+\doxysection{Drivers/\+systick.c File Reference}
+\hypertarget{systick_8c}{}\label{systick_8c}\index{Drivers/systick.c@{Drivers/systick.c}}
+
+
+Sys\+Tick timebase driver implementation.  
+
+
+{\ttfamily \+\#include $<$systick.\+h$>$}\newline
+{\ttfamily \+\#include "{}stm32f4xx.\+h"{}}\newline
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\+\#define \doxymbox{\hyperlink{systick_8c_ae9728b7f380f92932c6d2ae8c3f3724c}{CTRL\+\_\+\+ENABLE}}~(1U $<$$<$ 0)
+\item 
+\+\#define \doxymbox{\hyperlink{systick_8c_a267857c2e984b4fb5679b70b9d61073a}{CTRL\+\_\+\+TICKINT}}~(1U $<$$<$ 1)
+\item 
+\+\#define \doxymbox{\hyperlink{systick_8c_aaf98d1881819c17281748e26b07b8b40}{CTRL\+\_\+\+CLCKSRC}}~(1U $<$$<$ 2)
+\item 
+\+\#define \doxymbox{\hyperlink{systick_8c_a4a531a220ad89d6c9fb4f5f7478a9287}{CTRL\+\_\+\+COUNTFLAG}}~(1U $<$$<$ 16)
+\item 
+\+\#define \doxymbox{\hyperlink{systick_8c_a8d9b287cb01b5afc9f3202675d228917}{ONE\+\_\+\+MSEC\+\_\+\+LOAD}}~168000U
+\begin{DoxyCompactList}\small\item\em Sys\+Tick reload value for 1ms tick. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{systick_8c_aeb71ef4b996788e4aa8cda6ef617f58f}{Sys\+Tick\+\_\+\+Init}} (void)
+\begin{DoxyCompactList}\small\item\em Initialize Sys\+Tick for 1ms tick interrupt. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{systick_8c_ab5e09814056d617c521549e542639b7e}{Sys\+Tick\+\_\+\+Handler}} (void)
+\begin{DoxyCompactList}\small\item\em Sys\+Tick interrupt handler. \end{DoxyCompactList}\item 
+uint32\+\_\+t \doxymbox{\hyperlink{systick_8c_a657f82e3f1cdff88e4970e8d9686a0aa}{Get\+Tick}} (void)
+\begin{DoxyCompactList}\small\item\em Get system tick in milliseconds. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{systick_8c_ae0110b002a3d46778604fef86c0bbec0}{Sys\+Tick\+\_\+ms\+Delay}} (uint32\+\_\+t delay\+\_\+ms)
+\begin{DoxyCompactList}\small\item\em Blocking delay based on system tick. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+static volatile uint32\+\_\+t \doxymbox{\hyperlink{systick_8c_acaaee2c335d42d2095f8edd0ef31e214}{system\+\_\+tick}} = 0
+\begin{DoxyCompactList}\small\item\em System millisecond tick counter (module-\/private). \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Sys\+Tick timebase driver implementation. 
+
+Provides 1ms system tick based on Sys\+Tick interrupt. \begin{DoxyAuthor}{Author}
+M. Sirac 
+\end{DoxyAuthor}
+\begin{DoxyDate}{Date}
+11 Feb 2026 
+\end{DoxyDate}
+
+
+\label{doc-define-members}
+\Hypertarget{systick_8c_doc-define-members}
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{systick_8c_aaf98d1881819c17281748e26b07b8b40}\index{systick.c@{systick.c}!CTRL\_CLCKSRC@{CTRL\_CLCKSRC}}
+\index{CTRL\_CLCKSRC@{CTRL\_CLCKSRC}!systick.c@{systick.c}}
+\doxysubsubsection{\texorpdfstring{CTRL\_CLCKSRC}{CTRL\_CLCKSRC}}
+{\footnotesize\ttfamily \label{systick_8c_aaf98d1881819c17281748e26b07b8b40} 
+\+\#define CTRL\+\_\+\+CLCKSRC~(1U $<$$<$ 2)}
+
+\Hypertarget{systick_8c_a4a531a220ad89d6c9fb4f5f7478a9287}\index{systick.c@{systick.c}!CTRL\_COUNTFLAG@{CTRL\_COUNTFLAG}}
+\index{CTRL\_COUNTFLAG@{CTRL\_COUNTFLAG}!systick.c@{systick.c}}
+\doxysubsubsection{\texorpdfstring{CTRL\_COUNTFLAG}{CTRL\_COUNTFLAG}}
+{\footnotesize\ttfamily \label{systick_8c_a4a531a220ad89d6c9fb4f5f7478a9287} 
+\+\#define CTRL\+\_\+\+COUNTFLAG~(1U $<$$<$ 16)}
+
+\Hypertarget{systick_8c_ae9728b7f380f92932c6d2ae8c3f3724c}\index{systick.c@{systick.c}!CTRL\_ENABLE@{CTRL\_ENABLE}}
+\index{CTRL\_ENABLE@{CTRL\_ENABLE}!systick.c@{systick.c}}
+\doxysubsubsection{\texorpdfstring{CTRL\_ENABLE}{CTRL\_ENABLE}}
+{\footnotesize\ttfamily \label{systick_8c_ae9728b7f380f92932c6d2ae8c3f3724c} 
+\+\#define CTRL\+\_\+\+ENABLE~(1U $<$$<$ 0)}
+
+\Hypertarget{systick_8c_a267857c2e984b4fb5679b70b9d61073a}\index{systick.c@{systick.c}!CTRL\_TICKINT@{CTRL\_TICKINT}}
+\index{CTRL\_TICKINT@{CTRL\_TICKINT}!systick.c@{systick.c}}
+\doxysubsubsection{\texorpdfstring{CTRL\_TICKINT}{CTRL\_TICKINT}}
+{\footnotesize\ttfamily \label{systick_8c_a267857c2e984b4fb5679b70b9d61073a} 
+\+\#define CTRL\+\_\+\+TICKINT~(1U $<$$<$ 1)}
+
+\Hypertarget{systick_8c_a8d9b287cb01b5afc9f3202675d228917}\index{systick.c@{systick.c}!ONE\_MSEC\_LOAD@{ONE\_MSEC\_LOAD}}
+\index{ONE\_MSEC\_LOAD@{ONE\_MSEC\_LOAD}!systick.c@{systick.c}}
+\doxysubsubsection{\texorpdfstring{ONE\_MSEC\_LOAD}{ONE\_MSEC\_LOAD}}
+{\footnotesize\ttfamily \label{systick_8c_a8d9b287cb01b5afc9f3202675d228917} 
+\+\#define ONE\+\_\+\+MSEC\+\_\+\+LOAD~168000U}
+
+
+
+Sys\+Tick reload value for 1ms tick. 
+
+\begin{DoxyNote}{Note}
+This assumes CPU clock = 168 MHz and Sys\+Tick clock source = CPU clock. If CPU frequency changes, update this constant or compute from a config macro. 
+\end{DoxyNote}
+
+
+\label{doc-func-members}
+\Hypertarget{systick_8c_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{systick_8c_a657f82e3f1cdff88e4970e8d9686a0aa}\index{systick.c@{systick.c}!GetTick@{GetTick}}
+\index{GetTick@{GetTick}!systick.c@{systick.c}}
+\doxysubsubsection{\texorpdfstring{GetTick()}{GetTick()}}
+{\footnotesize\ttfamily \label{systick_8c_a657f82e3f1cdff88e4970e8d9686a0aa} 
+uint32\+\_\+t Get\+Tick (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Get system tick in milliseconds. 
+
+Get current system tick in milliseconds. \Hypertarget{systick_8c_ab5e09814056d617c521549e542639b7e}\index{systick.c@{systick.c}!SysTick\_Handler@{SysTick\_Handler}}
+\index{SysTick\_Handler@{SysTick\_Handler}!systick.c@{systick.c}}
+\doxysubsubsection{\texorpdfstring{SysTick\_Handler()}{SysTick\_Handler()}}
+{\footnotesize\ttfamily \label{systick_8c_ab5e09814056d617c521549e542639b7e} 
+void Sys\+Tick\+\_\+\+Handler (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Sys\+Tick interrupt handler. 
+
+Increments the millisecond tick counter.
+
+\begin{DoxyNote}{Note}
+Keep this ISR minimal to reduce jitter and interrupt latency. 
+\end{DoxyNote}
+\Hypertarget{systick_8c_aeb71ef4b996788e4aa8cda6ef617f58f}\index{systick.c@{systick.c}!SysTick\_Init@{SysTick\_Init}}
+\index{SysTick\_Init@{SysTick\_Init}!systick.c@{systick.c}}
+\doxysubsubsection{\texorpdfstring{SysTick\_Init()}{SysTick\_Init()}}
+{\footnotesize\ttfamily \label{systick_8c_aeb71ef4b996788e4aa8cda6ef617f58f} 
+void Sys\+Tick\+\_\+\+Init (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Initialize Sys\+Tick for 1ms tick interrupt. 
+
+Initialize Sys\+Tick to generate 1ms interrupts and update the system tick. \Hypertarget{systick_8c_ae0110b002a3d46778604fef86c0bbec0}\index{systick.c@{systick.c}!SysTick\_msDelay@{SysTick\_msDelay}}
+\index{SysTick\_msDelay@{SysTick\_msDelay}!systick.c@{systick.c}}
+\doxysubsubsection{\texorpdfstring{SysTick\_msDelay()}{SysTick\_msDelay()}}
+{\footnotesize\ttfamily \label{systick_8c_ae0110b002a3d46778604fef86c0bbec0} 
+void Sys\+Tick\+\_\+ms\+Delay (\begin{DoxyParamCaption}\item[{uint32\+\_\+t}]{delay\+\_\+ms}{}\end{DoxyParamCaption})}
+
+
+
+Blocking delay based on system tick. 
+
+\begin{DoxyWarning}{Warning}
+Busy-\/wait implementation. Do not use inside periodic tasks. 
+\end{DoxyWarning}
+
+
+\label{doc-var-members}
+\Hypertarget{systick_8c_doc-var-members}
+\doxysubsection{Variable Documentation}
+\Hypertarget{systick_8c_acaaee2c335d42d2095f8edd0ef31e214}\index{systick.c@{systick.c}!system\_tick@{system\_tick}}
+\index{system\_tick@{system\_tick}!systick.c@{systick.c}}
+\doxysubsubsection{\texorpdfstring{system\_tick}{system\_tick}}
+{\footnotesize\ttfamily \label{systick_8c_acaaee2c335d42d2095f8edd0ef31e214} 
+volatile uint32\+\_\+t system\+\_\+tick = 0\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+System millisecond tick counter (module-\/private). 
+

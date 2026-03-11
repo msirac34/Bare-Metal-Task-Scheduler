@@ -1,0 +1,162 @@
+\doxysection{Application/\+task.c File Reference}
+\hypertarget{task_8c}{}\label{task_8c}\index{Application/task.c@{Application/task.c}}
+
+
+Application task implementations.  
+
+
+{\ttfamily \+\#include "{}task.\+h"{}}\newline
+{\ttfamily \+\#include "{}config.\+h"{}}\newline
+{\ttfamily \+\#include "{}acceleration.\+h"{}}\newline
+{\ttfamily \+\#include "{}iwdg.\+h"{}}\newline
+{\ttfamily \+\#include "{}alarm.\+h"{}}\newline
+{\ttfamily \+\#include "{}comm.\+h"{}}\newline
+{\ttfamily \+\#include "{}led.\+h"{}}\newline
+{\ttfamily \+\#include "{}temperature.\+h"{}}\newline
+{\ttfamily \+\#include "{}performance.\+h"{}}\newline
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{task_8c_a93a3e6f218d99503eb8a5385de23a6d1}{Task\+\_\+1\+Hz}} (void)
+\begin{DoxyCompactList}\small\item\em 1 Hz housekeeping task. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{task_8c_a63109c6db59bf0ede1d85adc3f9233fc}{Task\+\_\+5\+Hz}} (void)
+\begin{DoxyCompactList}\small\item\em 5 Hz diagnostics placeholder task. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{task_8c_ae1eeeb7993d25e00835726863e8afc10}{Task\+\_\+10\+Hz}} (void)
+\begin{DoxyCompactList}\small\item\em 10 Hz temperature acquisition. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{task_8c_a9fe11b6121df5454cb40d0e860e7a7e8}{Task\+\_\+20\+Hz}} (void)
+\begin{DoxyCompactList}\small\item\em 20 Hz LED status update. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{task_8c_a331cc7d0b84b299d1c882a1ccc6ab539}{Task\+\_\+50\+Hz}} (void)
+\begin{DoxyCompactList}\small\item\em 50 Hz communication and watchdog service task. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{task_8c_ac0671da7fabea1b360631e65a7a697c8}{Task\+\_\+100\+Hz}} (void)
+\begin{DoxyCompactList}\small\item\em 100 Hz reserved task. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{task_8c_a2bab1d8ea435766ff1725226ce32efb4}{Task\+\_\+200\+Hz}} (void)
+\begin{DoxyCompactList}\small\item\em 200 Hz acceleration acquisition. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{task_8c_a5f282898abc0b58637d6eee056c12f4c}{Task\+\_\+\+Button\+Event}} (void)
+\begin{DoxyCompactList}\small\item\em Button event handler. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{task_8c_a167827c112831637891b35d7ea91a649}{Task\+\_\+\+Async\+Handler}} (void)
+\begin{DoxyCompactList}\small\item\em Asynchronous communication request handler. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Application task implementations. 
+
+Each function in this file is executed by the scheduler at a defined frequency or triggered by an event. These tasks implement the high-\/level behavior of the embedded system such as sensor acquisition, watchdog servicing, alarms and communication handling. \begin{DoxyAuthor}{Author}
+M. Sirac 
+\end{DoxyAuthor}
+\begin{DoxyDate}{Date}
+11 Feb 2026 
+\end{DoxyDate}
+
+
+\label{doc-func-members}
+\Hypertarget{task_8c_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{task_8c_ac0671da7fabea1b360631e65a7a697c8}\index{task.c@{task.c}!Task\_100Hz@{Task\_100Hz}}
+\index{Task\_100Hz@{Task\_100Hz}!task.c@{task.c}}
+\doxysubsubsection{\texorpdfstring{Task\_100Hz()}{Task\_100Hz()}}
+{\footnotesize\ttfamily \label{task_8c_ac0671da7fabea1b360631e65a7a697c8} 
+void Task\+\_\+100\+Hz (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+100 Hz reserved task. 
+
+100 Hz periodic task (reserved). \Hypertarget{task_8c_ae1eeeb7993d25e00835726863e8afc10}\index{task.c@{task.c}!Task\_10Hz@{Task\_10Hz}}
+\index{Task\_10Hz@{Task\_10Hz}!task.c@{task.c}}
+\doxysubsubsection{\texorpdfstring{Task\_10Hz()}{Task\_10Hz()}}
+{\footnotesize\ttfamily \label{task_8c_ae1eeeb7993d25e00835726863e8afc10} 
+void Task\+\_\+10\+Hz (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+10 Hz temperature acquisition. 
+
+10 Hz periodic task (temperature sensor update).
+
+Updates temperature measurement from sensor and makes it available to diagnostics and telemetry modules. \Hypertarget{task_8c_a93a3e6f218d99503eb8a5385de23a6d1}\index{task.c@{task.c}!Task\_1Hz@{Task\_1Hz}}
+\index{Task\_1Hz@{Task\_1Hz}!task.c@{task.c}}
+\doxysubsubsection{\texorpdfstring{Task\_1Hz()}{Task\_1Hz()}}
+{\footnotesize\ttfamily \label{task_8c_a93a3e6f218d99503eb8a5385de23a6d1} 
+void Task\+\_\+1\+Hz (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+1 Hz housekeeping task. 
+
+1 Hz periodic task (system housekeeping).
+
+Intended for low priority maintenance operations such as diagnostics, uptime reporting, or slow monitoring tasks. \Hypertarget{task_8c_a2bab1d8ea435766ff1725226ce32efb4}\index{task.c@{task.c}!Task\_200Hz@{Task\_200Hz}}
+\index{Task\_200Hz@{Task\_200Hz}!task.c@{task.c}}
+\doxysubsubsection{\texorpdfstring{Task\_200Hz()}{Task\_200Hz()}}
+{\footnotesize\ttfamily \label{task_8c_a2bab1d8ea435766ff1725226ce32efb4} 
+void Task\+\_\+200\+Hz (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+200 Hz acceleration acquisition. 
+
+200 Hz periodic task (acceleration acquisition).
+
+Reads accelerometer data and updates filtered acceleration values. This is a time-\/critical task and must execute quickly. \Hypertarget{task_8c_a9fe11b6121df5454cb40d0e860e7a7e8}\index{task.c@{task.c}!Task\_20Hz@{Task\_20Hz}}
+\index{Task\_20Hz@{Task\_20Hz}!task.c@{task.c}}
+\doxysubsubsection{\texorpdfstring{Task\_20Hz()}{Task\_20Hz()}}
+{\footnotesize\ttfamily \label{task_8c_a9fe11b6121df5454cb40d0e860e7a7e8} 
+void Task\+\_\+20\+Hz (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+20 Hz LED status update. 
+
+20 Hz periodic task (LED status control).
+
+Drives status LED patterns representing system state. \Hypertarget{task_8c_a331cc7d0b84b299d1c882a1ccc6ab539}\index{task.c@{task.c}!Task\_50Hz@{Task\_50Hz}}
+\index{Task\_50Hz@{Task\_50Hz}!task.c@{task.c}}
+\doxysubsubsection{\texorpdfstring{Task\_50Hz()}{Task\_50Hz()}}
+{\footnotesize\ttfamily \label{task_8c_a331cc7d0b84b299d1c882a1ccc6ab539} 
+void Task\+\_\+50\+Hz (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+50 Hz communication and watchdog service task. 
+
+50 Hz periodic task (watchdog refresh and communication service).
+
+Responsibilities:\+
+\begin{DoxyItemize}
+\item Refresh independent watchdog to prevent system reset
+\item Service periodic communication tasks (telemetry, state updates) 
+\end{DoxyItemize}\Hypertarget{task_8c_a63109c6db59bf0ede1d85adc3f9233fc}\index{task.c@{task.c}!Task\_5Hz@{Task\_5Hz}}
+\index{Task\_5Hz@{Task\_5Hz}!task.c@{task.c}}
+\doxysubsubsection{\texorpdfstring{Task\_5Hz()}{Task\_5Hz()}}
+{\footnotesize\ttfamily \label{task_8c_a63109c6db59bf0ede1d85adc3f9233fc} 
+void Task\+\_\+5\+Hz (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+5 Hz diagnostics placeholder task. 
+
+5 Hz periodic task (reserved for future diagnostics). \Hypertarget{task_8c_a167827c112831637891b35d7ea91a649}\index{task.c@{task.c}!Task\_AsyncHandler@{Task\_AsyncHandler}}
+\index{Task\_AsyncHandler@{Task\_AsyncHandler}!task.c@{task.c}}
+\doxysubsubsection{\texorpdfstring{Task\_AsyncHandler()}{Task\_AsyncHandler()}}
+{\footnotesize\ttfamily \label{task_8c_a167827c112831637891b35d7ea91a649} 
+void Task\+\_\+\+Async\+Handler (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Asynchronous communication request handler. 
+
+Asynchronous communication handler.
+
+Processes command packets received from the ground station interface and generates requested response packets. \Hypertarget{task_8c_a5f282898abc0b58637d6eee056c12f4c}\index{task.c@{task.c}!Task\_ButtonEvent@{Task\_ButtonEvent}}
+\index{Task\_ButtonEvent@{Task\_ButtonEvent}!task.c@{task.c}}
+\doxysubsubsection{\texorpdfstring{Task\_ButtonEvent()}{Task\_ButtonEvent()}}
+{\footnotesize\ttfamily \label{task_8c_a5f282898abc0b58637d6eee056c12f4c} 
+void Task\+\_\+\+Button\+Event (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Button event handler. 
+
+Button event task.
+
+Executed when the user button interrupt triggers an event. Clears alarm conditions. 

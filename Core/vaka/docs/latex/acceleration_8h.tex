@@ -1,0 +1,42 @@
+\doxysection{Application/\+acceleration.h File Reference}
+\hypertarget{acceleration_8h}{}\label{acceleration_8h}\index{Application/acceleration.h@{Application/acceleration.h}}
+
+
+MEMS accelerometer processing (raw parse + moving average filter).  
+
+
+{\ttfamily \+\#include $<$stdint.\+h$>$}\newline
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{acceleration_8h_a88f9bbfa6417e7dacdef6a65d6c5f23e}{Acceleration\+\_\+\+Update}} (void)
+\begin{DoxyCompactList}\small\item\em Polls MEMS data-\/ready flag, parses raw samples, filters them and updates diagnostics. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+MEMS accelerometer processing (raw parse + moving average filter). 
+
+This module reads raw accelerometer samples (via SPI-\/\+DMA buffer), applies a moving average filter, and updates Diagnostics fields.
+
+\begin{DoxyAuthor}{Author}
+M. Sirac 
+\end{DoxyAuthor}
+\begin{DoxyDate}{Date}
+16 Feb 2026 
+\end{DoxyDate}
+
+
+\label{doc-func-members}
+\Hypertarget{acceleration_8h_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{acceleration_8h_a88f9bbfa6417e7dacdef6a65d6c5f23e}\index{acceleration.h@{acceleration.h}!Acceleration\_Update@{Acceleration\_Update}}
+\index{Acceleration\_Update@{Acceleration\_Update}!acceleration.h@{acceleration.h}}
+\doxysubsubsection{\texorpdfstring{Acceleration\_Update()}{Acceleration\_Update()}}
+{\footnotesize\ttfamily \label{acceleration_8h_a88f9bbfa6417e7dacdef6a65d6c5f23e} 
+void Acceleration\+\_\+\+Update (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Polls MEMS data-\/ready flag, parses raw samples, filters them and updates diagnostics. 
+
+Expected call rate:\+ periodic (e.\+g., scheduler tick). On successful update:\+ mems\+\_\+valid=1 and mems\+\_\+last\+\_\+update\+\_\+ms updated. On timeout:\+ mems\+\_\+valid=0 and timeout counter may increase (depending on implementation). 

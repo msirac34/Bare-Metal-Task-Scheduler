@@ -1,0 +1,187 @@
+\doxysection{Application/\+packet.c File Reference}
+\hypertarget{packet_8c}{}\label{packet_8c}\index{Application/packet.c@{Application/packet.c}}
+
+
+Packet builder implementation and CRC16.  
+
+
+{\ttfamily \+\#include "{}packet.\+h"{}}\newline
+{\ttfamily \+\#include "{}adc\+\_\+dma.\+h"{}}\newline
+{\ttfamily \+\#include "{}uart\+\_\+dma.\+h"{}}\newline
+{\ttfamily \+\#include "{}spi\+\_\+dma.\+h"{}}\newline
+{\ttfamily \+\#include "{}scheduler.\+h"{}}\newline
+{\ttfamily \+\#include "{}config.\+h"{}}\newline
+{\ttfamily \+\#include "{}diagnostics.\+h"{}}\newline
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+static void \doxymbox{\hyperlink{packet_8c_a8ccfce1a1802ca36f99fcd174c5f2df5}{Write\+U32}} (uint8\+\_\+t \texorpdfstring{$\ast$}{*}buf, uint32\+\_\+t val)
+\item 
+static void \doxymbox{\hyperlink{packet_8c_a19e1306e7e1317409809a54f10f45760}{Write\+U16}} (uint8\+\_\+t \texorpdfstring{$\ast$}{*}buf, uint16\+\_\+t val)
+\item 
+static void \doxymbox{\hyperlink{packet_8c_a83b6b4d206da49ec354bbe209ca21183}{Write\+I16}} (uint8\+\_\+t \texorpdfstring{$\ast$}{*}buf, int16\+\_\+t val)
+\item 
+uint16\+\_\+t \doxymbox{\hyperlink{packet_8c_a9e9d6c5731033c8d900194bc166f871d}{CRC16\+\_\+\+Calc}} (const uint8\+\_\+t \texorpdfstring{$\ast$}{*}data, uint16\+\_\+t len)
+\begin{DoxyCompactList}\small\item\em Compute CRC16 over a byte buffer. \end{DoxyCompactList}\item 
+static uint16\+\_\+t \doxymbox{\hyperlink{packet_8c_ae38114f357f8c93b027297f7e294deca}{Packet\+\_\+\+Finalize}} (uint8\+\_\+t \texorpdfstring{$\ast$}{*}buf, uint16\+\_\+t idx, uint16\+\_\+t data\+\_\+start)
+\begin{DoxyCompactList}\small\item\em Finalize packet by writing LEN and CRC. \end{DoxyCompactList}\item 
+uint16\+\_\+t \doxymbox{\hyperlink{packet_8c_a7d193ea13c7b6d741450a9f24d2b4807}{Packet\+\_\+\+Build\+Version}} (uint8\+\_\+t \texorpdfstring{$\ast$}{*}buf)
+\begin{DoxyCompactList}\small\item\em Build firmware version response packet. \end{DoxyCompactList}\item 
+uint16\+\_\+t \doxymbox{\hyperlink{packet_8c_a9931cd5c37ccd129618680e73ed62238}{Packet\+\_\+\+Build\+Comm\+Diag}} (uint8\+\_\+t \texorpdfstring{$\ast$}{*}buf)
+\begin{DoxyCompactList}\small\item\em Build communication diagnostics response packet. \end{DoxyCompactList}\item 
+uint16\+\_\+t \doxymbox{\hyperlink{packet_8c_a4b0138f6dfd42bd87d2ac75bda54e9d5}{Packet\+\_\+\+Build\+MCUDiag}} (uint8\+\_\+t \texorpdfstring{$\ast$}{*}buf)
+\begin{DoxyCompactList}\small\item\em Build MCU diagnostics response packet (uptime, reset, load, task stats). \end{DoxyCompactList}\item 
+uint16\+\_\+t \doxymbox{\hyperlink{packet_8c_a8291c8a70380e5f7dcc82146a2715570}{Packet\+\_\+\+Build\+Telemetry}} (uint8\+\_\+t \texorpdfstring{$\ast$}{*}buf, uint32\+\_\+t telemetry\+\_\+counter)
+\begin{DoxyCompactList}\small\item\em Build telemetry packet. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Packet builder implementation and CRC16. 
+
+\begin{DoxyAuthor}{Author}
+M. Sirac 
+\end{DoxyAuthor}
+\begin{DoxyDate}{Date}
+19 Feb 2026 
+\end{DoxyDate}
+
+
+\label{doc-func-members}
+\Hypertarget{packet_8c_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{packet_8c_a9e9d6c5731033c8d900194bc166f871d}\index{packet.c@{packet.c}!CRC16\_Calc@{CRC16\_Calc}}
+\index{CRC16\_Calc@{CRC16\_Calc}!packet.c@{packet.c}}
+\doxysubsubsection{\texorpdfstring{CRC16\_Calc()}{CRC16\_Calc()}}
+{\footnotesize\ttfamily \label{packet_8c_a9e9d6c5731033c8d900194bc166f871d} 
+uint16\+\_\+t CRC16\+\_\+\+Calc (\begin{DoxyParamCaption}\item[{const uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{data}{, }\item[{uint16\+\_\+t}]{len}{}\end{DoxyParamCaption})}
+
+
+
+Compute CRC16 over a byte buffer. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em data} & Input buffer. \\
+\hline
+{\em len} & Number of bytes. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+CRC16 value. 
+\end{DoxyReturn}
+\Hypertarget{packet_8c_a9931cd5c37ccd129618680e73ed62238}\index{packet.c@{packet.c}!Packet\_BuildCommDiag@{Packet\_BuildCommDiag}}
+\index{Packet\_BuildCommDiag@{Packet\_BuildCommDiag}!packet.c@{packet.c}}
+\doxysubsubsection{\texorpdfstring{Packet\_BuildCommDiag()}{Packet\_BuildCommDiag()}}
+{\footnotesize\ttfamily \label{packet_8c_a9931cd5c37ccd129618680e73ed62238} 
+uint16\+\_\+t Packet\+\_\+\+Build\+Comm\+Diag (\begin{DoxyParamCaption}\item[{uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{buf}{}\end{DoxyParamCaption})}
+
+
+
+Build communication diagnostics response packet. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em buf} & Output buffer. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Total packet length in bytes. 
+\end{DoxyReturn}
+\Hypertarget{packet_8c_a4b0138f6dfd42bd87d2ac75bda54e9d5}\index{packet.c@{packet.c}!Packet\_BuildMCUDiag@{Packet\_BuildMCUDiag}}
+\index{Packet\_BuildMCUDiag@{Packet\_BuildMCUDiag}!packet.c@{packet.c}}
+\doxysubsubsection{\texorpdfstring{Packet\_BuildMCUDiag()}{Packet\_BuildMCUDiag()}}
+{\footnotesize\ttfamily \label{packet_8c_a4b0138f6dfd42bd87d2ac75bda54e9d5} 
+uint16\+\_\+t Packet\+\_\+\+Build\+MCUDiag (\begin{DoxyParamCaption}\item[{uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{buf}{}\end{DoxyParamCaption})}
+
+
+
+Build MCU diagnostics response packet (uptime, reset, load, task stats). 
+
+
+\begin{DoxyParams}{Parameters}
+{\em buf} & Output buffer. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Total packet length in bytes. 
+\end{DoxyReturn}
+\Hypertarget{packet_8c_a8291c8a70380e5f7dcc82146a2715570}\index{packet.c@{packet.c}!Packet\_BuildTelemetry@{Packet\_BuildTelemetry}}
+\index{Packet\_BuildTelemetry@{Packet\_BuildTelemetry}!packet.c@{packet.c}}
+\doxysubsubsection{\texorpdfstring{Packet\_BuildTelemetry()}{Packet\_BuildTelemetry()}}
+{\footnotesize\ttfamily \label{packet_8c_a8291c8a70380e5f7dcc82146a2715570} 
+uint16\+\_\+t Packet\+\_\+\+Build\+Telemetry (\begin{DoxyParamCaption}\item[{uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{buf}{, }\item[{uint32\+\_\+t}]{telemetry\+\_\+counter}{}\end{DoxyParamCaption})}
+
+
+
+Build telemetry packet. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em buf} & Output buffer. \\
+\hline
+{\em telemetry\+\_\+counter} & Monotonic counter added to telemetry payload. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Total packet length in bytes. 
+\end{DoxyReturn}
+\Hypertarget{packet_8c_a7d193ea13c7b6d741450a9f24d2b4807}\index{packet.c@{packet.c}!Packet\_BuildVersion@{Packet\_BuildVersion}}
+\index{Packet\_BuildVersion@{Packet\_BuildVersion}!packet.c@{packet.c}}
+\doxysubsubsection{\texorpdfstring{Packet\_BuildVersion()}{Packet\_BuildVersion()}}
+{\footnotesize\ttfamily \label{packet_8c_a7d193ea13c7b6d741450a9f24d2b4807} 
+uint16\+\_\+t Packet\+\_\+\+Build\+Version (\begin{DoxyParamCaption}\item[{uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{buf}{}\end{DoxyParamCaption})}
+
+
+
+Build firmware version response packet. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em buf} & Output buffer. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Total packet length in bytes. 
+\end{DoxyReturn}
+\Hypertarget{packet_8c_ae38114f357f8c93b027297f7e294deca}\index{packet.c@{packet.c}!Packet\_Finalize@{Packet\_Finalize}}
+\index{Packet\_Finalize@{Packet\_Finalize}!packet.c@{packet.c}}
+\doxysubsubsection{\texorpdfstring{Packet\_Finalize()}{Packet\_Finalize()}}
+{\footnotesize\ttfamily \label{packet_8c_ae38114f357f8c93b027297f7e294deca} 
+uint16\+\_\+t Packet\+\_\+\+Finalize (\begin{DoxyParamCaption}\item[{uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{buf}{, }\item[{uint16\+\_\+t}]{idx}{, }\item[{uint16\+\_\+t}]{data\+\_\+start}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Finalize packet by writing LEN and CRC. 
+
+Assumes buf\+[0..2]\+ already set to header/\+type, buf\+[3]\+ reserved for LEN.
+
+
+\begin{DoxyParams}{Parameters}
+{\em buf} & Packet buffer. \\
+\hline
+{\em idx} & Current write index (first byte after payload). \\
+\hline
+{\em data\+\_\+start} & Index of first payload byte (buf\+[4]\+ typically). \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+New idx after appending CRC. 
+\end{DoxyReturn}
+\Hypertarget{packet_8c_a83b6b4d206da49ec354bbe209ca21183}\index{packet.c@{packet.c}!WriteI16@{WriteI16}}
+\index{WriteI16@{WriteI16}!packet.c@{packet.c}}
+\doxysubsubsection{\texorpdfstring{WriteI16()}{WriteI16()}}
+{\footnotesize\ttfamily \label{packet_8c_a83b6b4d206da49ec354bbe209ca21183} 
+void Write\+I16 (\begin{DoxyParamCaption}\item[{uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{buf}{, }\item[{int16\+\_\+t}]{val}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{packet_8c_a19e1306e7e1317409809a54f10f45760}\index{packet.c@{packet.c}!WriteU16@{WriteU16}}
+\index{WriteU16@{WriteU16}!packet.c@{packet.c}}
+\doxysubsubsection{\texorpdfstring{WriteU16()}{WriteU16()}}
+{\footnotesize\ttfamily \label{packet_8c_a19e1306e7e1317409809a54f10f45760} 
+void Write\+U16 (\begin{DoxyParamCaption}\item[{uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{buf}{, }\item[{uint16\+\_\+t}]{val}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{packet_8c_a8ccfce1a1802ca36f99fcd174c5f2df5}\index{packet.c@{packet.c}!WriteU32@{WriteU32}}
+\index{WriteU32@{WriteU32}!packet.c@{packet.c}}
+\doxysubsubsection{\texorpdfstring{WriteU32()}{WriteU32()}}
+{\footnotesize\ttfamily \label{packet_8c_a8ccfce1a1802ca36f99fcd174c5f2df5} 
+void Write\+U32 (\begin{DoxyParamCaption}\item[{uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{buf}{, }\item[{uint32\+\_\+t}]{val}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+

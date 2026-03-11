@@ -1,0 +1,71 @@
+\doxysection{Application/\+comm.h File Reference}
+\hypertarget{comm_8h}{}\label{comm_8h}\index{Application/comm.h@{Application/comm.h}}
+
+
+Communication service (telemetry + command/\+response).  
+
+
+{\ttfamily \+\#include $<$stdint.\+h$>$}\newline
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{comm_8h_a98a59b5ab5cde59154465aab070afa30}{Comm\+\_\+\+Init}} (void)
+\begin{DoxyCompactList}\small\item\em Initialize communication module and register async event task. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{comm_8h_ae63517d73cc0abaa23b3cbab191d3e0e}{Comm\+\_\+\+Task50\+Hz}} (void)
+\begin{DoxyCompactList}\small\item\em 50 Hz communication service task (RX parse + telemetry send). \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{comm_8h_a3693626379ac8e24c8c7dfad0438b953}{Comm\+\_\+\+Async\+Handler}} (void)
+\begin{DoxyCompactList}\small\item\em Asynchronous handler for servicing requested command responses (event-\/driven). \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Communication service (telemetry + command/\+response). 
+
+Implements:\+
+\begin{DoxyItemize}
+\item Periodic telemetry transmission (called from a scheduler task).
+\item Reception of command packets from UART DMA RX buffer.
+\item CRC and header validation with diagnostics counters.
+\item Asynchronous responses triggered via scheduler event task (non-\/blocking).
+\end{DoxyItemize}
+
+\begin{DoxyAuthor}{Author}
+M. Sirac 
+\end{DoxyAuthor}
+\begin{DoxyDate}{Date}
+19 Feb 2026 
+\end{DoxyDate}
+
+
+\label{doc-func-members}
+\Hypertarget{comm_8h_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{comm_8h_a3693626379ac8e24c8c7dfad0438b953}\index{comm.h@{comm.h}!Comm\_AsyncHandler@{Comm\_AsyncHandler}}
+\index{Comm\_AsyncHandler@{Comm\_AsyncHandler}!comm.h@{comm.h}}
+\doxysubsubsection{\texorpdfstring{Comm\_AsyncHandler()}{Comm\_AsyncHandler()}}
+{\footnotesize\ttfamily \label{comm_8h_a3693626379ac8e24c8c7dfad0438b953} 
+void Comm\+\_\+\+Async\+Handler (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Asynchronous handler for servicing requested command responses (event-\/driven). 
+
+\Hypertarget{comm_8h_a98a59b5ab5cde59154465aab070afa30}\index{comm.h@{comm.h}!Comm\_Init@{Comm\_Init}}
+\index{Comm\_Init@{Comm\_Init}!comm.h@{comm.h}}
+\doxysubsubsection{\texorpdfstring{Comm\_Init()}{Comm\_Init()}}
+{\footnotesize\ttfamily \label{comm_8h_a98a59b5ab5cde59154465aab070afa30} 
+void Comm\+\_\+\+Init (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Initialize communication module and register async event task. 
+
+\Hypertarget{comm_8h_ae63517d73cc0abaa23b3cbab191d3e0e}\index{comm.h@{comm.h}!Comm\_Task50Hz@{Comm\_Task50Hz}}
+\index{Comm\_Task50Hz@{Comm\_Task50Hz}!comm.h@{comm.h}}
+\doxysubsubsection{\texorpdfstring{Comm\_Task50Hz()}{Comm\_Task50Hz()}}
+{\footnotesize\ttfamily \label{comm_8h_ae63517d73cc0abaa23b3cbab191d3e0e} 
+void Comm\+\_\+\+Task50\+Hz (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+50 Hz communication service task (RX parse + telemetry send). 
+

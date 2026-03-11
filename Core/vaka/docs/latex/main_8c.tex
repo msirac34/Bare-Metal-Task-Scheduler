@@ -1,0 +1,70 @@
+\doxysection{Application/\+main.c File Reference}
+\hypertarget{main_8c}{}\label{main_8c}\index{Application/main.c@{Application/main.c}}
+
+
+System entry point and initialization sequence.  
+
+
+{\ttfamily \+\#include $<$stdio.\+h$>$}\newline
+{\ttfamily \+\#include "{}systick.\+h"{}}\newline
+{\ttfamily \+\#include "{}system.\+h"{}}\newline
+{\ttfamily \+\#include "{}timer.\+h"{}}\newline
+{\ttfamily \+\#include "{}config.\+h"{}}\newline
+{\ttfamily \+\#include "{}diagnostics.\+h"{}}\newline
+{\ttfamily \+\#include "{}adc\+\_\+dma.\+h"{}}\newline
+{\ttfamily \+\#include "{}spi\+\_\+dma.\+h"{}}\newline
+{\ttfamily \+\#include "{}lis3dsh.\+h"{}}\newline
+{\ttfamily \+\#include "{}uart\+\_\+dma.\+h"{}}\newline
+{\ttfamily \+\#include "{}button.\+h"{}}\newline
+{\ttfamily \+\#include "{}iwdg.\+h"{}}\newline
+{\ttfamily \+\#include "{}led.\+h"{}}\newline
+{\ttfamily \+\#include "{}comm.\+h"{}}\newline
+{\ttfamily \+\#include "{}scheduler.\+h"{}}\newline
+{\ttfamily \+\#include "{}task.\+h"{}}\newline
+{\ttfamily \+\#include "{}performance.\+h"{}}\newline
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+int \doxymbox{\hyperlink{main_8c_a840291bc02cba5474a4cb46a9b9566fe}{main}} (void)
+\begin{DoxyCompactList}\small\item\em Application entry point. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+System entry point and initialization sequence. 
+
+This file contains the application startup flow:\+
+\begin{DoxyItemize}
+\item Clock and core services initialization
+\item Peripheral/\+driver initialization
+\item Scheduler initialization
+\item Super-\/loop execution (Scheduler\+\_\+\+Run)
+\end{DoxyItemize}
+
+The application is designed as a bare-\/metal super-\/loop with a cooperative scheduler.
+
+\begin{DoxyAuthor}{Author}
+M. Sirac 
+\end{DoxyAuthor}
+\begin{DoxyDate}{Date}
+11 Feb 2026 
+\end{DoxyDate}
+
+
+\label{doc-func-members}
+\Hypertarget{main_8c_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{main_8c_a840291bc02cba5474a4cb46a9b9566fe}\index{main.c@{main.c}!main@{main}}
+\index{main@{main}!main.c@{main.c}}
+\doxysubsubsection{\texorpdfstring{main()}{main()}}
+{\footnotesize\ttfamily \label{main_8c_a840291bc02cba5474a4cb46a9b9566fe} 
+int main (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Application entry point. 
+
+Initializes platform, drivers and services, then enters the super-\/loop.
+
+\begin{DoxyReturn}{Returns}
+Not used (never returns). 
+\end{DoxyReturn}

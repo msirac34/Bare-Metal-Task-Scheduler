@@ -1,0 +1,90 @@
+\doxysection{Application/\+alarm.h File Reference}
+\hypertarget{alarm_8h}{}\label{alarm_8h}\index{Application/alarm.h@{Application/alarm.h}}
+
+
+Dynamic acceleration alarm (latched).  
+
+
+{\ttfamily \+\#include $<$stdint.\+h$>$}\newline
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{alarm_8h_aa239ab4f1d8122b68b584f614f4ea12b}{Alarm\+\_\+\+Check}} (int16\+\_\+t ax\+\_\+filt, int16\+\_\+t ay\+\_\+filt, int16\+\_\+t az\+\_\+filt)
+\begin{DoxyCompactList}\small\item\em Update alarm state using filtered accelerometer samples (LSB). \end{DoxyCompactList}\item 
+uint8\+\_\+t \doxymbox{\hyperlink{alarm_8h_adebf93d36d588dcb5bb58084601e6d7e}{Alarm\+\_\+\+Is\+Active}} (void)
+\begin{DoxyCompactList}\small\item\em Query whether the alarm is active. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{alarm_8h_afb2d327c761812d3f50457fef40fd8a8}{Alarm\+\_\+\+Clear}} (void)
+\begin{DoxyCompactList}\small\item\em Clear (reset) the latched alarm state. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Dynamic acceleration alarm (latched). 
+
+This module implements a simple shock /\+ motion alarm based on the magnitude of the 3-\/axis acceleration vector. The inputs are expected as filtered accelerometer samples in sensor LSB units (int16\+\_\+t). The module converts LSB to g internally.
+
+Alarm behavior:\+
+\begin{DoxyItemize}
+\item The alarm is latched:\+ once triggered, it remains active until \doxylink{alarm_8h_afb2d327c761812d3f50457fef40fd8a8}{Alarm\+\_\+\+Clear()} is called.
+\item Threshold comparison is performed on the dynamic component:\+ dynamic\+\_\+acc = \texorpdfstring{$\vert$}{|} \texorpdfstring{$\vert$}{|}a\texorpdfstring{$\vert$}{|} -\/ 1g \texorpdfstring{$\vert$}{|}
+\end{DoxyItemize}
+
+Configuration constants are defined in \doxylink{alarm_8c}{alarm.\+c} (can be moved to \doxylink{config_8h}{config.\+h} if needed).
+
+\begin{DoxyAuthor}{Author}
+M. Sirac 
+\end{DoxyAuthor}
+\begin{DoxyDate}{Date}
+17 Feb 2026 
+\end{DoxyDate}
+
+
+\label{doc-func-members}
+\Hypertarget{alarm_8h_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{alarm_8h_aa239ab4f1d8122b68b584f614f4ea12b}\index{alarm.h@{alarm.h}!Alarm\_Check@{Alarm\_Check}}
+\index{Alarm\_Check@{Alarm\_Check}!alarm.h@{alarm.h}}
+\doxysubsubsection{\texorpdfstring{Alarm\_Check()}{Alarm\_Check()}}
+{\footnotesize\ttfamily \label{alarm_8h_aa239ab4f1d8122b68b584f614f4ea12b} 
+void Alarm\+\_\+\+Check (\begin{DoxyParamCaption}\item[{int16\+\_\+t}]{ax\+\_\+filt}{, }\item[{int16\+\_\+t}]{ay\+\_\+filt}{, }\item[{int16\+\_\+t}]{az\+\_\+filt}{}\end{DoxyParamCaption})}
+
+
+
+Update alarm state using filtered accelerometer samples (LSB). 
+
+This function computes the acceleration magnitude, removes the 1g gravity component, and triggers the alarm if the configured threshold is exceeded.
+
+
+\begin{DoxyParams}{Parameters}
+{\em ax\+\_\+filt} & Filtered acceleration on X axis in LSB. \\
+\hline
+{\em ay\+\_\+filt} & Filtered acceleration on Y axis in LSB. \\
+\hline
+{\em az\+\_\+filt} & Filtered acceleration on Z axis in LSB.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyNote}{Note}
+The alarm is latched. When active, it will not automatically clear even if the acceleration returns below the threshold. 
+\end{DoxyNote}
+\Hypertarget{alarm_8h_afb2d327c761812d3f50457fef40fd8a8}\index{alarm.h@{alarm.h}!Alarm\_Clear@{Alarm\_Clear}}
+\index{Alarm\_Clear@{Alarm\_Clear}!alarm.h@{alarm.h}}
+\doxysubsubsection{\texorpdfstring{Alarm\_Clear()}{Alarm\_Clear()}}
+{\footnotesize\ttfamily \label{alarm_8h_afb2d327c761812d3f50457fef40fd8a8} 
+void Alarm\+\_\+\+Clear (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Clear (reset) the latched alarm state. 
+
+\Hypertarget{alarm_8h_adebf93d36d588dcb5bb58084601e6d7e}\index{alarm.h@{alarm.h}!Alarm\_IsActive@{Alarm\_IsActive}}
+\index{Alarm\_IsActive@{Alarm\_IsActive}!alarm.h@{alarm.h}}
+\doxysubsubsection{\texorpdfstring{Alarm\_IsActive()}{Alarm\_IsActive()}}
+{\footnotesize\ttfamily \label{alarm_8h_adebf93d36d588dcb5bb58084601e6d7e} 
+uint8\+\_\+t Alarm\+\_\+\+Is\+Active (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Query whether the alarm is active. 
+
+\begin{DoxyReturn}{Returns}
+1 if alarm is active (latched), 0 otherwise. 
+\end{DoxyReturn}

@@ -1,0 +1,133 @@
+\doxysection{Drivers/\+adc\+\_\+dma.c File Reference}
+\hypertarget{adc__dma_8c}{}\label{adc__dma_8c}\index{Drivers/adc\_dma.c@{Drivers/adc\_dma.c}}
+
+
+ADC1 + DMA2 Stream0 circular sampling driver.  
+
+
+{\ttfamily \+\#include "{}adc\+\_\+dma.\+h"{}}\newline
+{\ttfamily \+\#include "{}config.\+h"{}}\newline
+{\ttfamily \+\#include "{}stm32f4xx.\+h"{}}\newline
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\+\#define \doxymbox{\hyperlink{adc__dma_8c_a7e176664c3a3e340c070fe54d507b800}{ADC\+\_\+\+CHANNEL\+\_\+\+TEMP}}~(16U)
+\item 
+\+\#define \doxymbox{\hyperlink{adc__dma_8c_a67f64399503e2ac1457bbf3799d5fe07}{ADC\+\_\+\+CHANNEL\+\_\+\+VREF}}~(17U)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{adc__dma_8c_a5137b551f1b83b0f4d8df7d071a3d3a6}{ADC\+\_\+\+Init}} (void)
+\begin{DoxyCompactList}\small\item\em Initialize ADC1 + DMA and start continuous conversion. \end{DoxyCompactList}\item 
+uint8\+\_\+t \doxymbox{\hyperlink{adc__dma_8c_a3edbebf991037d03c874271f1f925501}{ADC\+\_\+\+DMA\+\_\+\+Is\+Active}} (void)
+\begin{DoxyCompactList}\small\item\em Returns 1 if ADC DMA stream is enabled (running), else 0. \end{DoxyCompactList}\item 
+uint16\+\_\+t \doxymbox{\hyperlink{adc__dma_8c_a55d67d99795ac69f432842d6eff5bd7d}{ADC\+\_\+\+Get\+Temp\+Raw}} (void)
+\begin{DoxyCompactList}\small\item\em Get averaged raw temperature channel value (ADC counts). \end{DoxyCompactList}\item 
+uint16\+\_\+t \doxymbox{\hyperlink{adc__dma_8c_aa82ef56d7c3793d5bb15062b7b1ffc51}{ADC\+\_\+\+Get\+Vref\+Raw}} (void)
+\begin{DoxyCompactList}\small\item\em Get averaged raw Vrefint channel value (ADC counts). \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+static volatile uint16\+\_\+t \doxymbox{\hyperlink{adc__dma_8c_a153595e765136aacf2b325967e7c0389}{adc\+\_\+raw\+\_\+data}} \+[\doxymbox{\hyperlink{config_8h_a9e110db4ce345512a71b6dc84dd92ab1}{NUM\+\_\+\+OF\+\_\+\+CHANNELS}}]\+
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+ADC1 + DMA2 Stream0 circular sampling driver. 
+
+ADC sequence:\+ 1) Temperature sensor (ADC channel 16) 2) Vrefint (ADC channel 17)
+
+DMA buffer layout (interleaved):\+ \+[TEMP, VREF, TEMP, VREF, ...]\+
+
+\begin{DoxyAuthor}{Author}
+M. Sirac 
+\end{DoxyAuthor}
+\begin{DoxyDate}{Date}
+11 Feb 2026 
+\end{DoxyDate}
+
+
+\label{doc-define-members}
+\Hypertarget{adc__dma_8c_doc-define-members}
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{adc__dma_8c_a7e176664c3a3e340c070fe54d507b800}\index{adc\_dma.c@{adc\_dma.c}!ADC\_CHANNEL\_TEMP@{ADC\_CHANNEL\_TEMP}}
+\index{ADC\_CHANNEL\_TEMP@{ADC\_CHANNEL\_TEMP}!adc\_dma.c@{adc\_dma.c}}
+\doxysubsubsection{\texorpdfstring{ADC\_CHANNEL\_TEMP}{ADC\_CHANNEL\_TEMP}}
+{\footnotesize\ttfamily \label{adc__dma_8c_a7e176664c3a3e340c070fe54d507b800} 
+\+\#define ADC\+\_\+\+CHANNEL\+\_\+\+TEMP~(16U)}
+
+\Hypertarget{adc__dma_8c_a67f64399503e2ac1457bbf3799d5fe07}\index{adc\_dma.c@{adc\_dma.c}!ADC\_CHANNEL\_VREF@{ADC\_CHANNEL\_VREF}}
+\index{ADC\_CHANNEL\_VREF@{ADC\_CHANNEL\_VREF}!adc\_dma.c@{adc\_dma.c}}
+\doxysubsubsection{\texorpdfstring{ADC\_CHANNEL\_VREF}{ADC\_CHANNEL\_VREF}}
+{\footnotesize\ttfamily \label{adc__dma_8c_a67f64399503e2ac1457bbf3799d5fe07} 
+\+\#define ADC\+\_\+\+CHANNEL\+\_\+\+VREF~(17U)}
+
+
+
+\label{doc-func-members}
+\Hypertarget{adc__dma_8c_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{adc__dma_8c_a3edbebf991037d03c874271f1f925501}\index{adc\_dma.c@{adc\_dma.c}!ADC\_DMA\_IsActive@{ADC\_DMA\_IsActive}}
+\index{ADC\_DMA\_IsActive@{ADC\_DMA\_IsActive}!adc\_dma.c@{adc\_dma.c}}
+\doxysubsubsection{\texorpdfstring{ADC\_DMA\_IsActive()}{ADC\_DMA\_IsActive()}}
+{\footnotesize\ttfamily \label{adc__dma_8c_a3edbebf991037d03c874271f1f925501} 
+uint8\+\_\+t ADC\+\_\+\+DMA\+\_\+\+Is\+Active (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Returns 1 if ADC DMA stream is enabled (running), else 0. 
+
+\Hypertarget{adc__dma_8c_a55d67d99795ac69f432842d6eff5bd7d}\index{adc\_dma.c@{adc\_dma.c}!ADC\_GetTempRaw@{ADC\_GetTempRaw}}
+\index{ADC\_GetTempRaw@{ADC\_GetTempRaw}!adc\_dma.c@{adc\_dma.c}}
+\doxysubsubsection{\texorpdfstring{ADC\_GetTempRaw()}{ADC\_GetTempRaw()}}
+{\footnotesize\ttfamily \label{adc__dma_8c_a55d67d99795ac69f432842d6eff5bd7d} 
+uint16\+\_\+t ADC\+\_\+\+Get\+Temp\+Raw (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Get averaged raw temperature channel value (ADC counts). 
+
+\begin{DoxyReturn}{Returns}
+Average of temperature samples (0..4095). 
+\end{DoxyReturn}
+\Hypertarget{adc__dma_8c_aa82ef56d7c3793d5bb15062b7b1ffc51}\index{adc\_dma.c@{adc\_dma.c}!ADC\_GetVrefRaw@{ADC\_GetVrefRaw}}
+\index{ADC\_GetVrefRaw@{ADC\_GetVrefRaw}!adc\_dma.c@{adc\_dma.c}}
+\doxysubsubsection{\texorpdfstring{ADC\_GetVrefRaw()}{ADC\_GetVrefRaw()}}
+{\footnotesize\ttfamily \label{adc__dma_8c_aa82ef56d7c3793d5bb15062b7b1ffc51} 
+uint16\+\_\+t ADC\+\_\+\+Get\+Vref\+Raw (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Get averaged raw Vrefint channel value (ADC counts). 
+
+\begin{DoxyReturn}{Returns}
+Average of Vrefint samples (0..4095). 
+\end{DoxyReturn}
+\Hypertarget{adc__dma_8c_a5137b551f1b83b0f4d8df7d071a3d3a6}\index{adc\_dma.c@{adc\_dma.c}!ADC\_Init@{ADC\_Init}}
+\index{ADC\_Init@{ADC\_Init}!adc\_dma.c@{adc\_dma.c}}
+\doxysubsubsection{\texorpdfstring{ADC\_Init()}{ADC\_Init()}}
+{\footnotesize\ttfamily \label{adc__dma_8c_a5137b551f1b83b0f4d8df7d071a3d3a6} 
+void ADC\+\_\+\+Init (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Initialize ADC1 + DMA and start continuous conversion. 
+
+\begin{DoxyPrecond}{Precondition}
+NUM\+\_\+\+OF\+\_\+\+CHANNELS must be even and \texorpdfstring{$>$}{>}= 2. 
+\end{DoxyPrecond}
+\begin{DoxyNote}{Note}
+ADC sequence order is TEMP then VREF. Buffer is interleaved accordingly. 
+\end{DoxyNote}
+Sample time:\+ internal channels (TEMP, VREF) require long sample time. Here:\+ 480 cycles (SMPR1 for channels 10..18).
+
+\label{doc-var-members}
+\Hypertarget{adc__dma_8c_doc-var-members}
+\doxysubsection{Variable Documentation}
+\Hypertarget{adc__dma_8c_a153595e765136aacf2b325967e7c0389}\index{adc\_dma.c@{adc\_dma.c}!adc\_raw\_data@{adc\_raw\_data}}
+\index{adc\_raw\_data@{adc\_raw\_data}!adc\_dma.c@{adc\_dma.c}}
+\doxysubsubsection{\texorpdfstring{adc\_raw\_data}{adc\_raw\_data}}
+{\footnotesize\ttfamily \label{adc__dma_8c_a153595e765136aacf2b325967e7c0389} 
+volatile uint16\+\_\+t adc\+\_\+raw\+\_\+data\+[\doxymbox{\hyperlink{config_8h_a9e110db4ce345512a71b6dc84dd92ab1}{NUM\+\_\+\+OF\+\_\+\+CHANNELS}}]\+\hspace{0.3cm}{\ttfamily [static]}}
+

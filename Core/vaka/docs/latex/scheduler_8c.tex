@@ -1,0 +1,335 @@
+\doxysection{Application/\+scheduler.c File Reference}
+\hypertarget{scheduler_8c}{}\label{scheduler_8c}\index{Application/scheduler.c@{Application/scheduler.c}}
+
+
+Bare-\/metal cooperative task scheduler (periodic + event-\/driven).  
+
+
+{\ttfamily \+\#include "{}systick.\+h"{}}\newline
+{\ttfamily \+\#include "{}scheduler.\+h"{}}\newline
+{\ttfamily \+\#include "{}diagnostics.\+h"{}}\newline
+{\ttfamily \+\#include "{}task.\+h"{}}\newline
+{\ttfamily \+\#include "{}performance.\+h"{}}\newline
+\doxysubsubsection*{Macros}
+\begin{Indent}\textbf{ Default periodic task periods (ms)}\par
+\begin{DoxyCompactItemize}
+\item 
+\+\#define \doxymbox{\hyperlink{scheduler_8c_aeb0711b93686bfb2fcc8f3f54a4d17ca}{TASK\+\_\+1\+HZ\+\_\+\+PERIOD}}~1000U
+\item 
+\+\#define \doxymbox{\hyperlink{scheduler_8c_ab6c021ec105f10e4e9096729c8e484b8}{TASK\+\_\+5\+HZ\+\_\+\+PERIOD}}~200U
+\item 
+\+\#define \doxymbox{\hyperlink{scheduler_8c_ae156a545995aee1c8a29a9fab30ee6cf}{TASK\+\_\+10\+HZ\+\_\+\+PERIOD}}~100U
+\item 
+\+\#define \doxymbox{\hyperlink{scheduler_8c_a86f46e06684e2bb8b02ce05c08fe120d}{TASK\+\_\+20\+HZ\+\_\+\+PERIOD}}~50U
+\item 
+\+\#define \doxymbox{\hyperlink{scheduler_8c_a07972940edda1262dcd466a7a33273e5}{TASK\+\_\+50\+HZ\+\_\+\+PERIOD}}~20U
+\item 
+\+\#define \doxymbox{\hyperlink{scheduler_8c_a84d78a4726b44162a607dc7563a7f665}{TASK\+\_\+100\+HZ\+\_\+\+PERIOD}}~10U
+\item 
+\+\#define \doxymbox{\hyperlink{scheduler_8c_aaa569d35c2433c68dc1cf9407d6bd52b}{TASK\+\_\+200\+HZ\+\_\+\+PERIOD}}~5U
+\end{DoxyCompactItemize}
+\end{Indent}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{scheduler_8c_ac2681c3587521e6e6c58a2201bd3b43a}{Scheduler\+\_\+\+Init}} (void)
+\begin{DoxyCompactList}\small\item\em Initialize scheduler and register default periodic tasks. \end{DoxyCompactList}\item 
+uint32\+\_\+t \doxymbox{\hyperlink{scheduler_8c_a7875fc362f7effc22afe2d70360cdb13}{Scheduler\+\_\+\+Get\+Task\+Count}} (void)
+\begin{DoxyCompactList}\small\item\em Get number of currently registered tasks. \end{DoxyCompactList}\item 
+int \doxymbox{\hyperlink{scheduler_8c_a2991d2ab5e882658bcb01fab2541b12d}{Scheduler\+\_\+\+Add\+Task}} (\doxymbox{\hyperlink{scheduler_8h_ae98101799b04f979d8ae3e71dc4c660d}{task\+\_\+callback\+\_\+t}} cb, uint32\+\_\+t period\+\_\+ms)
+\begin{DoxyCompactList}\small\item\em Add a periodic task to the scheduler. \end{DoxyCompactList}\item 
+int \doxymbox{\hyperlink{scheduler_8c_a7130581a2138b4d4103d9c90bcef2f41}{Scheduler\+\_\+\+Add\+Event\+Task}} (\doxymbox{\hyperlink{scheduler_8h_ae98101799b04f979d8ae3e71dc4c660d}{task\+\_\+callback\+\_\+t}} cb)
+\begin{DoxyCompactList}\small\item\em Add an event-\/driven task to the scheduler. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{scheduler_8c_a58a0821a6e1a04c307e8ed2d2d23339f}{Scheduler\+\_\+\+Enable\+Task}} (int id)
+\begin{DoxyCompactList}\small\item\em Enable a task by ID. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{scheduler_8c_a4eb88dfff10d9d53ff83507d68b313ce}{Scheduler\+\_\+\+Disable\+Task}} (int id)
+\begin{DoxyCompactList}\small\item\em Disable a task by ID. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{scheduler_8c_aa2ead1d777db86ca2ee32d48eab3d12a}{Scheduler\+\_\+\+Trigger\+Event}} (int id)
+\begin{DoxyCompactList}\small\item\em Trigger an event task by setting its flag. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{scheduler_8c_a205d6efdbf335f33335b59ba95bbd25b}{Scheduler\+\_\+\+Run}} (void)
+\begin{DoxyCompactList}\small\item\em Run one scheduler cycle (super-\/loop iteration). \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+static \doxymbox{\hyperlink{structtask__t}{task\+\_\+t}} \doxymbox{\hyperlink{scheduler_8c_ae5856ab997d380f711eb166101e40a3f}{tasks}} \+[\doxymbox{\hyperlink{config_8h_aac747bed84189f8cfa509b94d488e622}{MAX\+\_\+\+TASKS}}]\+
+\begin{DoxyCompactList}\small\item\em Internal task list (module-\/private). \end{DoxyCompactList}\item 
+static uint32\+\_\+t \doxymbox{\hyperlink{scheduler_8c_a014dca9e137bc71835f117118fdbb767}{task\+\_\+count}} = 0
+\begin{DoxyCompactList}\small\item\em Number of tasks currently registered. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Bare-\/metal cooperative task scheduler (periodic + event-\/driven). 
+
+This module implements a deterministic scheduler without using an RTOS. Tasks are executed in the main loop (super-\/loop). Interrupts should remain lightweight and may trigger event tasks via a flag mechanism.
+
+Key properties:\+
+\begin{DoxyItemize}
+\item Hardware-\/independent core logic (no direct peripheral/\+register access).
+\item Overflow-\/safe time comparison using signed subtraction.
+\item Drift-\/free periodic scheduling via absolute release times (next\+\_\+run += period).
+\item Deadline miss monitoring reported to diagnostics.
+\end{DoxyItemize}
+
+Time source:\+
+\begin{DoxyItemize}
+\item \doxylink{systick_8c_a657f82e3f1cdff88e4970e8d9686a0aa}{Get\+Tick()} must return a monotonically increasing millisecond tick counter. It is expected to be updated in an interrupt (e.\+g., Sys\+Tick handler).
+\end{DoxyItemize}
+
+\begin{DoxyNote}{Note}
+Scheduler callbacks must not block or execute long delays. Keep tasks short to preserve determinism and reduce jitter.
+\end{DoxyNote}
+\begin{DoxyAuthor}{Author}
+M. Sirac 
+\end{DoxyAuthor}
+\begin{DoxyDate}{Date}
+11 Feb 2026 
+\end{DoxyDate}
+
+
+\label{doc-define-members}
+\Hypertarget{scheduler_8c_doc-define-members}
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{scheduler_8c_a84d78a4726b44162a607dc7563a7f665}\index{scheduler.c@{scheduler.c}!TASK\_100HZ\_PERIOD@{TASK\_100HZ\_PERIOD}}
+\index{TASK\_100HZ\_PERIOD@{TASK\_100HZ\_PERIOD}!scheduler.c@{scheduler.c}}
+\doxysubsubsection{\texorpdfstring{TASK\_100HZ\_PERIOD}{TASK\_100HZ\_PERIOD}}
+{\footnotesize\ttfamily \label{scheduler_8c_a84d78a4726b44162a607dc7563a7f665} 
+\+\#define TASK\+\_\+100\+HZ\+\_\+\+PERIOD~10U}
+
+\Hypertarget{scheduler_8c_ae156a545995aee1c8a29a9fab30ee6cf}\index{scheduler.c@{scheduler.c}!TASK\_10HZ\_PERIOD@{TASK\_10HZ\_PERIOD}}
+\index{TASK\_10HZ\_PERIOD@{TASK\_10HZ\_PERIOD}!scheduler.c@{scheduler.c}}
+\doxysubsubsection{\texorpdfstring{TASK\_10HZ\_PERIOD}{TASK\_10HZ\_PERIOD}}
+{\footnotesize\ttfamily \label{scheduler_8c_ae156a545995aee1c8a29a9fab30ee6cf} 
+\+\#define TASK\+\_\+10\+HZ\+\_\+\+PERIOD~100U}
+
+\Hypertarget{scheduler_8c_aeb0711b93686bfb2fcc8f3f54a4d17ca}\index{scheduler.c@{scheduler.c}!TASK\_1HZ\_PERIOD@{TASK\_1HZ\_PERIOD}}
+\index{TASK\_1HZ\_PERIOD@{TASK\_1HZ\_PERIOD}!scheduler.c@{scheduler.c}}
+\doxysubsubsection{\texorpdfstring{TASK\_1HZ\_PERIOD}{TASK\_1HZ\_PERIOD}}
+{\footnotesize\ttfamily \label{scheduler_8c_aeb0711b93686bfb2fcc8f3f54a4d17ca} 
+\+\#define TASK\+\_\+1\+HZ\+\_\+\+PERIOD~1000U}
+
+\Hypertarget{scheduler_8c_aaa569d35c2433c68dc1cf9407d6bd52b}\index{scheduler.c@{scheduler.c}!TASK\_200HZ\_PERIOD@{TASK\_200HZ\_PERIOD}}
+\index{TASK\_200HZ\_PERIOD@{TASK\_200HZ\_PERIOD}!scheduler.c@{scheduler.c}}
+\doxysubsubsection{\texorpdfstring{TASK\_200HZ\_PERIOD}{TASK\_200HZ\_PERIOD}}
+{\footnotesize\ttfamily \label{scheduler_8c_aaa569d35c2433c68dc1cf9407d6bd52b} 
+\+\#define TASK\+\_\+200\+HZ\+\_\+\+PERIOD~5U}
+
+\Hypertarget{scheduler_8c_a86f46e06684e2bb8b02ce05c08fe120d}\index{scheduler.c@{scheduler.c}!TASK\_20HZ\_PERIOD@{TASK\_20HZ\_PERIOD}}
+\index{TASK\_20HZ\_PERIOD@{TASK\_20HZ\_PERIOD}!scheduler.c@{scheduler.c}}
+\doxysubsubsection{\texorpdfstring{TASK\_20HZ\_PERIOD}{TASK\_20HZ\_PERIOD}}
+{\footnotesize\ttfamily \label{scheduler_8c_a86f46e06684e2bb8b02ce05c08fe120d} 
+\+\#define TASK\+\_\+20\+HZ\+\_\+\+PERIOD~50U}
+
+\Hypertarget{scheduler_8c_a07972940edda1262dcd466a7a33273e5}\index{scheduler.c@{scheduler.c}!TASK\_50HZ\_PERIOD@{TASK\_50HZ\_PERIOD}}
+\index{TASK\_50HZ\_PERIOD@{TASK\_50HZ\_PERIOD}!scheduler.c@{scheduler.c}}
+\doxysubsubsection{\texorpdfstring{TASK\_50HZ\_PERIOD}{TASK\_50HZ\_PERIOD}}
+{\footnotesize\ttfamily \label{scheduler_8c_a07972940edda1262dcd466a7a33273e5} 
+\+\#define TASK\+\_\+50\+HZ\+\_\+\+PERIOD~20U}
+
+\Hypertarget{scheduler_8c_ab6c021ec105f10e4e9096729c8e484b8}\index{scheduler.c@{scheduler.c}!TASK\_5HZ\_PERIOD@{TASK\_5HZ\_PERIOD}}
+\index{TASK\_5HZ\_PERIOD@{TASK\_5HZ\_PERIOD}!scheduler.c@{scheduler.c}}
+\doxysubsubsection{\texorpdfstring{TASK\_5HZ\_PERIOD}{TASK\_5HZ\_PERIOD}}
+{\footnotesize\ttfamily \label{scheduler_8c_ab6c021ec105f10e4e9096729c8e484b8} 
+\+\#define TASK\+\_\+5\+HZ\+\_\+\+PERIOD~200U}
+
+
+
+\label{doc-func-members}
+\Hypertarget{scheduler_8c_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{scheduler_8c_a7130581a2138b4d4103d9c90bcef2f41}\index{scheduler.c@{scheduler.c}!Scheduler\_AddEventTask@{Scheduler\_AddEventTask}}
+\index{Scheduler\_AddEventTask@{Scheduler\_AddEventTask}!scheduler.c@{scheduler.c}}
+\doxysubsubsection{\texorpdfstring{Scheduler\_AddEventTask()}{Scheduler\_AddEventTask()}}
+{\footnotesize\ttfamily \label{scheduler_8c_a7130581a2138b4d4103d9c90bcef2f41} 
+int Scheduler\+\_\+\+Add\+Event\+Task (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{scheduler_8h_ae98101799b04f979d8ae3e71dc4c660d}{task\+\_\+callback\+\_\+t}}}]{cb}{}\end{DoxyParamCaption})}
+
+
+
+Add an event-\/driven task to the scheduler. 
+
+Event tasks are executed when their flag is set via \doxylink{scheduler_8c_aa2ead1d777db86ca2ee32d48eab3d12a}{Scheduler\+\_\+\+Trigger\+Event()}. They do not have a period.
+
+
+\begin{DoxyParams}{Parameters}
+{\em cb} & Task callback function. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Task ID (\texorpdfstring{$>$}{>}=0) on success, -\/1 if MAX\+\_\+\+TASKS is reached.
+\end{DoxyReturn}
+\begin{DoxyNote}{Note}
+The event mechanism is level-\/triggered (flag). Multiple triggers before execution are coalesced into a single run. 
+\end{DoxyNote}
+\Hypertarget{scheduler_8c_a2991d2ab5e882658bcb01fab2541b12d}\index{scheduler.c@{scheduler.c}!Scheduler\_AddTask@{Scheduler\_AddTask}}
+\index{Scheduler\_AddTask@{Scheduler\_AddTask}!scheduler.c@{scheduler.c}}
+\doxysubsubsection{\texorpdfstring{Scheduler\_AddTask()}{Scheduler\_AddTask()}}
+{\footnotesize\ttfamily \label{scheduler_8c_a2991d2ab5e882658bcb01fab2541b12d} 
+int Scheduler\+\_\+\+Add\+Task (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{scheduler_8h_ae98101799b04f979d8ae3e71dc4c660d}{task\+\_\+callback\+\_\+t}}}]{cb}{, }\item[{uint32\+\_\+t}]{period\+\_\+ms}{}\end{DoxyParamCaption})}
+
+
+
+Add a periodic task to the scheduler. 
+
+The task is scheduled using an absolute release time approach:\+
+\begin{DoxyItemize}
+\item next\+\_\+run is incremented by period\+\_\+ms until it points to a future time. This prevents drift accumulation even if the task runs late.
+\end{DoxyItemize}
+
+Overflow safety:\+
+\begin{DoxyItemize}
+\item Time comparisons use (int32\+\_\+t)(now -\/ next\+\_\+run) \texorpdfstring{$>$}{>}= 0
+\end{DoxyItemize}
+
+
+\begin{DoxyParams}{Parameters}
+{\em cb} & Task callback function. \\
+\hline
+{\em period\+\_\+ms} & Period in milliseconds. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Task ID (\texorpdfstring{$>$}{>}=0) on success, -\/1 if MAX\+\_\+\+TASKS is reached.
+\end{DoxyReturn}
+\begin{DoxyNote}{Note}
+The scheduler does not check cb for NULL. Ensure a valid callback. 
+\end{DoxyNote}
+\Hypertarget{scheduler_8c_a4eb88dfff10d9d53ff83507d68b313ce}\index{scheduler.c@{scheduler.c}!Scheduler\_DisableTask@{Scheduler\_DisableTask}}
+\index{Scheduler\_DisableTask@{Scheduler\_DisableTask}!scheduler.c@{scheduler.c}}
+\doxysubsubsection{\texorpdfstring{Scheduler\_DisableTask()}{Scheduler\_DisableTask()}}
+{\footnotesize\ttfamily \label{scheduler_8c_a4eb88dfff10d9d53ff83507d68b313ce} 
+void Scheduler\+\_\+\+Disable\+Task (\begin{DoxyParamCaption}\item[{int}]{id}{}\end{DoxyParamCaption})}
+
+
+
+Disable a task by ID. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em id} & Task ID returned from Scheduler\+\_\+\+Add\+Task/\+\+Add\+Event\+Task().\\
+\hline
+\end{DoxyParams}
+\begin{DoxyWarning}{Warning}
+No bounds checking is performed in this implementation. Ensure {\ttfamily id} is valid (0 \texorpdfstring{$<$}{<}= id \texorpdfstring{$<$}{<} \doxylink{scheduler_8c_a7875fc362f7effc22afe2d70360cdb13}{Scheduler\+\_\+\+Get\+Task\+Count()}). 
+\end{DoxyWarning}
+\Hypertarget{scheduler_8c_a58a0821a6e1a04c307e8ed2d2d23339f}\index{scheduler.c@{scheduler.c}!Scheduler\_EnableTask@{Scheduler\_EnableTask}}
+\index{Scheduler\_EnableTask@{Scheduler\_EnableTask}!scheduler.c@{scheduler.c}}
+\doxysubsubsection{\texorpdfstring{Scheduler\_EnableTask()}{Scheduler\_EnableTask()}}
+{\footnotesize\ttfamily \label{scheduler_8c_a58a0821a6e1a04c307e8ed2d2d23339f} 
+void Scheduler\+\_\+\+Enable\+Task (\begin{DoxyParamCaption}\item[{int}]{id}{}\end{DoxyParamCaption})}
+
+
+
+Enable a task by ID. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em id} & Task ID returned from Scheduler\+\_\+\+Add\+Task/\+\+Add\+Event\+Task().\\
+\hline
+\end{DoxyParams}
+\begin{DoxyWarning}{Warning}
+No bounds checking is performed in this implementation. Ensure {\ttfamily id} is valid (0 \texorpdfstring{$<$}{<}= id \texorpdfstring{$<$}{<} \doxylink{scheduler_8c_a7875fc362f7effc22afe2d70360cdb13}{Scheduler\+\_\+\+Get\+Task\+Count()}). 
+\end{DoxyWarning}
+\Hypertarget{scheduler_8c_a7875fc362f7effc22afe2d70360cdb13}\index{scheduler.c@{scheduler.c}!Scheduler\_GetTaskCount@{Scheduler\_GetTaskCount}}
+\index{Scheduler\_GetTaskCount@{Scheduler\_GetTaskCount}!scheduler.c@{scheduler.c}}
+\doxysubsubsection{\texorpdfstring{Scheduler\_GetTaskCount()}{Scheduler\_GetTaskCount()}}
+{\footnotesize\ttfamily \label{scheduler_8c_a7875fc362f7effc22afe2d70360cdb13} 
+uint32\+\_\+t Scheduler\+\_\+\+Get\+Task\+Count (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Get number of currently registered tasks. 
+
+Get number of tasks currently registered.
+
+\begin{DoxyReturn}{Returns}
+Task count. 
+\end{DoxyReturn}
+\Hypertarget{scheduler_8c_ac2681c3587521e6e6c58a2201bd3b43a}\index{scheduler.c@{scheduler.c}!Scheduler\_Init@{Scheduler\_Init}}
+\index{Scheduler\_Init@{Scheduler\_Init}!scheduler.c@{scheduler.c}}
+\doxysubsubsection{\texorpdfstring{Scheduler\_Init()}{Scheduler\_Init()}}
+{\footnotesize\ttfamily \label{scheduler_8c_ac2681c3587521e6e6c58a2201bd3b43a} 
+void Scheduler\+\_\+\+Init (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Initialize scheduler and register default periodic tasks. 
+
+Clears internal task list and registers the fixed-\/rate periodic tasks defined by the application layer (\doxylink{task_8c}{task.\+c}). \Hypertarget{scheduler_8c_a205d6efdbf335f33335b59ba95bbd25b}\index{scheduler.c@{scheduler.c}!Scheduler\_Run@{Scheduler\_Run}}
+\index{Scheduler\_Run@{Scheduler\_Run}!scheduler.c@{scheduler.c}}
+\doxysubsubsection{\texorpdfstring{Scheduler\_Run()}{Scheduler\_Run()}}
+{\footnotesize\ttfamily \label{scheduler_8c_a205d6efdbf335f33335b59ba95bbd25b} 
+void Scheduler\+\_\+\+Run (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Run one scheduler cycle (super-\/loop iteration). 
+
+Run scheduler loop once.
+
+Scans all enabled tasks:\+
+\begin{DoxyItemize}
+\item Periodic tasks run when (now \texorpdfstring{$>$}{>}= next\+\_\+run) (overflow-\/safe). Deadline misses are counted and reported to diagnostics.
+\item Event tasks run when event\+\_\+flag is set.
+\end{DoxyItemize}
+
+Performance instrumentation (optional):\+
+\begin{DoxyItemize}
+\item Loop execution time and per-\/task time can be measured if PERF\+\_\+\+ENABLE is on.
+\end{DoxyItemize}
+
+\begin{DoxyNote}{Note}
+Call this function continuously inside the main while(1) loop. 
+\end{DoxyNote}
+\Hypertarget{scheduler_8c_aa2ead1d777db86ca2ee32d48eab3d12a}\index{scheduler.c@{scheduler.c}!Scheduler\_TriggerEvent@{Scheduler\_TriggerEvent}}
+\index{Scheduler\_TriggerEvent@{Scheduler\_TriggerEvent}!scheduler.c@{scheduler.c}}
+\doxysubsubsection{\texorpdfstring{Scheduler\_TriggerEvent()}{Scheduler\_TriggerEvent()}}
+{\footnotesize\ttfamily \label{scheduler_8c_aa2ead1d777db86ca2ee32d48eab3d12a} 
+void Scheduler\+\_\+\+Trigger\+Event (\begin{DoxyParamCaption}\item[{int}]{id}{}\end{DoxyParamCaption})}
+
+
+
+Trigger an event task by setting its flag. 
+
+Trigger an event task.
+
+Intended usage:\+
+\begin{DoxyItemize}
+\item Called from an interrupt handler to defer work into the main loop.
+\end{DoxyItemize}
+
+
+\begin{DoxyParams}{Parameters}
+{\em id} & Event task ID returned from \doxylink{scheduler_8h_a7130581a2138b4d4103d9c90bcef2f41}{Scheduler\+\_\+\+Add\+Event\+Task()}.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyWarning}{Warning}
+No bounds/\+type checking is performed. Ensure {\ttfamily id} is valid and corresponds to an event task. 
+\end{DoxyWarning}
+\begin{DoxyNote}{Note}
+This is a flag-\/based trigger; repeated triggers before execution are coalesced into a single run. 
+\end{DoxyNote}
+
+
+\label{doc-var-members}
+\Hypertarget{scheduler_8c_doc-var-members}
+\doxysubsection{Variable Documentation}
+\Hypertarget{scheduler_8c_a014dca9e137bc71835f117118fdbb767}\index{scheduler.c@{scheduler.c}!task\_count@{task\_count}}
+\index{task\_count@{task\_count}!scheduler.c@{scheduler.c}}
+\doxysubsubsection{\texorpdfstring{task\_count}{task\_count}}
+{\footnotesize\ttfamily \label{scheduler_8c_a014dca9e137bc71835f117118fdbb767} 
+uint32\+\_\+t task\+\_\+count = 0\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Number of tasks currently registered. 
+
+\Hypertarget{scheduler_8c_ae5856ab997d380f711eb166101e40a3f}\index{scheduler.c@{scheduler.c}!tasks@{tasks}}
+\index{tasks@{tasks}!scheduler.c@{scheduler.c}}
+\doxysubsubsection{\texorpdfstring{tasks}{tasks}}
+{\footnotesize\ttfamily \label{scheduler_8c_ae5856ab997d380f711eb166101e40a3f} 
+\doxymbox{\hyperlink{structtask__t}{task\+\_\+t}} tasks\+[\doxymbox{\hyperlink{config_8h_aac747bed84189f8cfa509b94d488e622}{MAX\+\_\+\+TASKS}}]\+\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Internal task list (module-\/private). 
+
+tasks\+[]\+ holds both periodic and event tasks. The scheduler only uses fields relevant to the task type (periodic vs event). 

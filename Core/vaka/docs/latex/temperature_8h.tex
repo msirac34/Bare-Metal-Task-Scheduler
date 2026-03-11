@@ -1,0 +1,40 @@
+\doxysection{Application/\+temperature.h File Reference}
+\hypertarget{temperature_8h}{}\label{temperature_8h}\index{Application/temperature.h@{Application/temperature.h}}
+
+
+Internal temperature estimation module.  
+
+
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{temperature_8h_a10acecc2574bc70e46c45351378cd572}{Temperature\+\_\+\+Update}} (void)
+\begin{DoxyCompactList}\small\item\em Read ADC values, compute temperature, filter it, and update diagnostics. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Internal temperature estimation module. 
+
+Uses ADC raw values from internal temperature sensor and Vrefint to estimate temperature. Output is filtered with an exponential moving average (EMA) and written to Diagnostics.
+
+\begin{DoxyAuthor}{Author}
+M. Sirac 
+\end{DoxyAuthor}
+\begin{DoxyDate}{Date}
+12 Feb 2026 
+\end{DoxyDate}
+
+
+\label{doc-func-members}
+\Hypertarget{temperature_8h_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{temperature_8h_a10acecc2574bc70e46c45351378cd572}\index{temperature.h@{temperature.h}!Temperature\_Update@{Temperature\_Update}}
+\index{Temperature\_Update@{Temperature\_Update}!temperature.h@{temperature.h}}
+\doxysubsubsection{\texorpdfstring{Temperature\_Update()}{Temperature\_Update()}}
+{\footnotesize\ttfamily \label{temperature_8h_a10acecc2574bc70e46c45351378cd572} 
+void Temperature\+\_\+\+Update (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Read ADC values, compute temperature, filter it, and update diagnostics. 
+

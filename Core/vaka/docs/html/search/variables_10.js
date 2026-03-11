@@ -1,0 +1,26 @@
+var searchData=
+[
+  ['task_5fbuffer_0',['task_buffer',['../performance_8c.html#a6ed1ee8bed62e7937b5e2e55b200052e',1,'performance.c']]],
+  ['task_5fcount_1',['task_count',['../performance_8c.html#a3e7fa9dc1226b712df62a0947889bbd4',1,'task_count:&#160;performance.c'],['../scheduler_8c.html#a014dca9e137bc71835f117118fdbb767',1,'task_count:&#160;scheduler.c']]],
+  ['task_5fdeadline_5fmiss_2',['task_deadline_miss',['../struct_diagnostics__t.html#abfa36fe054f824736f4e4714d38aa9b2',1,'Diagnostics_t']]],
+  ['task_5findex_3',['task_index',['../performance_8c.html#a598a87300e2cf08f31a2337b594d13f8',1,'performance.c']]],
+  ['task_5fmax_4',['task_max',['../performance_8c.html#a159361b8ff52abb44691e8d0c782cb14',1,'performance.c']]],
+  ['task_5fmin_5',['task_min',['../performance_8c.html#a01b4f91bc6f5e50895dcb2ec47f1d738',1,'performance.c']]],
+  ['task_5frun_5fcount_6',['task_run_count',['../struct_diagnostics__t.html#a0a35d3a434cc67a367c36594fca7abff',1,'Diagnostics_t']]],
+  ['task_5fstart_7',['task_start',['../performance_8c.html#a2b2f3dd40abaa3d27298bdb7db526d4f',1,'performance.c']]],
+  ['task_5fsum_8',['task_sum',['../performance_8c.html#a1ec7a713bd331bde59cea8a91cf0ea0e',1,'performance.c']]],
+  ['task_5ftime_5favg_5fus_9',['task_time_avg_us',['../struct_diagnostics__t.html#a87a0d17cae58dd120ea88d58cd03bcd1',1,'Diagnostics_t']]],
+  ['task_5ftime_5fmax_5fus_10',['task_time_max_us',['../struct_diagnostics__t.html#a0082206e3f4add8716b59960cd6a1baa',1,'Diagnostics_t']]],
+  ['tasks_11',['tasks',['../scheduler_8c.html#ae5856ab997d380f711eb166101e40a3f',1,'scheduler.c']]],
+  ['temp_5ffiltered_12',['temp_filtered',['../struct_diagnostics__t.html#a8b12ce62ed314f7020fc3eb1aedecb2e',1,'Diagnostics_t::temp_filtered'],['../temperature_8c.html#a0eb3fc4ac599542c3b7631d326fbe496',1,'temp_filtered:&#160;temperature.c']]],
+  ['temp_5finitialized_13',['temp_initialized',['../temperature_8c.html#ad37484f339d85d6e2c49dd9024b198b8',1,'temperature.c']]],
+  ['temp_5flast_5fupdate_5fms_14',['temp_last_update_ms',['../struct_diagnostics__t.html#afdad3690bdb6a1652dc876fe459c265b',1,'Diagnostics_t']]],
+  ['temp_5fmax_15',['temp_max',['../struct_diagnostics__t.html#aa16dd2955bf97bb24f78f75b70fdcbcd',1,'Diagnostics_t']]],
+  ['temp_5fmin_16',['temp_min',['../struct_diagnostics__t.html#a5575a9b6e0039099fc8bb00e3b7130fb',1,'Diagnostics_t']]],
+  ['temp_5fminmax_5finitialized_17',['temp_minmax_initialized',['../temperature_8c.html#ab0568ab6d855f7c314fd0e22e914a5f6',1,'temperature.c']]],
+  ['temp_5fraw_18',['temp_raw',['../struct_diagnostics__t.html#abbbcc252b290aba76b2fc002c02add56',1,'Diagnostics_t']]],
+  ['temp_5fvalid_19',['temp_valid',['../struct_diagnostics__t.html#a653ffbd502b933361ad737d2db7c517f',1,'Diagnostics_t']]],
+  ['tx_5fbuffer_20',['tx_buffer',['../spi__dma_8c.html#af05bff7d9f6db5e52b32a6e0ecb10afa',1,'spi_dma.c']]],
+  ['tx_5fbyte_5fcount_21',['tx_byte_count',['../struct_diagnostics__t.html#a0e647b1ec1d4ebccba5b5bdf8b10e326',1,'Diagnostics_t']]],
+  ['tx_5fpacket_5fcount_22',['tx_packet_count',['../struct_diagnostics__t.html#a01d2fe6cad18cf5b67ab865865eb87eb',1,'Diagnostics_t']]]
+];

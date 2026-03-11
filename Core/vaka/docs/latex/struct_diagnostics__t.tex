@@ -1,0 +1,341 @@
+\doxysection{Diagnostics\+\_\+t Struct Reference}
+\hypertarget{struct_diagnostics__t}{}\label{struct_diagnostics__t}\index{Diagnostics\_t@{Diagnostics\_t}}
+
+
+System diagnostics structure reported via telemetry.  
+
+
+
+
+{\ttfamily \+\#include $<$diagnostics.\+h$>$}
+
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+uint32\+\_\+t \doxymbox{\hyperlink{struct_diagnostics__t_a8429eeab84492503596186b0e15bce27}{uptime\+\_\+ms}}
+\item 
+\doxymbox{\hyperlink{diagnostics_8h_ab572fdaee730b2684fc0b2eab132641c}{Diag\+Reset\+Reason\+\_\+t}} \doxymbox{\hyperlink{struct_diagnostics__t_a192c18e39e7c0c54cb82447bad1e3e21}{reset\+\_\+reason}}
+\item 
+int16\+\_\+t \doxymbox{\hyperlink{struct_diagnostics__t_abbbcc252b290aba76b2fc002c02add56}{temp\+\_\+raw}}
+\item 
+int16\+\_\+t \doxymbox{\hyperlink{struct_diagnostics__t_a8b12ce62ed314f7020fc3eb1aedecb2e}{temp\+\_\+filtered}}
+\item 
+int16\+\_\+t \doxymbox{\hyperlink{struct_diagnostics__t_a5575a9b6e0039099fc8bb00e3b7130fb}{temp\+\_\+min}}
+\item 
+int16\+\_\+t \doxymbox{\hyperlink{struct_diagnostics__t_aa16dd2955bf97bb24f78f75b70fdcbcd}{temp\+\_\+max}}
+\item 
+uint32\+\_\+t \doxymbox{\hyperlink{struct_diagnostics__t_afdad3690bdb6a1652dc876fe459c265b}{temp\+\_\+last\+\_\+update\+\_\+ms}}
+\item 
+uint8\+\_\+t \doxymbox{\hyperlink{struct_diagnostics__t_a653ffbd502b933361ad737d2db7c517f}{temp\+\_\+valid}}
+\item 
+uint32\+\_\+t \doxymbox{\hyperlink{struct_diagnostics__t_aafc7a2426784a38f65f46f33082cc5a8}{mems\+\_\+update\+\_\+count}}
+\item 
+uint32\+\_\+t \doxymbox{\hyperlink{struct_diagnostics__t_ab310b0a3b1389f5f234e3fcd9a77a9c5}{mems\+\_\+timeout\+\_\+count}}
+\item 
+uint32\+\_\+t \doxymbox{\hyperlink{struct_diagnostics__t_a5f521250779675d2d28c75021dbba825}{mems\+\_\+error\+\_\+count}}
+\item 
+uint32\+\_\+t \doxymbox{\hyperlink{struct_diagnostics__t_afb07c88b0c0dcbd86c8ad854fe6764b2}{mems\+\_\+last\+\_\+update\+\_\+ms}}
+\item 
+uint8\+\_\+t \doxymbox{\hyperlink{struct_diagnostics__t_a6c25e4af3c88039a84ccb6b0b1ae37fc}{mems\+\_\+valid}}
+\item 
+int16\+\_\+t \doxymbox{\hyperlink{struct_diagnostics__t_a7db0b019c2c9cee1b36b889046833d1c}{mems\+\_\+raw\+\_\+x}}
+\item 
+int16\+\_\+t \doxymbox{\hyperlink{struct_diagnostics__t_a133d79a76885e407406aaf5e8e94f7c0}{mems\+\_\+raw\+\_\+y}}
+\item 
+int16\+\_\+t \doxymbox{\hyperlink{struct_diagnostics__t_ae64604b89b0d82fd2f4d94b3acc73e22}{mems\+\_\+raw\+\_\+z}}
+\item 
+int16\+\_\+t \doxymbox{\hyperlink{struct_diagnostics__t_a357e7d4dab7dd8a9ecee1566dc6adba5}{mems\+\_\+filt\+\_\+x}}
+\item 
+int16\+\_\+t \doxymbox{\hyperlink{struct_diagnostics__t_a548e2cc5cd47600b8727ae65a31fda9c}{mems\+\_\+filt\+\_\+y}}
+\item 
+int16\+\_\+t \doxymbox{\hyperlink{struct_diagnostics__t_a396517484f9c5d5d91cca20d7a52552c}{mems\+\_\+filt\+\_\+z}}
+\item 
+uint16\+\_\+t \doxymbox{\hyperlink{struct_diagnostics__t_a0ea2c764eb90365be3617c2ff527d3a5}{loop\+\_\+time\+\_\+us}}
+\item 
+uint16\+\_\+t \doxymbox{\hyperlink{struct_diagnostics__t_a75f15fb9303d30e77e541414ebd8f866}{loop\+\_\+time\+\_\+avg\+\_\+us}}
+\item 
+uint16\+\_\+t \doxymbox{\hyperlink{struct_diagnostics__t_a3b777eb75e4b59b9cab9a7f327c228c2}{loop\+\_\+time\+\_\+min\+\_\+us}}
+\item 
+uint16\+\_\+t \doxymbox{\hyperlink{struct_diagnostics__t_a9390ffb0ee552d0aaa1a5bc7e5f92401}{loop\+\_\+time\+\_\+max\+\_\+us}}
+\item 
+uint32\+\_\+t \doxymbox{\hyperlink{struct_diagnostics__t_a19aa82aad5fe546fcade7460d10a2690}{loop\+\_\+count}}
+\item 
+uint16\+\_\+t \doxymbox{\hyperlink{struct_diagnostics__t_a733323c6bbec27843d1d10517ae2a229}{loop\+\_\+idle\+\_\+us}}
+\item 
+uint16\+\_\+t \doxymbox{\hyperlink{struct_diagnostics__t_a00ea495a739105dc7c1f10c92a0387d6}{frame\+\_\+idle\+\_\+us}}
+\item 
+uint16\+\_\+t \doxymbox{\hyperlink{struct_diagnostics__t_a336e024e7c57d477980d0181ad2b73bb}{frame\+\_\+time\+\_\+us}}
+\item 
+uint16\+\_\+t \doxymbox{\hyperlink{struct_diagnostics__t_abe10876bb3942d763b1830840e96101e}{cpu\+\_\+load\+\_\+percent}}
+\item 
+uint16\+\_\+t \doxymbox{\hyperlink{struct_diagnostics__t_a8a4dacb8c78ead3d1db41969e3016b2a}{cpu\+\_\+activity\+\_\+percent}}
+\item 
+uint16\+\_\+t \doxymbox{\hyperlink{struct_diagnostics__t_a0082206e3f4add8716b59960cd6a1baa}{task\+\_\+time\+\_\+max\+\_\+us}} \+[\doxymbox{\hyperlink{config_8h_a97c4fc0c8184f7595096a17cec043271}{PERF\+\_\+\+TASK\+\_\+\+COUNT}}]\+
+\item 
+uint16\+\_\+t \doxymbox{\hyperlink{struct_diagnostics__t_a87a0d17cae58dd120ea88d58cd03bcd1}{task\+\_\+time\+\_\+avg\+\_\+us}} \+[\doxymbox{\hyperlink{config_8h_a97c4fc0c8184f7595096a17cec043271}{PERF\+\_\+\+TASK\+\_\+\+COUNT}}]\+
+\item 
+uint32\+\_\+t \doxymbox{\hyperlink{struct_diagnostics__t_a0a35d3a434cc67a367c36594fca7abff}{task\+\_\+run\+\_\+count}} \+[\doxymbox{\hyperlink{config_8h_a97c4fc0c8184f7595096a17cec043271}{PERF\+\_\+\+TASK\+\_\+\+COUNT}}]\+
+\item 
+uint32\+\_\+t \doxymbox{\hyperlink{struct_diagnostics__t_abfa36fe054f824736f4e4714d38aa9b2}{task\+\_\+deadline\+\_\+miss}} \+[\doxymbox{\hyperlink{config_8h_a97c4fc0c8184f7595096a17cec043271}{PERF\+\_\+\+TASK\+\_\+\+COUNT}}]\+
+\item 
+uint32\+\_\+t \doxymbox{\hyperlink{struct_diagnostics__t_a01d2fe6cad18cf5b67ab865865eb87eb}{tx\+\_\+packet\+\_\+count}}
+\item 
+uint32\+\_\+t \doxymbox{\hyperlink{struct_diagnostics__t_ac12f32a661cb52a2405a1a6d3b25f9ab}{rx\+\_\+packet\+\_\+count}}
+\item 
+uint32\+\_\+t \doxymbox{\hyperlink{struct_diagnostics__t_a0e647b1ec1d4ebccba5b5bdf8b10e326}{tx\+\_\+byte\+\_\+count}}
+\item 
+uint32\+\_\+t \doxymbox{\hyperlink{struct_diagnostics__t_a403a139012782695f22b2341fd3b3e86}{rx\+\_\+byte\+\_\+count}}
+\item 
+uint32\+\_\+t \doxymbox{\hyperlink{struct_diagnostics__t_aa1b09a9182e756530cf66c0a79da328b}{header\+\_\+error\+\_\+count}}
+\item 
+uint32\+\_\+t \doxymbox{\hyperlink{struct_diagnostics__t_a84c427093de8a67776fe062c0340216d}{crc\+\_\+error\+\_\+count}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+System diagnostics structure reported via telemetry. 
+
+This structure is updated by various modules (sensors, scheduler, comm, perf) and exported to the host application through telemetry packets. 
+
+\label{doc-variable-members}
+\Hypertarget{struct_diagnostics__t_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{struct_diagnostics__t_a8a4dacb8c78ead3d1db41969e3016b2a}\index{Diagnostics\_t@{Diagnostics\_t}!cpu\_activity\_percent@{cpu\_activity\_percent}}
+\index{cpu\_activity\_percent@{cpu\_activity\_percent}!Diagnostics\_t@{Diagnostics\_t}}
+\doxysubsubsection{\texorpdfstring{cpu\_activity\_percent}{cpu\_activity\_percent}}
+{\footnotesize\ttfamily \label{struct_diagnostics__t_a8a4dacb8c78ead3d1db41969e3016b2a} 
+uint16\+\_\+t Diagnostics\+\_\+t::\+cpu\+\_\+activity\+\_\+percent}
+
+Activity (everything except measured idle) scaled by 10000. \Hypertarget{struct_diagnostics__t_abe10876bb3942d763b1830840e96101e}\index{Diagnostics\_t@{Diagnostics\_t}!cpu\_load\_percent@{cpu\_load\_percent}}
+\index{cpu\_load\_percent@{cpu\_load\_percent}!Diagnostics\_t@{Diagnostics\_t}}
+\doxysubsubsection{\texorpdfstring{cpu\_load\_percent}{cpu\_load\_percent}}
+{\footnotesize\ttfamily \label{struct_diagnostics__t_abe10876bb3942d763b1830840e96101e} 
+uint16\+\_\+t Diagnostics\+\_\+t::\+cpu\+\_\+load\+\_\+percent}
+
+App Load (tasks only) scaled by 10000. \Hypertarget{struct_diagnostics__t_a84c427093de8a67776fe062c0340216d}\index{Diagnostics\_t@{Diagnostics\_t}!crc\_error\_count@{crc\_error\_count}}
+\index{crc\_error\_count@{crc\_error\_count}!Diagnostics\_t@{Diagnostics\_t}}
+\doxysubsubsection{\texorpdfstring{crc\_error\_count}{crc\_error\_count}}
+{\footnotesize\ttfamily \label{struct_diagnostics__t_a84c427093de8a67776fe062c0340216d} 
+uint32\+\_\+t Diagnostics\+\_\+t::\+crc\+\_\+error\+\_\+count}
+
+Packet CRC error count. \Hypertarget{struct_diagnostics__t_a00ea495a739105dc7c1f10c92a0387d6}\index{Diagnostics\_t@{Diagnostics\_t}!frame\_idle\_us@{frame\_idle\_us}}
+\index{frame\_idle\_us@{frame\_idle\_us}!Diagnostics\_t@{Diagnostics\_t}}
+\doxysubsubsection{\texorpdfstring{frame\_idle\_us}{frame\_idle\_us}}
+{\footnotesize\ttfamily \label{struct_diagnostics__t_a00ea495a739105dc7c1f10c92a0387d6} 
+uint16\+\_\+t Diagnostics\+\_\+t::\+frame\+\_\+idle\+\_\+us}
+
+Accumulated "{}task-\/outside"{} time within last 200 Hz frame (us). \Hypertarget{struct_diagnostics__t_a336e024e7c57d477980d0181ad2b73bb}\index{Diagnostics\_t@{Diagnostics\_t}!frame\_time\_us@{frame\_time\_us}}
+\index{frame\_time\_us@{frame\_time\_us}!Diagnostics\_t@{Diagnostics\_t}}
+\doxysubsubsection{\texorpdfstring{frame\_time\_us}{frame\_time\_us}}
+{\footnotesize\ttfamily \label{struct_diagnostics__t_a336e024e7c57d477980d0181ad2b73bb} 
+uint16\+\_\+t Diagnostics\+\_\+t::\+frame\+\_\+time\+\_\+us}
+
+Measured duration between 200 Hz frame marks (us). \Hypertarget{struct_diagnostics__t_aa1b09a9182e756530cf66c0a79da328b}\index{Diagnostics\_t@{Diagnostics\_t}!header\_error\_count@{header\_error\_count}}
+\index{header\_error\_count@{header\_error\_count}!Diagnostics\_t@{Diagnostics\_t}}
+\doxysubsubsection{\texorpdfstring{header\_error\_count}{header\_error\_count}}
+{\footnotesize\ttfamily \label{struct_diagnostics__t_aa1b09a9182e756530cf66c0a79da328b} 
+uint32\+\_\+t Diagnostics\+\_\+t::\+header\+\_\+error\+\_\+count}
+
+Packet header/\+format error count. \Hypertarget{struct_diagnostics__t_a19aa82aad5fe546fcade7460d10a2690}\index{Diagnostics\_t@{Diagnostics\_t}!loop\_count@{loop\_count}}
+\index{loop\_count@{loop\_count}!Diagnostics\_t@{Diagnostics\_t}}
+\doxysubsubsection{\texorpdfstring{loop\_count}{loop\_count}}
+{\footnotesize\ttfamily \label{struct_diagnostics__t_a19aa82aad5fe546fcade7460d10a2690} 
+uint32\+\_\+t Diagnostics\+\_\+t::\+loop\+\_\+count}
+
+Number of scheduler loop iterations since boot. \Hypertarget{struct_diagnostics__t_a733323c6bbec27843d1d10517ae2a229}\index{Diagnostics\_t@{Diagnostics\_t}!loop\_idle\_us@{loop\_idle\_us}}
+\index{loop\_idle\_us@{loop\_idle\_us}!Diagnostics\_t@{Diagnostics\_t}}
+\doxysubsubsection{\texorpdfstring{loop\_idle\_us}{loop\_idle\_us}}
+{\footnotesize\ttfamily \label{struct_diagnostics__t_a733323c6bbec27843d1d10517ae2a229} 
+uint16\+\_\+t Diagnostics\+\_\+t::\+loop\+\_\+idle\+\_\+us}
+
+Accumulated "{}non-\/task"{} time within last scheduler loop (us). \Hypertarget{struct_diagnostics__t_a75f15fb9303d30e77e541414ebd8f866}\index{Diagnostics\_t@{Diagnostics\_t}!loop\_time\_avg\_us@{loop\_time\_avg\_us}}
+\index{loop\_time\_avg\_us@{loop\_time\_avg\_us}!Diagnostics\_t@{Diagnostics\_t}}
+\doxysubsubsection{\texorpdfstring{loop\_time\_avg\_us}{loop\_time\_avg\_us}}
+{\footnotesize\ttfamily \label{struct_diagnostics__t_a75f15fb9303d30e77e541414ebd8f866} 
+uint16\+\_\+t Diagnostics\+\_\+t::\+loop\+\_\+time\+\_\+avg\+\_\+us}
+
+Average loop time over last N samples (us). \Hypertarget{struct_diagnostics__t_a9390ffb0ee552d0aaa1a5bc7e5f92401}\index{Diagnostics\_t@{Diagnostics\_t}!loop\_time\_max\_us@{loop\_time\_max\_us}}
+\index{loop\_time\_max\_us@{loop\_time\_max\_us}!Diagnostics\_t@{Diagnostics\_t}}
+\doxysubsubsection{\texorpdfstring{loop\_time\_max\_us}{loop\_time\_max\_us}}
+{\footnotesize\ttfamily \label{struct_diagnostics__t_a9390ffb0ee552d0aaa1a5bc7e5f92401} 
+uint16\+\_\+t Diagnostics\+\_\+t::\+loop\+\_\+time\+\_\+max\+\_\+us}
+
+Maximum loop time over last N samples (us). \Hypertarget{struct_diagnostics__t_a3b777eb75e4b59b9cab9a7f327c228c2}\index{Diagnostics\_t@{Diagnostics\_t}!loop\_time\_min\_us@{loop\_time\_min\_us}}
+\index{loop\_time\_min\_us@{loop\_time\_min\_us}!Diagnostics\_t@{Diagnostics\_t}}
+\doxysubsubsection{\texorpdfstring{loop\_time\_min\_us}{loop\_time\_min\_us}}
+{\footnotesize\ttfamily \label{struct_diagnostics__t_a3b777eb75e4b59b9cab9a7f327c228c2} 
+uint16\+\_\+t Diagnostics\+\_\+t::\+loop\+\_\+time\+\_\+min\+\_\+us}
+
+Minimum loop time over last N samples (us). \Hypertarget{struct_diagnostics__t_a0ea2c764eb90365be3617c2ff527d3a5}\index{Diagnostics\_t@{Diagnostics\_t}!loop\_time\_us@{loop\_time\_us}}
+\index{loop\_time\_us@{loop\_time\_us}!Diagnostics\_t@{Diagnostics\_t}}
+\doxysubsubsection{\texorpdfstring{loop\_time\_us}{loop\_time\_us}}
+{\footnotesize\ttfamily \label{struct_diagnostics__t_a0ea2c764eb90365be3617c2ff527d3a5} 
+uint16\+\_\+t Diagnostics\+\_\+t::\+loop\+\_\+time\+\_\+us}
+
+Last scheduler loop execution time (us). \Hypertarget{struct_diagnostics__t_a5f521250779675d2d28c75021dbba825}\index{Diagnostics\_t@{Diagnostics\_t}!mems\_error\_count@{mems\_error\_count}}
+\index{mems\_error\_count@{mems\_error\_count}!Diagnostics\_t@{Diagnostics\_t}}
+\doxysubsubsection{\texorpdfstring{mems\_error\_count}{mems\_error\_count}}
+{\footnotesize\ttfamily \label{struct_diagnostics__t_a5f521250779675d2d28c75021dbba825} 
+uint32\+\_\+t Diagnostics\+\_\+t::\+mems\+\_\+error\+\_\+count}
+
+Number of MEMS errors (SPI/\+\+DMA/\+format errors). \Hypertarget{struct_diagnostics__t_a357e7d4dab7dd8a9ecee1566dc6adba5}\index{Diagnostics\_t@{Diagnostics\_t}!mems\_filt\_x@{mems\_filt\_x}}
+\index{mems\_filt\_x@{mems\_filt\_x}!Diagnostics\_t@{Diagnostics\_t}}
+\doxysubsubsection{\texorpdfstring{mems\_filt\_x}{mems\_filt\_x}}
+{\footnotesize\ttfamily \label{struct_diagnostics__t_a357e7d4dab7dd8a9ecee1566dc6adba5} 
+int16\+\_\+t Diagnostics\+\_\+t::\+mems\+\_\+filt\+\_\+x}
+
+Latest filtered X-\/axis acceleration value. \Hypertarget{struct_diagnostics__t_a548e2cc5cd47600b8727ae65a31fda9c}\index{Diagnostics\_t@{Diagnostics\_t}!mems\_filt\_y@{mems\_filt\_y}}
+\index{mems\_filt\_y@{mems\_filt\_y}!Diagnostics\_t@{Diagnostics\_t}}
+\doxysubsubsection{\texorpdfstring{mems\_filt\_y}{mems\_filt\_y}}
+{\footnotesize\ttfamily \label{struct_diagnostics__t_a548e2cc5cd47600b8727ae65a31fda9c} 
+int16\+\_\+t Diagnostics\+\_\+t::\+mems\+\_\+filt\+\_\+y}
+
+Latest filtered Y-\/axis acceleration value. \Hypertarget{struct_diagnostics__t_a396517484f9c5d5d91cca20d7a52552c}\index{Diagnostics\_t@{Diagnostics\_t}!mems\_filt\_z@{mems\_filt\_z}}
+\index{mems\_filt\_z@{mems\_filt\_z}!Diagnostics\_t@{Diagnostics\_t}}
+\doxysubsubsection{\texorpdfstring{mems\_filt\_z}{mems\_filt\_z}}
+{\footnotesize\ttfamily \label{struct_diagnostics__t_a396517484f9c5d5d91cca20d7a52552c} 
+int16\+\_\+t Diagnostics\+\_\+t::\+mems\+\_\+filt\+\_\+z}
+
+Latest filtered Z-\/axis acceleration value. \Hypertarget{struct_diagnostics__t_afb07c88b0c0dcbd86c8ad854fe6764b2}\index{Diagnostics\_t@{Diagnostics\_t}!mems\_last\_update\_ms@{mems\_last\_update\_ms}}
+\index{mems\_last\_update\_ms@{mems\_last\_update\_ms}!Diagnostics\_t@{Diagnostics\_t}}
+\doxysubsubsection{\texorpdfstring{mems\_last\_update\_ms}{mems\_last\_update\_ms}}
+{\footnotesize\ttfamily \label{struct_diagnostics__t_afb07c88b0c0dcbd86c8ad854fe6764b2} 
+uint32\+\_\+t Diagnostics\+\_\+t::\+mems\+\_\+last\+\_\+update\+\_\+ms}
+
+Timestamp of last MEMS update (ms). \Hypertarget{struct_diagnostics__t_a7db0b019c2c9cee1b36b889046833d1c}\index{Diagnostics\_t@{Diagnostics\_t}!mems\_raw\_x@{mems\_raw\_x}}
+\index{mems\_raw\_x@{mems\_raw\_x}!Diagnostics\_t@{Diagnostics\_t}}
+\doxysubsubsection{\texorpdfstring{mems\_raw\_x}{mems\_raw\_x}}
+{\footnotesize\ttfamily \label{struct_diagnostics__t_a7db0b019c2c9cee1b36b889046833d1c} 
+int16\+\_\+t Diagnostics\+\_\+t::\+mems\+\_\+raw\+\_\+x}
+
+Latest raw X-\/axis accelerometer sample. \Hypertarget{struct_diagnostics__t_a133d79a76885e407406aaf5e8e94f7c0}\index{Diagnostics\_t@{Diagnostics\_t}!mems\_raw\_y@{mems\_raw\_y}}
+\index{mems\_raw\_y@{mems\_raw\_y}!Diagnostics\_t@{Diagnostics\_t}}
+\doxysubsubsection{\texorpdfstring{mems\_raw\_y}{mems\_raw\_y}}
+{\footnotesize\ttfamily \label{struct_diagnostics__t_a133d79a76885e407406aaf5e8e94f7c0} 
+int16\+\_\+t Diagnostics\+\_\+t::\+mems\+\_\+raw\+\_\+y}
+
+Latest raw Y-\/axis accelerometer sample. \Hypertarget{struct_diagnostics__t_ae64604b89b0d82fd2f4d94b3acc73e22}\index{Diagnostics\_t@{Diagnostics\_t}!mems\_raw\_z@{mems\_raw\_z}}
+\index{mems\_raw\_z@{mems\_raw\_z}!Diagnostics\_t@{Diagnostics\_t}}
+\doxysubsubsection{\texorpdfstring{mems\_raw\_z}{mems\_raw\_z}}
+{\footnotesize\ttfamily \label{struct_diagnostics__t_ae64604b89b0d82fd2f4d94b3acc73e22} 
+int16\+\_\+t Diagnostics\+\_\+t::\+mems\+\_\+raw\+\_\+z}
+
+Latest raw Z-\/axis accelerometer sample. \Hypertarget{struct_diagnostics__t_ab310b0a3b1389f5f234e3fcd9a77a9c5}\index{Diagnostics\_t@{Diagnostics\_t}!mems\_timeout\_count@{mems\_timeout\_count}}
+\index{mems\_timeout\_count@{mems\_timeout\_count}!Diagnostics\_t@{Diagnostics\_t}}
+\doxysubsubsection{\texorpdfstring{mems\_timeout\_count}{mems\_timeout\_count}}
+{\footnotesize\ttfamily \label{struct_diagnostics__t_ab310b0a3b1389f5f234e3fcd9a77a9c5} 
+uint32\+\_\+t Diagnostics\+\_\+t::\+mems\+\_\+timeout\+\_\+count}
+
+Number of MEMS timeouts (no data /\+ DMA timeout). \Hypertarget{struct_diagnostics__t_aafc7a2426784a38f65f46f33082cc5a8}\index{Diagnostics\_t@{Diagnostics\_t}!mems\_update\_count@{mems\_update\_count}}
+\index{mems\_update\_count@{mems\_update\_count}!Diagnostics\_t@{Diagnostics\_t}}
+\doxysubsubsection{\texorpdfstring{mems\_update\_count}{mems\_update\_count}}
+{\footnotesize\ttfamily \label{struct_diagnostics__t_aafc7a2426784a38f65f46f33082cc5a8} 
+uint32\+\_\+t Diagnostics\+\_\+t::\+mems\+\_\+update\+\_\+count}
+
+Number of successful MEMS updates. \Hypertarget{struct_diagnostics__t_a6c25e4af3c88039a84ccb6b0b1ae37fc}\index{Diagnostics\_t@{Diagnostics\_t}!mems\_valid@{mems\_valid}}
+\index{mems\_valid@{mems\_valid}!Diagnostics\_t@{Diagnostics\_t}}
+\doxysubsubsection{\texorpdfstring{mems\_valid}{mems\_valid}}
+{\footnotesize\ttfamily \label{struct_diagnostics__t_a6c25e4af3c88039a84ccb6b0b1ae37fc} 
+uint8\+\_\+t Diagnostics\+\_\+t::\+mems\+\_\+valid}
+
+1 if MEMS data is valid/\+current, else 0. \Hypertarget{struct_diagnostics__t_a192c18e39e7c0c54cb82447bad1e3e21}\index{Diagnostics\_t@{Diagnostics\_t}!reset\_reason@{reset\_reason}}
+\index{reset\_reason@{reset\_reason}!Diagnostics\_t@{Diagnostics\_t}}
+\doxysubsubsection{\texorpdfstring{reset\_reason}{reset\_reason}}
+{\footnotesize\ttfamily \label{struct_diagnostics__t_a192c18e39e7c0c54cb82447bad1e3e21} 
+\doxymbox{\hyperlink{diagnostics_8h_ab572fdaee730b2684fc0b2eab132641c}{Diag\+Reset\+Reason\+\_\+t}} Diagnostics\+\_\+t::\+reset\+\_\+reason}
+
+Reset reason bitmask (\doxylink{diagnostics_8h_ab572fdaee730b2684fc0b2eab132641c}{Diag\+Reset\+Reason\+\_\+t}). \Hypertarget{struct_diagnostics__t_a403a139012782695f22b2341fd3b3e86}\index{Diagnostics\_t@{Diagnostics\_t}!rx\_byte\_count@{rx\_byte\_count}}
+\index{rx\_byte\_count@{rx\_byte\_count}!Diagnostics\_t@{Diagnostics\_t}}
+\doxysubsubsection{\texorpdfstring{rx\_byte\_count}{rx\_byte\_count}}
+{\footnotesize\ttfamily \label{struct_diagnostics__t_a403a139012782695f22b2341fd3b3e86} 
+uint32\+\_\+t Diagnostics\+\_\+t::\+rx\+\_\+byte\+\_\+count}
+
+Number of received bytes. \Hypertarget{struct_diagnostics__t_ac12f32a661cb52a2405a1a6d3b25f9ab}\index{Diagnostics\_t@{Diagnostics\_t}!rx\_packet\_count@{rx\_packet\_count}}
+\index{rx\_packet\_count@{rx\_packet\_count}!Diagnostics\_t@{Diagnostics\_t}}
+\doxysubsubsection{\texorpdfstring{rx\_packet\_count}{rx\_packet\_count}}
+{\footnotesize\ttfamily \label{struct_diagnostics__t_ac12f32a661cb52a2405a1a6d3b25f9ab} 
+uint32\+\_\+t Diagnostics\+\_\+t::\+rx\+\_\+packet\+\_\+count}
+
+Number of received packets. \Hypertarget{struct_diagnostics__t_abfa36fe054f824736f4e4714d38aa9b2}\index{Diagnostics\_t@{Diagnostics\_t}!task\_deadline\_miss@{task\_deadline\_miss}}
+\index{task\_deadline\_miss@{task\_deadline\_miss}!Diagnostics\_t@{Diagnostics\_t}}
+\doxysubsubsection{\texorpdfstring{task\_deadline\_miss}{task\_deadline\_miss}}
+{\footnotesize\ttfamily \label{struct_diagnostics__t_abfa36fe054f824736f4e4714d38aa9b2} 
+uint32\+\_\+t Diagnostics\+\_\+t::\+task\+\_\+deadline\+\_\+miss\+[\doxymbox{\hyperlink{config_8h_a97c4fc0c8184f7595096a17cec043271}{PERF\+\_\+\+TASK\+\_\+\+COUNT}}]\+}
+
+Deadline miss counters per task. \Hypertarget{struct_diagnostics__t_a0a35d3a434cc67a367c36594fca7abff}\index{Diagnostics\_t@{Diagnostics\_t}!task\_run\_count@{task\_run\_count}}
+\index{task\_run\_count@{task\_run\_count}!Diagnostics\_t@{Diagnostics\_t}}
+\doxysubsubsection{\texorpdfstring{task\_run\_count}{task\_run\_count}}
+{\footnotesize\ttfamily \label{struct_diagnostics__t_a0a35d3a434cc67a367c36594fca7abff} 
+uint32\+\_\+t Diagnostics\+\_\+t::\+task\+\_\+run\+\_\+count\+[\doxymbox{\hyperlink{config_8h_a97c4fc0c8184f7595096a17cec043271}{PERF\+\_\+\+TASK\+\_\+\+COUNT}}]\+}
+
+Number of times each task has run. \Hypertarget{struct_diagnostics__t_a87a0d17cae58dd120ea88d58cd03bcd1}\index{Diagnostics\_t@{Diagnostics\_t}!task\_time\_avg\_us@{task\_time\_avg\_us}}
+\index{task\_time\_avg\_us@{task\_time\_avg\_us}!Diagnostics\_t@{Diagnostics\_t}}
+\doxysubsubsection{\texorpdfstring{task\_time\_avg\_us}{task\_time\_avg\_us}}
+{\footnotesize\ttfamily \label{struct_diagnostics__t_a87a0d17cae58dd120ea88d58cd03bcd1} 
+uint16\+\_\+t Diagnostics\+\_\+t::\+task\+\_\+time\+\_\+avg\+\_\+us\+[\doxymbox{\hyperlink{config_8h_a97c4fc0c8184f7595096a17cec043271}{PERF\+\_\+\+TASK\+\_\+\+COUNT}}]\+}
+
+Average execution time per task (us). \Hypertarget{struct_diagnostics__t_a0082206e3f4add8716b59960cd6a1baa}\index{Diagnostics\_t@{Diagnostics\_t}!task\_time\_max\_us@{task\_time\_max\_us}}
+\index{task\_time\_max\_us@{task\_time\_max\_us}!Diagnostics\_t@{Diagnostics\_t}}
+\doxysubsubsection{\texorpdfstring{task\_time\_max\_us}{task\_time\_max\_us}}
+{\footnotesize\ttfamily \label{struct_diagnostics__t_a0082206e3f4add8716b59960cd6a1baa} 
+uint16\+\_\+t Diagnostics\+\_\+t::\+task\+\_\+time\+\_\+max\+\_\+us\+[\doxymbox{\hyperlink{config_8h_a97c4fc0c8184f7595096a17cec043271}{PERF\+\_\+\+TASK\+\_\+\+COUNT}}]\+}
+
+Maximum execution time per task (us). \Hypertarget{struct_diagnostics__t_a8b12ce62ed314f7020fc3eb1aedecb2e}\index{Diagnostics\_t@{Diagnostics\_t}!temp\_filtered@{temp\_filtered}}
+\index{temp\_filtered@{temp\_filtered}!Diagnostics\_t@{Diagnostics\_t}}
+\doxysubsubsection{\texorpdfstring{temp\_filtered}{temp\_filtered}}
+{\footnotesize\ttfamily \label{struct_diagnostics__t_a8b12ce62ed314f7020fc3eb1aedecb2e} 
+int16\+\_\+t Diagnostics\+\_\+t::\+temp\+\_\+filtered}
+
+Latest filtered temperature value. \Hypertarget{struct_diagnostics__t_afdad3690bdb6a1652dc876fe459c265b}\index{Diagnostics\_t@{Diagnostics\_t}!temp\_last\_update\_ms@{temp\_last\_update\_ms}}
+\index{temp\_last\_update\_ms@{temp\_last\_update\_ms}!Diagnostics\_t@{Diagnostics\_t}}
+\doxysubsubsection{\texorpdfstring{temp\_last\_update\_ms}{temp\_last\_update\_ms}}
+{\footnotesize\ttfamily \label{struct_diagnostics__t_afdad3690bdb6a1652dc876fe459c265b} 
+uint32\+\_\+t Diagnostics\+\_\+t::\+temp\+\_\+last\+\_\+update\+\_\+ms}
+
+Timestamp of last temperature update (ms). \Hypertarget{struct_diagnostics__t_aa16dd2955bf97bb24f78f75b70fdcbcd}\index{Diagnostics\_t@{Diagnostics\_t}!temp\_max@{temp\_max}}
+\index{temp\_max@{temp\_max}!Diagnostics\_t@{Diagnostics\_t}}
+\doxysubsubsection{\texorpdfstring{temp\_max}{temp\_max}}
+{\footnotesize\ttfamily \label{struct_diagnostics__t_aa16dd2955bf97bb24f78f75b70fdcbcd} 
+int16\+\_\+t Diagnostics\+\_\+t::\+temp\+\_\+max}
+
+Maximum observed filtered temperature since boot/\+reset. \Hypertarget{struct_diagnostics__t_a5575a9b6e0039099fc8bb00e3b7130fb}\index{Diagnostics\_t@{Diagnostics\_t}!temp\_min@{temp\_min}}
+\index{temp\_min@{temp\_min}!Diagnostics\_t@{Diagnostics\_t}}
+\doxysubsubsection{\texorpdfstring{temp\_min}{temp\_min}}
+{\footnotesize\ttfamily \label{struct_diagnostics__t_a5575a9b6e0039099fc8bb00e3b7130fb} 
+int16\+\_\+t Diagnostics\+\_\+t::\+temp\+\_\+min}
+
+Minimum observed filtered temperature since boot/\+reset. \Hypertarget{struct_diagnostics__t_abbbcc252b290aba76b2fc002c02add56}\index{Diagnostics\_t@{Diagnostics\_t}!temp\_raw@{temp\_raw}}
+\index{temp\_raw@{temp\_raw}!Diagnostics\_t@{Diagnostics\_t}}
+\doxysubsubsection{\texorpdfstring{temp\_raw}{temp\_raw}}
+{\footnotesize\ttfamily \label{struct_diagnostics__t_abbbcc252b290aba76b2fc002c02add56} 
+int16\+\_\+t Diagnostics\+\_\+t::\+temp\+\_\+raw}
+
+Latest raw temperature sample (ADC/\+sensor units). \Hypertarget{struct_diagnostics__t_a653ffbd502b933361ad737d2db7c517f}\index{Diagnostics\_t@{Diagnostics\_t}!temp\_valid@{temp\_valid}}
+\index{temp\_valid@{temp\_valid}!Diagnostics\_t@{Diagnostics\_t}}
+\doxysubsubsection{\texorpdfstring{temp\_valid}{temp\_valid}}
+{\footnotesize\ttfamily \label{struct_diagnostics__t_a653ffbd502b933361ad737d2db7c517f} 
+uint8\+\_\+t Diagnostics\+\_\+t::\+temp\+\_\+valid}
+
+1 if temperature data is valid/\+current, else 0. \Hypertarget{struct_diagnostics__t_a0e647b1ec1d4ebccba5b5bdf8b10e326}\index{Diagnostics\_t@{Diagnostics\_t}!tx\_byte\_count@{tx\_byte\_count}}
+\index{tx\_byte\_count@{tx\_byte\_count}!Diagnostics\_t@{Diagnostics\_t}}
+\doxysubsubsection{\texorpdfstring{tx\_byte\_count}{tx\_byte\_count}}
+{\footnotesize\ttfamily \label{struct_diagnostics__t_a0e647b1ec1d4ebccba5b5bdf8b10e326} 
+uint32\+\_\+t Diagnostics\+\_\+t::\+tx\+\_\+byte\+\_\+count}
+
+Number of transmitted bytes. \Hypertarget{struct_diagnostics__t_a01d2fe6cad18cf5b67ab865865eb87eb}\index{Diagnostics\_t@{Diagnostics\_t}!tx\_packet\_count@{tx\_packet\_count}}
+\index{tx\_packet\_count@{tx\_packet\_count}!Diagnostics\_t@{Diagnostics\_t}}
+\doxysubsubsection{\texorpdfstring{tx\_packet\_count}{tx\_packet\_count}}
+{\footnotesize\ttfamily \label{struct_diagnostics__t_a01d2fe6cad18cf5b67ab865865eb87eb} 
+uint32\+\_\+t Diagnostics\+\_\+t::\+tx\+\_\+packet\+\_\+count}
+
+Number of transmitted packets. \Hypertarget{struct_diagnostics__t_a8429eeab84492503596186b0e15bce27}\index{Diagnostics\_t@{Diagnostics\_t}!uptime\_ms@{uptime\_ms}}
+\index{uptime\_ms@{uptime\_ms}!Diagnostics\_t@{Diagnostics\_t}}
+\doxysubsubsection{\texorpdfstring{uptime\_ms}{uptime\_ms}}
+{\footnotesize\ttfamily \label{struct_diagnostics__t_a8429eeab84492503596186b0e15bce27} 
+uint32\+\_\+t Diagnostics\+\_\+t::\+uptime\+\_\+ms}
+
+System uptime in milliseconds (from Get\+Tick). 
+
+The documentation for this struct was generated from the following file:\+\begin{DoxyCompactItemize}
+\item 
+Application/\+\doxymbox{\hyperlink{diagnostics_8h}{diagnostics.\+h}}\end{DoxyCompactItemize}

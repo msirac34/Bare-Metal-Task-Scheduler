@@ -1,0 +1,60 @@
+\doxysection{scheduler.\+h}
+\hypertarget{scheduler_8h_source}{}\label{scheduler_8h_source}\index{Application/scheduler.h@{Application/scheduler.h}}
+\doxymbox{\hyperlink{scheduler_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ }
+\DoxyCodeLine{00017\ }
+\DoxyCodeLine{00018\ \textcolor{preprocessor}{\#ifndef\ SCHEDULER\_H\_}}
+\DoxyCodeLine{00019\ \textcolor{preprocessor}{\#define\ SCHEDULER\_H\_}}
+\DoxyCodeLine{00020\ }
+\DoxyCodeLine{00021\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
+\DoxyCodeLine{00022\ \textcolor{keyword}{extern}\ \textcolor{stringliteral}{"{}C"{}}\ \{}
+\DoxyCodeLine{00023\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00024\ }
+\DoxyCodeLine{00025\ \textcolor{preprocessor}{\#include\ <stdint.h>}}
+\DoxyCodeLine{00026\ }
+\DoxyCodeLine{00027\ \textcolor{keyword}{typedef}\ void\ (*\doxymbox{\hyperlink{scheduler_8h_ae98101799b04f979d8ae3e71dc4c660d}{task\_callback\_t}})(void);}
+\DoxyCodeLine{00028\ }
+\DoxyCodeLine{00040\ }
+\DoxyCodeLine{00041\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct}}
+\DoxyCodeLine{00042\ \{}
+\DoxyCodeLine{00043\ }
+\DoxyCodeLine{00044\ \ \ \ \ \doxymbox{\hyperlink{scheduler_8h_ae98101799b04f979d8ae3e71dc4c660d}{task\_callback\_t}}\ \doxymbox{\hyperlink{structtask__t_a34ce755d246a2f0b2ec0968252d4b753}{callback}};}
+\DoxyCodeLine{00045\ }
+\DoxyCodeLine{00046\ \ \ \ \ uint32\_t\ \doxymbox{\hyperlink{structtask__t_ac0ef7e048cd9cc3ceae855e22553184e}{period\_ms}};}
+\DoxyCodeLine{00047\ }
+\DoxyCodeLine{00048\ \ \ \ \ uint32\_t\ \doxymbox{\hyperlink{structtask__t_a38200d76fa1f50a9ba4e5155bdbe414e}{last\_run}};}
+\DoxyCodeLine{00049\ }
+\DoxyCodeLine{00050\ \ \ \ \ uint32\_t\ \doxymbox{\hyperlink{structtask__t_aabac2ff5fc38b1215802f56203267e79}{next\_run}};}
+\DoxyCodeLine{00051\ }
+\DoxyCodeLine{00052\ \ \ \ \ uint8\_t\ \doxymbox{\hyperlink{structtask__t_acf56f58dfa1259419e28ca5298d7a3a5}{enabled}};}
+\DoxyCodeLine{00053\ }
+\DoxyCodeLine{00054\ \ \ \ \ uint8\_t\ \doxymbox{\hyperlink{structtask__t_a8a93dadfa5e974d125d9152c33f1dc4e}{is\_event}};}
+\DoxyCodeLine{00055\ }
+\DoxyCodeLine{00056\ \ \ \ \ \textcolor{keyword}{volatile}\ uint8\_t\ \doxymbox{\hyperlink{structtask__t_aed91eaa6bfb049af738144bfa029f904}{event\_flag}};}
+\DoxyCodeLine{00057\ }
+\DoxyCodeLine{00058\ \ \ \ \ uint32\_t\ \doxymbox{\hyperlink{structtask__t_a16397973f1549f664d91c047237ff0da}{deadline\_miss}};}
+\DoxyCodeLine{00059\ }
+\DoxyCodeLine{00060\ \}\ \doxymbox{\hyperlink{structtask__t}{task\_t}};}
+\DoxyCodeLine{00061\ }
+\DoxyCodeLine{00062\ }
+\DoxyCodeLine{00069\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{scheduler_8h_ac2681c3587521e6e6c58a2201bd3b43a}{Scheduler\_Init}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00070\ }
+\DoxyCodeLine{00081\ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{scheduler_8h_a2991d2ab5e882658bcb01fab2541b12d}{Scheduler\_AddTask}}(\doxymbox{\hyperlink{scheduler_8h_ae98101799b04f979d8ae3e71dc4c660d}{task\_callback\_t}}\ cb,\ uint32\_t\ period\_ms);}
+\DoxyCodeLine{00082\ }
+\DoxyCodeLine{00091\ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{scheduler_8h_a7130581a2138b4d4103d9c90bcef2f41}{Scheduler\_AddEventTask}}(\doxymbox{\hyperlink{scheduler_8h_ae98101799b04f979d8ae3e71dc4c660d}{task\_callback\_t}}\ cb);}
+\DoxyCodeLine{00092\ }
+\DoxyCodeLine{00104\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{scheduler_8h_aa2ead1d777db86ca2ee32d48eab3d12a}{Scheduler\_TriggerEvent}}(\textcolor{keywordtype}{int}\ \textcolor{keywordtype}{id});}
+\DoxyCodeLine{00105\ }
+\DoxyCodeLine{00114\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{scheduler_8h_a205d6efdbf335f33335b59ba95bbd25b}{Scheduler\_Run}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00115\ }
+\DoxyCodeLine{00120\ uint32\_t\ \doxymbox{\hyperlink{scheduler_8h_a7875fc362f7effc22afe2d70360cdb13}{Scheduler\_GetTaskCount}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00121\ }
+\DoxyCodeLine{00122\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
+\DoxyCodeLine{00123\ \}}
+\DoxyCodeLine{00124\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00125\ }
+\DoxyCodeLine{00126\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00127\ }
+
+\end{DoxyCode}

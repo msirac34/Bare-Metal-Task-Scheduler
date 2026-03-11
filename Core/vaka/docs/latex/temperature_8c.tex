@@ -1,0 +1,157 @@
+\doxysection{Application/\+temperature.c File Reference}
+\hypertarget{temperature_8c}{}\label{temperature_8c}\index{Application/temperature.c@{Application/temperature.c}}
+
+
+Internal temperature estimation and filtering.  
+
+
+{\ttfamily \+\#include "{}temperature.\+h"{}}\newline
+{\ttfamily \+\#include "{}systick.\+h"{}}\newline
+{\ttfamily \+\#include "{}config.\+h"{}}\newline
+{\ttfamily \+\#include "{}diagnostics.\+h"{}}\newline
+{\ttfamily \+\#include "{}adc\+\_\+dma.\+h"{}}\newline
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\+\#define \doxymbox{\hyperlink{temperature_8c_af5a42501db201b00595d67bdeb096fcc}{ADC\+\_\+\+MAX\+\_\+\+COUNTS}}~(4095.\+0f)
+\item 
+\+\#define \doxymbox{\hyperlink{temperature_8c_ae5e760f2633645704b87b9b2007b397c}{VREFINT\+\_\+V}}~(1.\+21f)
+\item 
+\+\#define \doxymbox{\hyperlink{temperature_8c_a05a773f873a538989c2e49b616f53919}{V25\+\_\+V}}~(0.\+76f)
+\item 
+\+\#define \doxymbox{\hyperlink{temperature_8c_ab310e81bfa59cfa92beeecf84fee15a8}{AVG\+\_\+\+SLOPE\+\_\+\+V\+\_\+\+PER\+\_\+C}}~(0.\+0025f)
+\item 
+\+\#define \doxymbox{\hyperlink{temperature_8c_a45862b021bf2bc7a937c00cddc2ee025}{TEMP\+\_\+\+MIN\+\_\+C}}~(-\/40.\+0f)
+\item 
+\+\#define \doxymbox{\hyperlink{temperature_8c_aeb3a3e39e2412201cb2d3fcfeae1e949}{TEMP\+\_\+\+MAX\+\_\+C}}~(125.\+0f)
+\item 
+\+\#define \doxymbox{\hyperlink{temperature_8c_af285c11b6f37b139d4ef239e3fd23968}{TEMP\+\_\+\+SCALE\+\_\+\+X100}}~(100.\+0f)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{temperature_8c_a10acecc2574bc70e46c45351378cd572}{Temperature\+\_\+\+Update}} (void)
+\begin{DoxyCompactList}\small\item\em Read ADC values, compute temperature, filter it, and update diagnostics. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+static float \doxymbox{\hyperlink{temperature_8c_a0eb3fc4ac599542c3b7631d326fbe496}{temp\+\_\+filtered}} = 0.\+0f
+\item 
+static uint8\+\_\+t \doxymbox{\hyperlink{temperature_8c_ad37484f339d85d6e2c49dd9024b198b8}{temp\+\_\+initialized}} = 0U
+\item 
+static uint8\+\_\+t \doxymbox{\hyperlink{temperature_8c_ab0568ab6d855f7c314fd0e22e914a5f6}{temp\+\_\+minmax\+\_\+initialized}} = 0U
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Internal temperature estimation and filtering. 
+
+Computes temperature from:\+
+\begin{DoxyItemize}
+\item ADC temperature sensor channel (Vsense)
+\item ADC Vrefint channel (to estimate actual Vref)
+\end{DoxyItemize}
+
+Temperature equation (typical STM32 internal sensor model):\+ Temp(\+C) = ((Vsense -\/ V25) /\+ Avg\+Slope) + 25
+
+Filter:\+
+\begin{DoxyItemize}
+\item Exponential moving average (EMA) using EMA\+\_\+\+ALPHA (from \doxylink{config_8h}{config.\+h})
+\end{DoxyItemize}
+
+Diagnostics:\+
+\begin{DoxyItemize}
+\item temp\+\_\+filtered is stored as x100 (centi-\/degrees C) int16\+\_\+t.
+\end{DoxyItemize}
+
+\begin{DoxyAuthor}{Author}
+M. Sirac 
+\end{DoxyAuthor}
+\begin{DoxyDate}{Date}
+12 Feb 2026 
+\end{DoxyDate}
+
+
+\label{doc-define-members}
+\Hypertarget{temperature_8c_doc-define-members}
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{temperature_8c_af5a42501db201b00595d67bdeb096fcc}\index{temperature.c@{temperature.c}!ADC\_MAX\_COUNTS@{ADC\_MAX\_COUNTS}}
+\index{ADC\_MAX\_COUNTS@{ADC\_MAX\_COUNTS}!temperature.c@{temperature.c}}
+\doxysubsubsection{\texorpdfstring{ADC\_MAX\_COUNTS}{ADC\_MAX\_COUNTS}}
+{\footnotesize\ttfamily \label{temperature_8c_af5a42501db201b00595d67bdeb096fcc} 
+\+\#define ADC\+\_\+\+MAX\+\_\+\+COUNTS~(4095.\+0f)}
+
+\Hypertarget{temperature_8c_ab310e81bfa59cfa92beeecf84fee15a8}\index{temperature.c@{temperature.c}!AVG\_SLOPE\_V\_PER\_C@{AVG\_SLOPE\_V\_PER\_C}}
+\index{AVG\_SLOPE\_V\_PER\_C@{AVG\_SLOPE\_V\_PER\_C}!temperature.c@{temperature.c}}
+\doxysubsubsection{\texorpdfstring{AVG\_SLOPE\_V\_PER\_C}{AVG\_SLOPE\_V\_PER\_C}}
+{\footnotesize\ttfamily \label{temperature_8c_ab310e81bfa59cfa92beeecf84fee15a8} 
+\+\#define AVG\+\_\+\+SLOPE\+\_\+\+V\+\_\+\+PER\+\_\+C~(0.\+0025f)}
+
+\Hypertarget{temperature_8c_aeb3a3e39e2412201cb2d3fcfeae1e949}\index{temperature.c@{temperature.c}!TEMP\_MAX\_C@{TEMP\_MAX\_C}}
+\index{TEMP\_MAX\_C@{TEMP\_MAX\_C}!temperature.c@{temperature.c}}
+\doxysubsubsection{\texorpdfstring{TEMP\_MAX\_C}{TEMP\_MAX\_C}}
+{\footnotesize\ttfamily \label{temperature_8c_aeb3a3e39e2412201cb2d3fcfeae1e949} 
+\+\#define TEMP\+\_\+\+MAX\+\_\+C~(125.\+0f)}
+
+\Hypertarget{temperature_8c_a45862b021bf2bc7a937c00cddc2ee025}\index{temperature.c@{temperature.c}!TEMP\_MIN\_C@{TEMP\_MIN\_C}}
+\index{TEMP\_MIN\_C@{TEMP\_MIN\_C}!temperature.c@{temperature.c}}
+\doxysubsubsection{\texorpdfstring{TEMP\_MIN\_C}{TEMP\_MIN\_C}}
+{\footnotesize\ttfamily \label{temperature_8c_a45862b021bf2bc7a937c00cddc2ee025} 
+\+\#define TEMP\+\_\+\+MIN\+\_\+C~(-\/40.\+0f)}
+
+\Hypertarget{temperature_8c_af285c11b6f37b139d4ef239e3fd23968}\index{temperature.c@{temperature.c}!TEMP\_SCALE\_X100@{TEMP\_SCALE\_X100}}
+\index{TEMP\_SCALE\_X100@{TEMP\_SCALE\_X100}!temperature.c@{temperature.c}}
+\doxysubsubsection{\texorpdfstring{TEMP\_SCALE\_X100}{TEMP\_SCALE\_X100}}
+{\footnotesize\ttfamily \label{temperature_8c_af285c11b6f37b139d4ef239e3fd23968} 
+\+\#define TEMP\+\_\+\+SCALE\+\_\+\+X100~(100.\+0f)}
+
+\Hypertarget{temperature_8c_a05a773f873a538989c2e49b616f53919}\index{temperature.c@{temperature.c}!V25\_V@{V25\_V}}
+\index{V25\_V@{V25\_V}!temperature.c@{temperature.c}}
+\doxysubsubsection{\texorpdfstring{V25\_V}{V25\_V}}
+{\footnotesize\ttfamily \label{temperature_8c_a05a773f873a538989c2e49b616f53919} 
+\+\#define V25\+\_\+V~(0.\+76f)}
+
+\Hypertarget{temperature_8c_ae5e760f2633645704b87b9b2007b397c}\index{temperature.c@{temperature.c}!VREFINT\_V@{VREFINT\_V}}
+\index{VREFINT\_V@{VREFINT\_V}!temperature.c@{temperature.c}}
+\doxysubsubsection{\texorpdfstring{VREFINT\_V}{VREFINT\_V}}
+{\footnotesize\ttfamily \label{temperature_8c_ae5e760f2633645704b87b9b2007b397c} 
+\+\#define VREFINT\+\_\+V~(1.\+21f)}
+
+
+
+\label{doc-func-members}
+\Hypertarget{temperature_8c_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{temperature_8c_a10acecc2574bc70e46c45351378cd572}\index{temperature.c@{temperature.c}!Temperature\_Update@{Temperature\_Update}}
+\index{Temperature\_Update@{Temperature\_Update}!temperature.c@{temperature.c}}
+\doxysubsubsection{\texorpdfstring{Temperature\_Update()}{Temperature\_Update()}}
+{\footnotesize\ttfamily \label{temperature_8c_a10acecc2574bc70e46c45351378cd572} 
+void Temperature\+\_\+\+Update (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Read ADC values, compute temperature, filter it, and update diagnostics. 
+
+
+
+\label{doc-var-members}
+\Hypertarget{temperature_8c_doc-var-members}
+\doxysubsection{Variable Documentation}
+\Hypertarget{temperature_8c_a0eb3fc4ac599542c3b7631d326fbe496}\index{temperature.c@{temperature.c}!temp\_filtered@{temp\_filtered}}
+\index{temp\_filtered@{temp\_filtered}!temperature.c@{temperature.c}}
+\doxysubsubsection{\texorpdfstring{temp\_filtered}{temp\_filtered}}
+{\footnotesize\ttfamily \label{temperature_8c_a0eb3fc4ac599542c3b7631d326fbe496} 
+float temp\+\_\+filtered = 0.\+0f\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{temperature_8c_ad37484f339d85d6e2c49dd9024b198b8}\index{temperature.c@{temperature.c}!temp\_initialized@{temp\_initialized}}
+\index{temp\_initialized@{temp\_initialized}!temperature.c@{temperature.c}}
+\doxysubsubsection{\texorpdfstring{temp\_initialized}{temp\_initialized}}
+{\footnotesize\ttfamily \label{temperature_8c_ad37484f339d85d6e2c49dd9024b198b8} 
+uint8\+\_\+t temp\+\_\+initialized = 0U\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{temperature_8c_ab0568ab6d855f7c314fd0e22e914a5f6}\index{temperature.c@{temperature.c}!temp\_minmax\_initialized@{temp\_minmax\_initialized}}
+\index{temp\_minmax\_initialized@{temp\_minmax\_initialized}!temperature.c@{temperature.c}}
+\doxysubsubsection{\texorpdfstring{temp\_minmax\_initialized}{temp\_minmax\_initialized}}
+{\footnotesize\ttfamily \label{temperature_8c_ab0568ab6d855f7c314fd0e22e914a5f6} 
+uint8\+\_\+t temp\+\_\+minmax\+\_\+initialized = 0U\hspace{0.3cm}{\ttfamily [static]}}
+

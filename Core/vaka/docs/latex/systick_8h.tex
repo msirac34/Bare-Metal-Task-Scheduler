@@ -1,0 +1,62 @@
+\doxysection{Drivers/\+systick.h File Reference}
+\hypertarget{systick_8h}{}\label{systick_8h}\index{Drivers/systick.h@{Drivers/systick.h}}
+
+
+Sys\+Tick timebase driver (1ms tick) for bare-\/metal scheduling.  
+
+
+{\ttfamily \+\#include $<$stdint.\+h$>$}\newline
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{systick_8h_aeb71ef4b996788e4aa8cda6ef617f58f}{Sys\+Tick\+\_\+\+Init}} (void)
+\begin{DoxyCompactList}\small\item\em Initialize Sys\+Tick to generate 1ms interrupts and update the system tick. \end{DoxyCompactList}\item 
+uint32\+\_\+t \doxymbox{\hyperlink{systick_8h_a657f82e3f1cdff88e4970e8d9686a0aa}{Get\+Tick}} (void)
+\begin{DoxyCompactList}\small\item\em Get current system tick in milliseconds. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Sys\+Tick timebase driver (1ms tick) for bare-\/metal scheduling. 
+
+This module provides a millisecond tick counter updated in the Sys\+Tick interrupt. It is typically used as the system timebase for cooperative schedulers.
+
+\begin{DoxyNote}{Note}
+Keep the Sys\+Tick ISR lightweight to preserve determinism. 
+\end{DoxyNote}
+\begin{DoxyAuthor}{Author}
+M. Sirac 
+\end{DoxyAuthor}
+\begin{DoxyDate}{Date}
+11 Feb 2026 
+\end{DoxyDate}
+
+
+\label{doc-func-members}
+\Hypertarget{systick_8h_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{systick_8h_a657f82e3f1cdff88e4970e8d9686a0aa}\index{systick.h@{systick.h}!GetTick@{GetTick}}
+\index{GetTick@{GetTick}!systick.h@{systick.h}}
+\doxysubsubsection{\texorpdfstring{GetTick()}{GetTick()}}
+{\footnotesize\ttfamily \label{systick_8h_a657f82e3f1cdff88e4970e8d9686a0aa} 
+uint32\+\_\+t Get\+Tick (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Get current system tick in milliseconds. 
+
+\begin{DoxyReturn}{Returns}
+Millisecond tick counter (wrap-\/around occurs naturally on uint32\+\_\+t).
+\end{DoxyReturn}
+Get current system tick in milliseconds. \Hypertarget{systick_8h_aeb71ef4b996788e4aa8cda6ef617f58f}\index{systick.h@{systick.h}!SysTick\_Init@{SysTick\_Init}}
+\index{SysTick\_Init@{SysTick\_Init}!systick.h@{systick.h}}
+\doxysubsubsection{\texorpdfstring{SysTick\_Init()}{SysTick\_Init()}}
+{\footnotesize\ttfamily \label{systick_8h_aeb71ef4b996788e4aa8cda6ef617f58f} 
+void Sys\+Tick\+\_\+\+Init (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Initialize Sys\+Tick to generate 1ms interrupts and update the system tick. 
+
+This function configures Sys\+Tick LOAD/\+\+VAL/\+\+CTRL registers. Time source must match the configured CPU clock.
+
+Initialize Sys\+Tick to generate 1ms interrupts and update the system tick. 

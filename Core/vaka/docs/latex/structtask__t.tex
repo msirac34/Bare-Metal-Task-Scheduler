@@ -1,0 +1,103 @@
+\doxysection{task\+\_\+t Struct Reference}
+\hypertarget{structtask__t}{}\label{structtask__t}\index{task\_t@{task\_t}}
+
+
+Scheduler task descriptor.  
+
+
+
+
+{\ttfamily \+\#include $<$scheduler.\+h$>$}
+
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{scheduler_8h_ae98101799b04f979d8ae3e71dc4c660d}{task\+\_\+callback\+\_\+t}} \doxymbox{\hyperlink{structtask__t_a34ce755d246a2f0b2ec0968252d4b753}{callback}}
+\item 
+uint32\+\_\+t \doxymbox{\hyperlink{structtask__t_ac0ef7e048cd9cc3ceae855e22553184e}{period\+\_\+ms}}
+\item 
+uint32\+\_\+t \doxymbox{\hyperlink{structtask__t_a38200d76fa1f50a9ba4e5155bdbe414e}{last\+\_\+run}}
+\item 
+uint32\+\_\+t \doxymbox{\hyperlink{structtask__t_aabac2ff5fc38b1215802f56203267e79}{next\+\_\+run}}
+\item 
+uint8\+\_\+t \doxymbox{\hyperlink{structtask__t_acf56f58dfa1259419e28ca5298d7a3a5}{enabled}}
+\item 
+uint8\+\_\+t \doxymbox{\hyperlink{structtask__t_a8a93dadfa5e974d125d9152c33f1dc4e}{is\+\_\+event}}
+\item 
+volatile uint8\+\_\+t \doxymbox{\hyperlink{structtask__t_aed91eaa6bfb049af738144bfa029f904}{event\+\_\+flag}}
+\item 
+uint32\+\_\+t \doxymbox{\hyperlink{structtask__t_a16397973f1549f664d91c047237ff0da}{deadline\+\_\+miss}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Scheduler task descriptor. 
+
+For periodic tasks:\+
+\begin{DoxyItemize}
+\item period\+\_\+ms defines execution period
+\item next\+\_\+run holds the next absolute release time (ms tick)
+\end{DoxyItemize}
+
+For event tasks:\+
+\begin{DoxyItemize}
+\item is\+\_\+event = 1
+\item event\+\_\+flag is set by \doxylink{scheduler_8c_aa2ead1d777db86ca2ee32d48eab3d12a}{Scheduler\+\_\+\+Trigger\+Event()} and consumed in \doxylink{scheduler_8c_a205d6efdbf335f33335b59ba95bbd25b}{Scheduler\+\_\+\+Run()} 
+\end{DoxyItemize}
+
+\label{doc-variable-members}
+\Hypertarget{structtask__t_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{structtask__t_a34ce755d246a2f0b2ec0968252d4b753}\index{task\_t@{task\_t}!callback@{callback}}
+\index{callback@{callback}!task\_t@{task\_t}}
+\doxysubsubsection{\texorpdfstring{callback}{callback}}
+{\footnotesize\ttfamily \label{structtask__t_a34ce755d246a2f0b2ec0968252d4b753} 
+\doxymbox{\hyperlink{scheduler_8h_ae98101799b04f979d8ae3e71dc4c660d}{task\+\_\+callback\+\_\+t}} task\+\_\+t::\+callback}
+
+\Hypertarget{structtask__t_a16397973f1549f664d91c047237ff0da}\index{task\_t@{task\_t}!deadline\_miss@{deadline\_miss}}
+\index{deadline\_miss@{deadline\_miss}!task\_t@{task\_t}}
+\doxysubsubsection{\texorpdfstring{deadline\_miss}{deadline\_miss}}
+{\footnotesize\ttfamily \label{structtask__t_a16397973f1549f664d91c047237ff0da} 
+uint32\+\_\+t task\+\_\+t::\+deadline\+\_\+miss}
+
+\Hypertarget{structtask__t_acf56f58dfa1259419e28ca5298d7a3a5}\index{task\_t@{task\_t}!enabled@{enabled}}
+\index{enabled@{enabled}!task\_t@{task\_t}}
+\doxysubsubsection{\texorpdfstring{enabled}{enabled}}
+{\footnotesize\ttfamily \label{structtask__t_acf56f58dfa1259419e28ca5298d7a3a5} 
+uint8\+\_\+t task\+\_\+t::\+enabled}
+
+\Hypertarget{structtask__t_aed91eaa6bfb049af738144bfa029f904}\index{task\_t@{task\_t}!event\_flag@{event\_flag}}
+\index{event\_flag@{event\_flag}!task\_t@{task\_t}}
+\doxysubsubsection{\texorpdfstring{event\_flag}{event\_flag}}
+{\footnotesize\ttfamily \label{structtask__t_aed91eaa6bfb049af738144bfa029f904} 
+volatile uint8\+\_\+t task\+\_\+t::\+event\+\_\+flag}
+
+\Hypertarget{structtask__t_a8a93dadfa5e974d125d9152c33f1dc4e}\index{task\_t@{task\_t}!is\_event@{is\_event}}
+\index{is\_event@{is\_event}!task\_t@{task\_t}}
+\doxysubsubsection{\texorpdfstring{is\_event}{is\_event}}
+{\footnotesize\ttfamily \label{structtask__t_a8a93dadfa5e974d125d9152c33f1dc4e} 
+uint8\+\_\+t task\+\_\+t::\+is\+\_\+event}
+
+\Hypertarget{structtask__t_a38200d76fa1f50a9ba4e5155bdbe414e}\index{task\_t@{task\_t}!last\_run@{last\_run}}
+\index{last\_run@{last\_run}!task\_t@{task\_t}}
+\doxysubsubsection{\texorpdfstring{last\_run}{last\_run}}
+{\footnotesize\ttfamily \label{structtask__t_a38200d76fa1f50a9ba4e5155bdbe414e} 
+uint32\+\_\+t task\+\_\+t::\+last\+\_\+run}
+
+\Hypertarget{structtask__t_aabac2ff5fc38b1215802f56203267e79}\index{task\_t@{task\_t}!next\_run@{next\_run}}
+\index{next\_run@{next\_run}!task\_t@{task\_t}}
+\doxysubsubsection{\texorpdfstring{next\_run}{next\_run}}
+{\footnotesize\ttfamily \label{structtask__t_aabac2ff5fc38b1215802f56203267e79} 
+uint32\+\_\+t task\+\_\+t::\+next\+\_\+run}
+
+\Hypertarget{structtask__t_ac0ef7e048cd9cc3ceae855e22553184e}\index{task\_t@{task\_t}!period\_ms@{period\_ms}}
+\index{period\_ms@{period\_ms}!task\_t@{task\_t}}
+\doxysubsubsection{\texorpdfstring{period\_ms}{period\_ms}}
+{\footnotesize\ttfamily \label{structtask__t_ac0ef7e048cd9cc3ceae855e22553184e} 
+uint32\+\_\+t task\+\_\+t::\+period\+\_\+ms}
+
+
+
+The documentation for this struct was generated from the following file:\+\begin{DoxyCompactItemize}
+\item 
+Application/\+\doxymbox{\hyperlink{scheduler_8h}{scheduler.\+h}}\end{DoxyCompactItemize}

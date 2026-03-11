@@ -1,0 +1,110 @@
+\doxysection{Board/\+timer.c File Reference}
+\hypertarget{timer_8c}{}\label{timer_8c}\index{Board/timer.c@{Board/timer.c}}
+
+
+TIM2 microsecond timebase helper implementation.  
+
+
+{\ttfamily \+\#include "{}timer.\+h"{}}\newline
+{\ttfamily \+\#include "{}stm32f4xx.\+h"{}}\newline
+\doxysubsubsection*{Macros}
+\begin{Indent}\textbf{ TIM2 timebase configuration}\par
+\begin{DoxyCompactItemize}
+\item 
+\+\#define \doxymbox{\hyperlink{timer_8c_a0216ee7a1c04c14817262fff781d3105}{TIM2\+\_\+\+PSC\+\_\+\+FOR\+\_\+84\+MHZ\+\_\+1\+MHZ}}~(84U -\/ 1U)
+\item 
+\+\#define \doxymbox{\hyperlink{timer_8c_ab63fe0afbe5d362ad0ff458d12ec15b1}{TIM2\+\_\+\+ARR\+\_\+\+MAX}}~(0x\+FFFFFFFFU)
+\end{DoxyCompactItemize}
+\end{Indent}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{timer_8c_a65e9e0399e5c1c01ab76fcc1a19630b3}{Timer2\+\_\+\+Init}} (void)
+\begin{DoxyCompactList}\small\item\em Initialize TIM2 as a 32-\/bit free-\/running counter at 1 MHz. \end{DoxyCompactList}\item 
+uint32\+\_\+t \doxymbox{\hyperlink{timer_8c_abedf96832a7073b5c1e754431d0671bf}{Timer2\+\_\+\+Get\+Us}} (void)
+\begin{DoxyCompactList}\small\item\em Get current timebase counter in microseconds (wraps at 2\texorpdfstring{$^\wedge$}{\string^}32). \end{DoxyCompactList}\item 
+uint32\+\_\+t \doxymbox{\hyperlink{timer_8c_ac048268e67162e539c005f9f7ad24d83}{Timer2\+\_\+\+Elapsed}} (uint32\+\_\+t start)
+\begin{DoxyCompactList}\small\item\em Compute elapsed microseconds since a start timestamp, handling wrap-\/around. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+TIM2 microsecond timebase helper implementation. 
+
+Configures TIM2:\+
+\begin{DoxyItemize}
+\item PSC = 83 (assuming 84 MHz timer clock =\texorpdfstring{$>$}{>} 1 MHz tick)
+\item ARR = 0x\+FFFFFFFF (free-\/running 32-\/bit counter)
+\end{DoxyItemize}
+
+\begin{DoxyAuthor}{Author}
+M. Sirac 
+\end{DoxyAuthor}
+\begin{DoxyDate}{Date}
+17 Feb 2026 
+\end{DoxyDate}
+
+
+\label{doc-define-members}
+\Hypertarget{timer_8c_doc-define-members}
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{timer_8c_ab63fe0afbe5d362ad0ff458d12ec15b1}\index{timer.c@{timer.c}!TIM2\_ARR\_MAX@{TIM2\_ARR\_MAX}}
+\index{TIM2\_ARR\_MAX@{TIM2\_ARR\_MAX}!timer.c@{timer.c}}
+\doxysubsubsection{\texorpdfstring{TIM2\_ARR\_MAX}{TIM2\_ARR\_MAX}}
+{\footnotesize\ttfamily \label{timer_8c_ab63fe0afbe5d362ad0ff458d12ec15b1} 
+\+\#define TIM2\+\_\+\+ARR\+\_\+\+MAX~(0x\+FFFFFFFFU)}
+
+\Hypertarget{timer_8c_a0216ee7a1c04c14817262fff781d3105}\index{timer.c@{timer.c}!TIM2\_PSC\_FOR\_84MHZ\_1MHZ@{TIM2\_PSC\_FOR\_84MHZ\_1MHZ}}
+\index{TIM2\_PSC\_FOR\_84MHZ\_1MHZ@{TIM2\_PSC\_FOR\_84MHZ\_1MHZ}!timer.c@{timer.c}}
+\doxysubsubsection{\texorpdfstring{TIM2\_PSC\_FOR\_84MHZ\_1MHZ}{TIM2\_PSC\_FOR\_84MHZ\_1MHZ}}
+{\footnotesize\ttfamily \label{timer_8c_a0216ee7a1c04c14817262fff781d3105} 
+\+\#define TIM2\+\_\+\+PSC\+\_\+\+FOR\+\_\+84\+MHZ\+\_\+1\+MHZ~(84U -\/ 1U)}
+
+
+
+\label{doc-func-members}
+\Hypertarget{timer_8c_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{timer_8c_ac048268e67162e539c005f9f7ad24d83}\index{timer.c@{timer.c}!Timer2\_Elapsed@{Timer2\_Elapsed}}
+\index{Timer2\_Elapsed@{Timer2\_Elapsed}!timer.c@{timer.c}}
+\doxysubsubsection{\texorpdfstring{Timer2\_Elapsed()}{Timer2\_Elapsed()}}
+{\footnotesize\ttfamily \label{timer_8c_ac048268e67162e539c005f9f7ad24d83} 
+uint32\+\_\+t Timer2\+\_\+\+Elapsed (\begin{DoxyParamCaption}\item[{uint32\+\_\+t}]{start}{}\end{DoxyParamCaption})}
+
+
+
+Compute elapsed microseconds since a start timestamp, handling wrap-\/around. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em start} & Start timestamp obtained from \doxylink{timer_8h_abedf96832a7073b5c1e754431d0671bf}{Timer2\+\_\+\+Get\+Us()}. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Elapsed time in microseconds. 
+\end{DoxyReturn}
+\Hypertarget{timer_8c_abedf96832a7073b5c1e754431d0671bf}\index{timer.c@{timer.c}!Timer2\_GetUs@{Timer2\_GetUs}}
+\index{Timer2\_GetUs@{Timer2\_GetUs}!timer.c@{timer.c}}
+\doxysubsubsection{\texorpdfstring{Timer2\_GetUs()}{Timer2\_GetUs()}}
+{\footnotesize\ttfamily \label{timer_8c_abedf96832a7073b5c1e754431d0671bf} 
+uint32\+\_\+t Timer2\+\_\+\+Get\+Us (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Get current timebase counter in microseconds (wraps at 2\texorpdfstring{$^\wedge$}{\string^}32). 
+
+\begin{DoxyReturn}{Returns}
+Current TIM2 counter value where 1 tick = 1 us. 
+\end{DoxyReturn}
+\Hypertarget{timer_8c_a65e9e0399e5c1c01ab76fcc1a19630b3}\index{timer.c@{timer.c}!Timer2\_Init@{Timer2\_Init}}
+\index{Timer2\_Init@{Timer2\_Init}!timer.c@{timer.c}}
+\doxysubsubsection{\texorpdfstring{Timer2\_Init()}{Timer2\_Init()}}
+{\footnotesize\ttfamily \label{timer_8c_a65e9e0399e5c1c01ab76fcc1a19630b3} 
+void Timer2\+\_\+\+Init (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Initialize TIM2 as a 32-\/bit free-\/running counter at 1 MHz. 
+
+\begin{DoxyNote}{Note}
+Assumes TIM2 input clock is 84 MHz so PSC=83 results in 1 MHz counter tick. (Typical case when PCLK1=42 MHz and APB1 prescaler != 1 =\texorpdfstring{$>$}{>} TIM2\+CLK = 2\texorpdfstring{$\ast$}{*}\+PCLK1.) 
+\end{DoxyNote}

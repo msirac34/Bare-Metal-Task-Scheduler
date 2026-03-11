@@ -1,0 +1,208 @@
+\doxysection{Application/\+led.c File Reference}
+\hypertarget{led_8c}{}\label{led_8c}\index{Application/led.c@{Application/led.c}}
+
+
+LED PWM driver and accelerometer-\/based visualization.  
+
+
+{\ttfamily \+\#include "{}led.\+h"{}}\newline
+{\ttfamily \+\#include "{}stm32f4xx.\+h"{}}\newline
+{\ttfamily \+\#include $<$math.\+h$>$}\newline
+{\ttfamily \+\#include "{}alarm.\+h"{}}\newline
+{\ttfamily \+\#include "{}diagnostics.\+h"{}}\newline
+\doxysubsubsection*{Macros}
+\begin{Indent}\textbf{ PWM configuration}\par
+\begin{DoxyCompactItemize}
+\item 
+\+\#define \doxymbox{\hyperlink{led_8c_abb60c2cda8dda9ea4a63146ce0ff43b3}{LED\+\_\+\+PWM\+\_\+\+ARR\+\_\+\+TICKS}}~(1000U)
+\item 
+\+\#define \doxymbox{\hyperlink{led_8c_ad3577bebf09b07050251249c60ac8583}{LED\+\_\+\+TIM\+\_\+\+PSC\+\_\+\+VALUE}}~(84U -\/ 1U)
+\item 
+\+\#define \doxymbox{\hyperlink{led_8c_ade869c3178c173f5ed93edc2b8d535d1}{LED\+\_\+\+DUTY\+\_\+\+MAX\+\_\+\+PERCENT}}~(100U)
+\end{DoxyCompactItemize}
+\end{Indent}
+\begin{Indent}\textbf{ Visualization constants}\par
+\begin{DoxyCompactItemize}
+\item 
+\+\#define \doxymbox{\hyperlink{led_8c_af253eaf828fa526ad20a2f098ee2f031}{LED\+\_\+\+NORM\+\_\+\+MIN}}~(0.\+01f)
+\item 
+\+\#define \doxymbox{\hyperlink{led_8c_a8674775ee1e7fbc27e34e275afc46cb9}{LED\+\_\+\+FULL\+\_\+\+BRIGHTNESS}}~(100U)
+\end{DoxyCompactItemize}
+\end{Indent}
+\begin{Indent}\textbf{ TIM4 PWM mode configuration (OCxM = 110b =\texorpdfstring{$>$}{>} PWM mode 1)}\par
+\begin{DoxyCompactItemize}
+\item 
+\+\#define \doxymbox{\hyperlink{led_8c_abca3909dc377caf71e21972e3e854c9f}{TIM\+\_\+\+OC\+\_\+\+PWM\+\_\+\+MODE1\+\_\+\+BITS}}~(6U)
+\item 
+\+\#define \doxymbox{\hyperlink{led_8c_afa285d45152453606dc70b7d5aafdbd8}{TIM\+\_\+\+OC1\+M\+\_\+\+PWM\+\_\+\+MODE1}}~(\doxymbox{\hyperlink{led_8c_abca3909dc377caf71e21972e3e854c9f}{TIM\+\_\+\+OC\+\_\+\+PWM\+\_\+\+MODE1\+\_\+\+BITS}} $<$$<$ TIM\+\_\+\+CCMR1\+\_\+\+OC1\+M\+\_\+\+Pos)
+\item 
+\+\#define \doxymbox{\hyperlink{led_8c_a765b845ece69cd2425b04db6f9da112b}{TIM\+\_\+\+OC2\+M\+\_\+\+PWM\+\_\+\+MODE1}}~(\doxymbox{\hyperlink{led_8c_abca3909dc377caf71e21972e3e854c9f}{TIM\+\_\+\+OC\+\_\+\+PWM\+\_\+\+MODE1\+\_\+\+BITS}} $<$$<$ TIM\+\_\+\+CCMR1\+\_\+\+OC2\+M\+\_\+\+Pos)
+\item 
+\+\#define \doxymbox{\hyperlink{led_8c_a3d8ebdefebe5a37b360416484cd409ac}{TIM\+\_\+\+OC3\+M\+\_\+\+PWM\+\_\+\+MODE1}}~(\doxymbox{\hyperlink{led_8c_abca3909dc377caf71e21972e3e854c9f}{TIM\+\_\+\+OC\+\_\+\+PWM\+\_\+\+MODE1\+\_\+\+BITS}} $<$$<$ TIM\+\_\+\+CCMR2\+\_\+\+OC3\+M\+\_\+\+Pos)
+\item 
+\+\#define \doxymbox{\hyperlink{led_8c_a2d7246021d0d60893fadd68a5ee17d38}{TIM\+\_\+\+OC4\+M\+\_\+\+PWM\+\_\+\+MODE1}}~(\doxymbox{\hyperlink{led_8c_abca3909dc377caf71e21972e3e854c9f}{TIM\+\_\+\+OC\+\_\+\+PWM\+\_\+\+MODE1\+\_\+\+BITS}} $<$$<$ TIM\+\_\+\+CCMR2\+\_\+\+OC4\+M\+\_\+\+Pos)
+\end{DoxyCompactItemize}
+\end{Indent}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{led_8c_ab3570a8c9e1266519ad1c7e00093812b}{LED\+\_\+\+Init}} (void)
+\begin{DoxyCompactList}\small\item\em Initialize GPIO and TIM4 for PWM output. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{led_8c_a5a557639e5294039305b11ba91bbe284}{LED\+\_\+\+Set\+Brightness}} (uint8\+\_\+t led, uint8\+\_\+t duty)
+\begin{DoxyCompactList}\small\item\em Set LED brightness as a duty percentage. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{led_8c_a9f88e960f6e44349cf2e623023b40a26}{LED\+\_\+\+Task}} (void)
+\begin{DoxyCompactList}\small\item\em Periodic LED update task. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+LED PWM driver and accelerometer-\/based visualization. 
+
+PWM generation:\+
+\begin{DoxyItemize}
+\item Uses TIM4 with ARR = LED\+\_\+\+PWM\+\_\+\+ARR\+\_\+\+TICKS
+\item GPIO PD12..PD15 configured as AF2 (TIM4 channels 1..4)
+\end{DoxyItemize}
+
+Visualization:\+
+\begin{DoxyItemize}
+\item Uses filtered acceleration vector from Diagnostics.
+\item Projects direction to X-\/Y plane and maps to four LEDs.
+\end{DoxyItemize}
+
+Alarm behavior:\+
+\begin{DoxyItemize}
+\item Calls \doxylink{alarm_8c_aa239ab4f1d8122b68b584f614f4ea12b}{Alarm\+\_\+\+Check()} and if alarm is active, forces all LEDs on.
+\end{DoxyItemize}
+
+\begin{DoxyAuthor}{Author}
+M. Sirac 
+\end{DoxyAuthor}
+\begin{DoxyDate}{Date}
+17 Feb 2026 
+\end{DoxyDate}
+
+
+\label{doc-define-members}
+\Hypertarget{led_8c_doc-define-members}
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{led_8c_ade869c3178c173f5ed93edc2b8d535d1}\index{led.c@{led.c}!LED\_DUTY\_MAX\_PERCENT@{LED\_DUTY\_MAX\_PERCENT}}
+\index{LED\_DUTY\_MAX\_PERCENT@{LED\_DUTY\_MAX\_PERCENT}!led.c@{led.c}}
+\doxysubsubsection{\texorpdfstring{LED\_DUTY\_MAX\_PERCENT}{LED\_DUTY\_MAX\_PERCENT}}
+{\footnotesize\ttfamily \label{led_8c_ade869c3178c173f5ed93edc2b8d535d1} 
+\+\#define LED\+\_\+\+DUTY\+\_\+\+MAX\+\_\+\+PERCENT~(100U)}
+
+\Hypertarget{led_8c_a8674775ee1e7fbc27e34e275afc46cb9}\index{led.c@{led.c}!LED\_FULL\_BRIGHTNESS@{LED\_FULL\_BRIGHTNESS}}
+\index{LED\_FULL\_BRIGHTNESS@{LED\_FULL\_BRIGHTNESS}!led.c@{led.c}}
+\doxysubsubsection{\texorpdfstring{LED\_FULL\_BRIGHTNESS}{LED\_FULL\_BRIGHTNESS}}
+{\footnotesize\ttfamily \label{led_8c_a8674775ee1e7fbc27e34e275afc46cb9} 
+\+\#define LED\+\_\+\+FULL\+\_\+\+BRIGHTNESS~(100U)}
+
+\Hypertarget{led_8c_af253eaf828fa526ad20a2f098ee2f031}\index{led.c@{led.c}!LED\_NORM\_MIN@{LED\_NORM\_MIN}}
+\index{LED\_NORM\_MIN@{LED\_NORM\_MIN}!led.c@{led.c}}
+\doxysubsubsection{\texorpdfstring{LED\_NORM\_MIN}{LED\_NORM\_MIN}}
+{\footnotesize\ttfamily \label{led_8c_af253eaf828fa526ad20a2f098ee2f031} 
+\+\#define LED\+\_\+\+NORM\+\_\+\+MIN~(0.\+01f)}
+
+Avoid division by very small norm \Hypertarget{led_8c_abb60c2cda8dda9ea4a63146ce0ff43b3}\index{led.c@{led.c}!LED\_PWM\_ARR\_TICKS@{LED\_PWM\_ARR\_TICKS}}
+\index{LED\_PWM\_ARR\_TICKS@{LED\_PWM\_ARR\_TICKS}!led.c@{led.c}}
+\doxysubsubsection{\texorpdfstring{LED\_PWM\_ARR\_TICKS}{LED\_PWM\_ARR\_TICKS}}
+{\footnotesize\ttfamily \label{led_8c_abb60c2cda8dda9ea4a63146ce0ff43b3} 
+\+\#define LED\+\_\+\+PWM\+\_\+\+ARR\+\_\+\+TICKS~(1000U)}
+
+TIM4 ARR value \Hypertarget{led_8c_ad3577bebf09b07050251249c60ac8583}\index{led.c@{led.c}!LED\_TIM\_PSC\_VALUE@{LED\_TIM\_PSC\_VALUE}}
+\index{LED\_TIM\_PSC\_VALUE@{LED\_TIM\_PSC\_VALUE}!led.c@{led.c}}
+\doxysubsubsection{\texorpdfstring{LED\_TIM\_PSC\_VALUE}{LED\_TIM\_PSC\_VALUE}}
+{\footnotesize\ttfamily \label{led_8c_ad3577bebf09b07050251249c60ac8583} 
+\+\#define LED\+\_\+\+TIM\+\_\+\+PSC\+\_\+\+VALUE~(84U -\/ 1U)}
+
+Example:\+ 84 MHz /\+ 84 = 1 MHz timer tick \Hypertarget{led_8c_afa285d45152453606dc70b7d5aafdbd8}\index{led.c@{led.c}!TIM\_OC1M\_PWM\_MODE1@{TIM\_OC1M\_PWM\_MODE1}}
+\index{TIM\_OC1M\_PWM\_MODE1@{TIM\_OC1M\_PWM\_MODE1}!led.c@{led.c}}
+\doxysubsubsection{\texorpdfstring{TIM\_OC1M\_PWM\_MODE1}{TIM\_OC1M\_PWM\_MODE1}}
+{\footnotesize\ttfamily \label{led_8c_afa285d45152453606dc70b7d5aafdbd8} 
+\+\#define TIM\+\_\+\+OC1\+M\+\_\+\+PWM\+\_\+\+MODE1~(\doxymbox{\hyperlink{led_8c_abca3909dc377caf71e21972e3e854c9f}{TIM\+\_\+\+OC\+\_\+\+PWM\+\_\+\+MODE1\+\_\+\+BITS}} $<$$<$ TIM\+\_\+\+CCMR1\+\_\+\+OC1\+M\+\_\+\+Pos)}
+
+\Hypertarget{led_8c_a765b845ece69cd2425b04db6f9da112b}\index{led.c@{led.c}!TIM\_OC2M\_PWM\_MODE1@{TIM\_OC2M\_PWM\_MODE1}}
+\index{TIM\_OC2M\_PWM\_MODE1@{TIM\_OC2M\_PWM\_MODE1}!led.c@{led.c}}
+\doxysubsubsection{\texorpdfstring{TIM\_OC2M\_PWM\_MODE1}{TIM\_OC2M\_PWM\_MODE1}}
+{\footnotesize\ttfamily \label{led_8c_a765b845ece69cd2425b04db6f9da112b} 
+\+\#define TIM\+\_\+\+OC2\+M\+\_\+\+PWM\+\_\+\+MODE1~(\doxymbox{\hyperlink{led_8c_abca3909dc377caf71e21972e3e854c9f}{TIM\+\_\+\+OC\+\_\+\+PWM\+\_\+\+MODE1\+\_\+\+BITS}} $<$$<$ TIM\+\_\+\+CCMR1\+\_\+\+OC2\+M\+\_\+\+Pos)}
+
+\Hypertarget{led_8c_a3d8ebdefebe5a37b360416484cd409ac}\index{led.c@{led.c}!TIM\_OC3M\_PWM\_MODE1@{TIM\_OC3M\_PWM\_MODE1}}
+\index{TIM\_OC3M\_PWM\_MODE1@{TIM\_OC3M\_PWM\_MODE1}!led.c@{led.c}}
+\doxysubsubsection{\texorpdfstring{TIM\_OC3M\_PWM\_MODE1}{TIM\_OC3M\_PWM\_MODE1}}
+{\footnotesize\ttfamily \label{led_8c_a3d8ebdefebe5a37b360416484cd409ac} 
+\+\#define TIM\+\_\+\+OC3\+M\+\_\+\+PWM\+\_\+\+MODE1~(\doxymbox{\hyperlink{led_8c_abca3909dc377caf71e21972e3e854c9f}{TIM\+\_\+\+OC\+\_\+\+PWM\+\_\+\+MODE1\+\_\+\+BITS}} $<$$<$ TIM\+\_\+\+CCMR2\+\_\+\+OC3\+M\+\_\+\+Pos)}
+
+\Hypertarget{led_8c_a2d7246021d0d60893fadd68a5ee17d38}\index{led.c@{led.c}!TIM\_OC4M\_PWM\_MODE1@{TIM\_OC4M\_PWM\_MODE1}}
+\index{TIM\_OC4M\_PWM\_MODE1@{TIM\_OC4M\_PWM\_MODE1}!led.c@{led.c}}
+\doxysubsubsection{\texorpdfstring{TIM\_OC4M\_PWM\_MODE1}{TIM\_OC4M\_PWM\_MODE1}}
+{\footnotesize\ttfamily \label{led_8c_a2d7246021d0d60893fadd68a5ee17d38} 
+\+\#define TIM\+\_\+\+OC4\+M\+\_\+\+PWM\+\_\+\+MODE1~(\doxymbox{\hyperlink{led_8c_abca3909dc377caf71e21972e3e854c9f}{TIM\+\_\+\+OC\+\_\+\+PWM\+\_\+\+MODE1\+\_\+\+BITS}} $<$$<$ TIM\+\_\+\+CCMR2\+\_\+\+OC4\+M\+\_\+\+Pos)}
+
+\Hypertarget{led_8c_abca3909dc377caf71e21972e3e854c9f}\index{led.c@{led.c}!TIM\_OC\_PWM\_MODE1\_BITS@{TIM\_OC\_PWM\_MODE1\_BITS}}
+\index{TIM\_OC\_PWM\_MODE1\_BITS@{TIM\_OC\_PWM\_MODE1\_BITS}!led.c@{led.c}}
+\doxysubsubsection{\texorpdfstring{TIM\_OC\_PWM\_MODE1\_BITS}{TIM\_OC\_PWM\_MODE1\_BITS}}
+{\footnotesize\ttfamily \label{led_8c_abca3909dc377caf71e21972e3e854c9f} 
+\+\#define TIM\+\_\+\+OC\+\_\+\+PWM\+\_\+\+MODE1\+\_\+\+BITS~(6U)}
+
+
+
+\label{doc-func-members}
+\Hypertarget{led_8c_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{led_8c_ab3570a8c9e1266519ad1c7e00093812b}\index{led.c@{led.c}!LED\_Init@{LED\_Init}}
+\index{LED\_Init@{LED\_Init}!led.c@{led.c}}
+\doxysubsubsection{\texorpdfstring{LED\_Init()}{LED\_Init()}}
+{\footnotesize\ttfamily \label{led_8c_ab3570a8c9e1266519ad1c7e00093812b} 
+void LED\+\_\+\+Init (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Initialize GPIO and TIM4 for PWM output. 
+
+Configures PD12..PD15 as AF2 (TIM4) and enables PWM mode on TIM4 channels.
+
+\begin{DoxyNote}{Note}
+This function assumes TIM4 clock and GPIO clocks follow the default STM32\+F4 RCC configuration used in the project. 
+\end{DoxyNote}
+\Hypertarget{led_8c_a5a557639e5294039305b11ba91bbe284}\index{led.c@{led.c}!LED\_SetBrightness@{LED\_SetBrightness}}
+\index{LED\_SetBrightness@{LED\_SetBrightness}!led.c@{led.c}}
+\doxysubsubsection{\texorpdfstring{LED\_SetBrightness()}{LED\_SetBrightness()}}
+{\footnotesize\ttfamily \label{led_8c_a5a557639e5294039305b11ba91bbe284} 
+void LED\+\_\+\+Set\+Brightness (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{led}{, }\item[{uint8\+\_\+t}]{duty}{}\end{DoxyParamCaption})}
+
+
+
+Set LED brightness as a duty percentage. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em led} & LED identifier (see \doxylink{led_8h_a5729010b84747e876198fd71b327876d}{Led\+Id\+\_\+t}). \\
+\hline
+{\em duty} & Duty cycle percentage (expected range:\+ 0..100).\\
+\hline
+\end{DoxyParams}
+\begin{DoxyNote}{Note}
+No clamping is performed in the current implementation; ensure duty is within 0..100 to avoid exceeding the configured PWM range. 
+\end{DoxyNote}
+\Hypertarget{led_8c_a9f88e960f6e44349cf2e623023b40a26}\index{led.c@{led.c}!LED\_Task@{LED\_Task}}
+\index{LED\_Task@{LED\_Task}!led.c@{led.c}}
+\doxysubsubsection{\texorpdfstring{LED\_Task()}{LED\_Task()}}
+{\footnotesize\ttfamily \label{led_8c_a9f88e960f6e44349cf2e623023b40a26} 
+void LED\+\_\+\+Task (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Periodic LED update task. 
+
+Reads filtered accelerometer values from Diagnostics, checks alarm status, and sets LED brightness levels to visualize orientation on the X-\/Y plane.
+
+Behavior:\+
+\begin{DoxyItemize}
+\item If alarm is active:\+ all LEDs set to 100\% and task returns.
+\item Otherwise:\+ normalize (x,y,z) vector and map x/\+y sign \& magnitude to LEDs.
+\end{DoxyItemize}
+
+\begin{DoxyNote}{Note}
+This task depends on Diagnostics and Alarm modules (application-\/level behavior). 
+\end{DoxyNote}

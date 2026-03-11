@@ -1,0 +1,126 @@
+\doxysection{Drivers/\+spi\+\_\+dma.h File Reference}
+\hypertarget{spi__dma_8h}{}\label{spi__dma_8h}\index{Drivers/spi\_dma.h@{Drivers/spi\_dma.h}}
+
+
+SPI1 + DMA2 circular MEMS readout driver.  
+
+
+{\ttfamily \+\#include $<$stdint.\+h$>$}\newline
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\+\#define \doxymbox{\hyperlink{spi__dma_8h_a66f1191833185a28be230649fd9e9874}{SPI\+\_\+\+DMA\+\_\+\+FRAME\+\_\+\+SIZE}}~(6U)
+\begin{DoxyCompactList}\small\item\em Size of one MEMS SPI frame in bytes. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{spi__dma_8h_a6f7e269a4b847dd9643cdc477fd8608f}{SPI\+\_\+\+DMA\+\_\+\+Init}} (void)
+\item 
+void \doxymbox{\hyperlink{spi__dma_8h_a1c2ee005b37750b380aa5591e5ad7165}{SPI\+\_\+\+DMA\+\_\+\+Start}} (void)
+\item 
+uint8\+\_\+t \doxymbox{\hyperlink{spi__dma_8h_ae58b2268b2fb497b377dcd767da4b9d3}{SPI\+\_\+\+DMA\+\_\+\+Is\+Data\+Ready}} (void)
+\item 
+void \doxymbox{\hyperlink{spi__dma_8h_a0def66d6543ae2d9ab55f91d9f70e7a4}{SPI\+\_\+\+DMA\+\_\+\+Clear\+Data\+Ready}} (void)
+\item 
+const uint8\+\_\+t \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{spi__dma_8h_a153ff5c8c585268307aa684c5bca55dc}{SPI\+\_\+\+DMA\+\_\+\+Get\+Rx\+Buffer}} (void)
+\begin{DoxyCompactList}\small\item\em Get pointer to latest RX buffer. \end{DoxyCompactList}\item 
+uint8\+\_\+t \doxymbox{\hyperlink{spi__dma_8h_accf64a9857672a64c8294b1f38488a7b}{SPI\+\_\+\+DMA\+\_\+\+Is\+Busy}} (void)
+\item 
+uint8\+\_\+t \doxymbox{\hyperlink{spi__dma_8h_a8d2f38e93949d052b837a8ba6f3bff83}{SPI\+\_\+\+DMA\+\_\+\+Has\+Error}} (void)
+\begin{DoxyCompactList}\small\item\em Return 1 if a DMA/\+\+SPI error was detected. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+SPI1 + DMA2 circular MEMS readout driver. 
+
+The driver performs circular SPI transfers using DMA:\+
+\begin{DoxyItemize}
+\item RX DMA writes incoming bytes to a fixed-\/size buffer.
+\item TX DMA continuously sends a command frame (e.\+g., read-\/out register address + dummy bytes).
+\item DMA RX Transfer Complete interrupt sets a data-\/ready flag.
+\end{DoxyItemize}
+
+The application should poll \doxylink{spi__dma_8h_ae58b2268b2fb497b377dcd767da4b9d3}{SPI\+\_\+\+DMA\+\_\+\+Is\+Data\+Ready()}, read \doxylink{spi__dma_8h_a153ff5c8c585268307aa684c5bca55dc}{SPI\+\_\+\+DMA\+\_\+\+Get\+Rx\+Buffer()}, then call \doxylink{spi__dma_8h_a0def66d6543ae2d9ab55f91d9f70e7a4}{SPI\+\_\+\+DMA\+\_\+\+Clear\+Data\+Ready()}.
+
+\begin{DoxyAuthor}{Author}
+M. Sirac 
+\end{DoxyAuthor}
+\begin{DoxyDate}{Date}
+12 Feb 2026 
+\end{DoxyDate}
+
+
+\label{doc-define-members}
+\Hypertarget{spi__dma_8h_doc-define-members}
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{spi__dma_8h_a66f1191833185a28be230649fd9e9874}\index{spi\_dma.h@{spi\_dma.h}!SPI\_DMA\_FRAME\_SIZE@{SPI\_DMA\_FRAME\_SIZE}}
+\index{SPI\_DMA\_FRAME\_SIZE@{SPI\_DMA\_FRAME\_SIZE}!spi\_dma.h@{spi\_dma.h}}
+\doxysubsubsection{\texorpdfstring{SPI\_DMA\_FRAME\_SIZE}{SPI\_DMA\_FRAME\_SIZE}}
+{\footnotesize\ttfamily \label{spi__dma_8h_a66f1191833185a28be230649fd9e9874} 
+\+\#define SPI\+\_\+\+DMA\+\_\+\+FRAME\+\_\+\+SIZE~(6U)}
+
+
+
+Size of one MEMS SPI frame in bytes. 
+
+
+
+\label{doc-func-members}
+\Hypertarget{spi__dma_8h_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{spi__dma_8h_a0def66d6543ae2d9ab55f91d9f70e7a4}\index{spi\_dma.h@{spi\_dma.h}!SPI\_DMA\_ClearDataReady@{SPI\_DMA\_ClearDataReady}}
+\index{SPI\_DMA\_ClearDataReady@{SPI\_DMA\_ClearDataReady}!spi\_dma.h@{spi\_dma.h}}
+\doxysubsubsection{\texorpdfstring{SPI\_DMA\_ClearDataReady()}{SPI\_DMA\_ClearDataReady()}}
+{\footnotesize\ttfamily \label{spi__dma_8h_a0def66d6543ae2d9ab55f91d9f70e7a4} 
+void SPI\+\_\+\+DMA\+\_\+\+Clear\+Data\+Ready (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{spi__dma_8h_a153ff5c8c585268307aa684c5bca55dc}\index{spi\_dma.h@{spi\_dma.h}!SPI\_DMA\_GetRxBuffer@{SPI\_DMA\_GetRxBuffer}}
+\index{SPI\_DMA\_GetRxBuffer@{SPI\_DMA\_GetRxBuffer}!spi\_dma.h@{spi\_dma.h}}
+\doxysubsubsection{\texorpdfstring{SPI\_DMA\_GetRxBuffer()}{SPI\_DMA\_GetRxBuffer()}}
+{\footnotesize\ttfamily \label{spi__dma_8h_a153ff5c8c585268307aa684c5bca55dc} 
+const uint8\+\_\+t \texorpdfstring{$\ast$}{*} SPI\+\_\+\+DMA\+\_\+\+Get\+Rx\+Buffer (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Get pointer to latest RX buffer. 
+
+\begin{DoxyReturn}{Returns}
+Pointer to a buffer of size SPI\+\_\+\+DMA\+\_\+\+FRAME\+\_\+\+SIZE. 
+\end{DoxyReturn}
+\Hypertarget{spi__dma_8h_a8d2f38e93949d052b837a8ba6f3bff83}\index{spi\_dma.h@{spi\_dma.h}!SPI\_DMA\_HasError@{SPI\_DMA\_HasError}}
+\index{SPI\_DMA\_HasError@{SPI\_DMA\_HasError}!spi\_dma.h@{spi\_dma.h}}
+\doxysubsubsection{\texorpdfstring{SPI\_DMA\_HasError()}{SPI\_DMA\_HasError()}}
+{\footnotesize\ttfamily \label{spi__dma_8h_a8d2f38e93949d052b837a8ba6f3bff83} 
+uint8\+\_\+t SPI\+\_\+\+DMA\+\_\+\+Has\+Error (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Return 1 if a DMA/\+\+SPI error was detected. 
+
+\begin{DoxyNote}{Note}
+Optional. If not used, it can always return 0. 
+\end{DoxyNote}
+\Hypertarget{spi__dma_8h_a6f7e269a4b847dd9643cdc477fd8608f}\index{spi\_dma.h@{spi\_dma.h}!SPI\_DMA\_Init@{SPI\_DMA\_Init}}
+\index{SPI\_DMA\_Init@{SPI\_DMA\_Init}!spi\_dma.h@{spi\_dma.h}}
+\doxysubsubsection{\texorpdfstring{SPI\_DMA\_Init()}{SPI\_DMA\_Init()}}
+{\footnotesize\ttfamily \label{spi__dma_8h_a6f7e269a4b847dd9643cdc477fd8608f} 
+void SPI\+\_\+\+DMA\+\_\+\+Init (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{spi__dma_8h_accf64a9857672a64c8294b1f38488a7b}\index{spi\_dma.h@{spi\_dma.h}!SPI\_DMA\_IsBusy@{SPI\_DMA\_IsBusy}}
+\index{SPI\_DMA\_IsBusy@{SPI\_DMA\_IsBusy}!spi\_dma.h@{spi\_dma.h}}
+\doxysubsubsection{\texorpdfstring{SPI\_DMA\_IsBusy()}{SPI\_DMA\_IsBusy()}}
+{\footnotesize\ttfamily \label{spi__dma_8h_accf64a9857672a64c8294b1f38488a7b} 
+uint8\+\_\+t SPI\+\_\+\+DMA\+\_\+\+Is\+Busy (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{spi__dma_8h_ae58b2268b2fb497b377dcd767da4b9d3}\index{spi\_dma.h@{spi\_dma.h}!SPI\_DMA\_IsDataReady@{SPI\_DMA\_IsDataReady}}
+\index{SPI\_DMA\_IsDataReady@{SPI\_DMA\_IsDataReady}!spi\_dma.h@{spi\_dma.h}}
+\doxysubsubsection{\texorpdfstring{SPI\_DMA\_IsDataReady()}{SPI\_DMA\_IsDataReady()}}
+{\footnotesize\ttfamily \label{spi__dma_8h_ae58b2268b2fb497b377dcd767da4b9d3} 
+uint8\+\_\+t SPI\+\_\+\+DMA\+\_\+\+Is\+Data\+Ready (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{spi__dma_8h_a1c2ee005b37750b380aa5591e5ad7165}\index{spi\_dma.h@{spi\_dma.h}!SPI\_DMA\_Start@{SPI\_DMA\_Start}}
+\index{SPI\_DMA\_Start@{SPI\_DMA\_Start}!spi\_dma.h@{spi\_dma.h}}
+\doxysubsubsection{\texorpdfstring{SPI\_DMA\_Start()}{SPI\_DMA\_Start()}}
+{\footnotesize\ttfamily \label{spi__dma_8h_a1c2ee005b37750b380aa5591e5ad7165} 
+void SPI\+\_\+\+DMA\+\_\+\+Start (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+

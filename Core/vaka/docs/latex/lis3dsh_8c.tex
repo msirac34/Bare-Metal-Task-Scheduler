@@ -1,0 +1,238 @@
+\doxysection{Drivers/\+lis3dsh.c File Reference}
+\hypertarget{lis3dsh_8c}{}\label{lis3dsh_8c}\index{Drivers/lis3dsh.c@{Drivers/lis3dsh.c}}
+
+
+LIS3\+DSH accelerometer configuration over SPI.  
+
+
+{\ttfamily \+\#include "{}lis3dsh.\+h"{}}\newline
+{\ttfamily \+\#include "{}stm32f4xx.\+h"{}}\newline
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\+\#define \doxymbox{\hyperlink{lis3dsh_8c_a33dff99dd72f17083d8c45b5fd632778}{LIS3\+DSH\+\_\+\+REG\+\_\+\+CTRL4}}~(0x20U)
+\item 
+\+\#define \doxymbox{\hyperlink{lis3dsh_8c_a8ff17379082742cd6298ca229f487803}{LIS3\+DSH\+\_\+\+REG\+\_\+\+FIFO\+\_\+\+CTRL}}~(0x2\+EU)
+\item 
+\+\#define \doxymbox{\hyperlink{lis3dsh_8c_a8246d8fc289f254b8d6638865a1ae874}{LIS3\+DSH\+\_\+\+CS\+\_\+\+LOW}}()
+\item 
+\+\#define \doxymbox{\hyperlink{lis3dsh_8c_a47e84a608995ad24331f3d4d464285b1}{LIS3\+DSH\+\_\+\+CS\+\_\+\+HIGH}}()
+\end{DoxyCompactItemize}
+\begin{Indent}\textbf{ CTRL\+\_\+\+REG4 (0x20) quick configuration}\par
+{\em Bit layout:\+ \+[7:\+4]\+=ODR, bit3=BDU, bit2=Zen, bit1=Yen, bit0=Xen.
+
+\begin{DoxyNote}{Note}
+ODR=0x7 corresponds to 400 Hz. Value becomes 0x77. 
+\end{DoxyNote}
+}\begin{DoxyCompactItemize}
+\item 
+\+\#define \doxymbox{\hyperlink{lis3dsh_8c_af05f161e289630c9eab4b441c577ad7c}{LIS3\+DSH\+\_\+\+CTRL4\+\_\+\+ODR\+\_\+400\+HZ\+\_\+\+CODE}}~(0x7U)
+\item 
+\+\#define \doxymbox{\hyperlink{lis3dsh_8c_a12370570cf4024917f30a86a5d09c460}{LIS3\+DSH\+\_\+\+CTRL4\+\_\+\+ODR\+\_\+\+Pos}}~(4U)
+\item 
+\+\#define \doxymbox{\hyperlink{lis3dsh_8c_abce087f6ebd6c825069df2da7f732c6a}{LIS3\+DSH\+\_\+\+CTRL4\+\_\+\+XEN}}~(1U $<$$<$ 0U)
+\item 
+\+\#define \doxymbox{\hyperlink{lis3dsh_8c_aec527e161ac474d91b21d08fff59a7d6}{LIS3\+DSH\+\_\+\+CTRL4\+\_\+\+YEN}}~(1U $<$$<$ 1U)
+\item 
+\+\#define \doxymbox{\hyperlink{lis3dsh_8c_a73e46269e4b30e8b1acd1de10802141e}{LIS3\+DSH\+\_\+\+CTRL4\+\_\+\+ZEN}}~(1U $<$$<$ 2U)
+\item 
+\+\#define \doxymbox{\hyperlink{lis3dsh_8c_a7f3766bc2e5c019f87cc34030af208c4}{LIS3\+DSH\+\_\+\+CTRL4\+\_\+400\+HZ\+\_\+\+XYZ\+\_\+\+ENABLE}}
+\end{DoxyCompactItemize}
+\end{Indent}
+\begin{Indent}\textbf{ FIFO\+\_\+\+CTRL (0x2E) quick configuration}\par
+{\em Bit layout:\+ \+[7:\+5]\+=FMODE, \+[4:\+0]\+=WTMP (watermark).
+
+\begin{DoxyNote}{Note}
+FMODE=0x2 selects Stream mode. Value becomes 0x40 when WTMP=0. 
+\end{DoxyNote}
+}\begin{DoxyCompactItemize}
+\item 
+\+\#define \doxymbox{\hyperlink{lis3dsh_8c_a4c6413ce7b43d01c2c206c7521ae7a32}{LIS3\+DSH\+\_\+\+FIFO\+\_\+\+FMODE\+\_\+\+STREAM\+\_\+\+CODE}}~(0x2U)
+\item 
+\+\#define \doxymbox{\hyperlink{lis3dsh_8c_a0aaf4ba5988841aca95b29ce888df2dd}{LIS3\+DSH\+\_\+\+FIFO\+\_\+\+FMODE\+\_\+\+Pos}}~(5U)
+\item 
+\+\#define \doxymbox{\hyperlink{lis3dsh_8c_a4cb340ba4a367628cc5151cf58c20961}{LIS3\+DSH\+\_\+\+FIFO\+\_\+\+STREAM\+\_\+\+MODE}}~(uint8\+\_\+t)(\doxymbox{\hyperlink{lis3dsh_8c_a4c6413ce7b43d01c2c206c7521ae7a32}{LIS3\+DSH\+\_\+\+FIFO\+\_\+\+FMODE\+\_\+\+STREAM\+\_\+\+CODE}} $<$$<$ \doxymbox{\hyperlink{lis3dsh_8c_a0aaf4ba5988841aca95b29ce888df2dd}{LIS3\+DSH\+\_\+\+FIFO\+\_\+\+FMODE\+\_\+\+Pos}})
+\end{DoxyCompactItemize}
+\end{Indent}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+static void \doxymbox{\hyperlink{lis3dsh_8c_a57b77140860579a5df21a59bbdeab73c}{Delay\+\_\+\+Loop}} (volatile uint32\+\_\+t t)
+\begin{DoxyCompactList}\small\item\em Busy-\/wait delay loop. \end{DoxyCompactList}\item 
+static void \doxymbox{\hyperlink{lis3dsh_8c_ab44c8b48ed5e85e0d65744bc485a37bb}{LIS3\+DSH\+\_\+\+Write\+Reg}} (uint8\+\_\+t reg, uint8\+\_\+t data)
+\begin{DoxyCompactList}\small\item\em Write a single LIS3\+DSH register over SPI1. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{lis3dsh_8c_a19b572121e9e4d4ea85062e61f5e1d1d}{LIS3\+DSH\+\_\+\+Init}} (void)
+\begin{DoxyCompactList}\small\item\em Initialize LIS3\+DSH configuration registers. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+LIS3\+DSH accelerometer configuration over SPI. 
+
+Configures:\+
+\begin{DoxyItemize}
+\item CTRL\+\_\+\+REG4:\+ ODR = 400 Hz, X/\+\+Y/\+Z axes enabled
+\item FIFO\+\_\+\+CTRL:\+ Stream mode
+\end{DoxyItemize}
+
+Chip Select:\+ PE3 (active low)
+
+\begin{DoxyAuthor}{Author}
+M. Sirac 
+\end{DoxyAuthor}
+\begin{DoxyDate}{Date}
+16 Feb 2026 
+\end{DoxyDate}
+
+
+\label{doc-define-members}
+\Hypertarget{lis3dsh_8c_doc-define-members}
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{lis3dsh_8c_a47e84a608995ad24331f3d4d464285b1}\index{lis3dsh.c@{lis3dsh.c}!LIS3DSH\_CS\_HIGH@{LIS3DSH\_CS\_HIGH}}
+\index{LIS3DSH\_CS\_HIGH@{LIS3DSH\_CS\_HIGH}!lis3dsh.c@{lis3dsh.c}}
+\doxysubsubsection{\texorpdfstring{LIS3DSH\_CS\_HIGH}{LIS3DSH\_CS\_HIGH}}
+{\footnotesize\ttfamily \label{lis3dsh_8c_a47e84a608995ad24331f3d4d464285b1} 
+\+\#define LIS3\+DSH\+\_\+\+CS\+\_\+\+HIGH(\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+{\bfseries Value:\+}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keywordflow}{do}\ \{\ GPIOE-\/>BSRR\ =\ GPIO\_BSRR\_BS3;\ \}\ \textcolor{keywordflow}{while}\ (0)}
+
+\end{DoxyCode}
+\Hypertarget{lis3dsh_8c_a8246d8fc289f254b8d6638865a1ae874}\index{lis3dsh.c@{lis3dsh.c}!LIS3DSH\_CS\_LOW@{LIS3DSH\_CS\_LOW}}
+\index{LIS3DSH\_CS\_LOW@{LIS3DSH\_CS\_LOW}!lis3dsh.c@{lis3dsh.c}}
+\doxysubsubsection{\texorpdfstring{LIS3DSH\_CS\_LOW}{LIS3DSH\_CS\_LOW}}
+{\footnotesize\ttfamily \label{lis3dsh_8c_a8246d8fc289f254b8d6638865a1ae874} 
+\+\#define LIS3\+DSH\+\_\+\+CS\+\_\+\+LOW(\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+{\bfseries Value:\+}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keywordflow}{do}\ \{\ GPIOE-\/>BSRR\ =\ GPIO\_BSRR\_BR3;\ \}\ \textcolor{keywordflow}{while}\ (0)}
+
+\end{DoxyCode}
+\Hypertarget{lis3dsh_8c_a7f3766bc2e5c019f87cc34030af208c4}\index{lis3dsh.c@{lis3dsh.c}!LIS3DSH\_CTRL4\_400HZ\_XYZ\_ENABLE@{LIS3DSH\_CTRL4\_400HZ\_XYZ\_ENABLE}}
+\index{LIS3DSH\_CTRL4\_400HZ\_XYZ\_ENABLE@{LIS3DSH\_CTRL4\_400HZ\_XYZ\_ENABLE}!lis3dsh.c@{lis3dsh.c}}
+\doxysubsubsection{\texorpdfstring{LIS3DSH\_CTRL4\_400HZ\_XYZ\_ENABLE}{LIS3DSH\_CTRL4\_400HZ\_XYZ\_ENABLE}}
+{\footnotesize\ttfamily \label{lis3dsh_8c_a7f3766bc2e5c019f87cc34030af208c4} 
+\+\#define LIS3\+DSH\+\_\+\+CTRL4\+\_\+400\+HZ\+\_\+\+XYZ\+\_\+\+ENABLE}
+
+{\bfseries Value:\+}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{(uint8\_t)((\doxymbox{\hyperlink{lis3dsh_8c_af05f161e289630c9eab4b441c577ad7c}{LIS3DSH\_CTRL4\_ODR\_400HZ\_CODE}}\ <<\ \doxymbox{\hyperlink{lis3dsh_8c_a12370570cf4024917f30a86a5d09c460}{LIS3DSH\_CTRL4\_ODR\_Pos}})\ |\ \(\backslash\)}
+\DoxyCodeLine{\doxymbox{\hyperlink{lis3dsh_8c_a73e46269e4b30e8b1acd1de10802141e}{LIS3DSH\_CTRL4\_ZEN}}\ |\ \doxymbox{\hyperlink{lis3dsh_8c_aec527e161ac474d91b21d08fff59a7d6}{LIS3DSH\_CTRL4\_YEN}}\ |\ \doxymbox{\hyperlink{lis3dsh_8c_abce087f6ebd6c825069df2da7f732c6a}{LIS3DSH\_CTRL4\_XEN}})}
+
+\end{DoxyCode}
+\Hypertarget{lis3dsh_8c_af05f161e289630c9eab4b441c577ad7c}\index{lis3dsh.c@{lis3dsh.c}!LIS3DSH\_CTRL4\_ODR\_400HZ\_CODE@{LIS3DSH\_CTRL4\_ODR\_400HZ\_CODE}}
+\index{LIS3DSH\_CTRL4\_ODR\_400HZ\_CODE@{LIS3DSH\_CTRL4\_ODR\_400HZ\_CODE}!lis3dsh.c@{lis3dsh.c}}
+\doxysubsubsection{\texorpdfstring{LIS3DSH\_CTRL4\_ODR\_400HZ\_CODE}{LIS3DSH\_CTRL4\_ODR\_400HZ\_CODE}}
+{\footnotesize\ttfamily \label{lis3dsh_8c_af05f161e289630c9eab4b441c577ad7c} 
+\+\#define LIS3\+DSH\+\_\+\+CTRL4\+\_\+\+ODR\+\_\+400\+HZ\+\_\+\+CODE~(0x7U)}
+
+\Hypertarget{lis3dsh_8c_a12370570cf4024917f30a86a5d09c460}\index{lis3dsh.c@{lis3dsh.c}!LIS3DSH\_CTRL4\_ODR\_Pos@{LIS3DSH\_CTRL4\_ODR\_Pos}}
+\index{LIS3DSH\_CTRL4\_ODR\_Pos@{LIS3DSH\_CTRL4\_ODR\_Pos}!lis3dsh.c@{lis3dsh.c}}
+\doxysubsubsection{\texorpdfstring{LIS3DSH\_CTRL4\_ODR\_Pos}{LIS3DSH\_CTRL4\_ODR\_Pos}}
+{\footnotesize\ttfamily \label{lis3dsh_8c_a12370570cf4024917f30a86a5d09c460} 
+\+\#define LIS3\+DSH\+\_\+\+CTRL4\+\_\+\+ODR\+\_\+\+Pos~(4U)}
+
+\Hypertarget{lis3dsh_8c_abce087f6ebd6c825069df2da7f732c6a}\index{lis3dsh.c@{lis3dsh.c}!LIS3DSH\_CTRL4\_XEN@{LIS3DSH\_CTRL4\_XEN}}
+\index{LIS3DSH\_CTRL4\_XEN@{LIS3DSH\_CTRL4\_XEN}!lis3dsh.c@{lis3dsh.c}}
+\doxysubsubsection{\texorpdfstring{LIS3DSH\_CTRL4\_XEN}{LIS3DSH\_CTRL4\_XEN}}
+{\footnotesize\ttfamily \label{lis3dsh_8c_abce087f6ebd6c825069df2da7f732c6a} 
+\+\#define LIS3\+DSH\+\_\+\+CTRL4\+\_\+\+XEN~(1U $<$$<$ 0U)}
+
+\Hypertarget{lis3dsh_8c_aec527e161ac474d91b21d08fff59a7d6}\index{lis3dsh.c@{lis3dsh.c}!LIS3DSH\_CTRL4\_YEN@{LIS3DSH\_CTRL4\_YEN}}
+\index{LIS3DSH\_CTRL4\_YEN@{LIS3DSH\_CTRL4\_YEN}!lis3dsh.c@{lis3dsh.c}}
+\doxysubsubsection{\texorpdfstring{LIS3DSH\_CTRL4\_YEN}{LIS3DSH\_CTRL4\_YEN}}
+{\footnotesize\ttfamily \label{lis3dsh_8c_aec527e161ac474d91b21d08fff59a7d6} 
+\+\#define LIS3\+DSH\+\_\+\+CTRL4\+\_\+\+YEN~(1U $<$$<$ 1U)}
+
+\Hypertarget{lis3dsh_8c_a73e46269e4b30e8b1acd1de10802141e}\index{lis3dsh.c@{lis3dsh.c}!LIS3DSH\_CTRL4\_ZEN@{LIS3DSH\_CTRL4\_ZEN}}
+\index{LIS3DSH\_CTRL4\_ZEN@{LIS3DSH\_CTRL4\_ZEN}!lis3dsh.c@{lis3dsh.c}}
+\doxysubsubsection{\texorpdfstring{LIS3DSH\_CTRL4\_ZEN}{LIS3DSH\_CTRL4\_ZEN}}
+{\footnotesize\ttfamily \label{lis3dsh_8c_a73e46269e4b30e8b1acd1de10802141e} 
+\+\#define LIS3\+DSH\+\_\+\+CTRL4\+\_\+\+ZEN~(1U $<$$<$ 2U)}
+
+\Hypertarget{lis3dsh_8c_a0aaf4ba5988841aca95b29ce888df2dd}\index{lis3dsh.c@{lis3dsh.c}!LIS3DSH\_FIFO\_FMODE\_Pos@{LIS3DSH\_FIFO\_FMODE\_Pos}}
+\index{LIS3DSH\_FIFO\_FMODE\_Pos@{LIS3DSH\_FIFO\_FMODE\_Pos}!lis3dsh.c@{lis3dsh.c}}
+\doxysubsubsection{\texorpdfstring{LIS3DSH\_FIFO\_FMODE\_Pos}{LIS3DSH\_FIFO\_FMODE\_Pos}}
+{\footnotesize\ttfamily \label{lis3dsh_8c_a0aaf4ba5988841aca95b29ce888df2dd} 
+\+\#define LIS3\+DSH\+\_\+\+FIFO\+\_\+\+FMODE\+\_\+\+Pos~(5U)}
+
+\Hypertarget{lis3dsh_8c_a4c6413ce7b43d01c2c206c7521ae7a32}\index{lis3dsh.c@{lis3dsh.c}!LIS3DSH\_FIFO\_FMODE\_STREAM\_CODE@{LIS3DSH\_FIFO\_FMODE\_STREAM\_CODE}}
+\index{LIS3DSH\_FIFO\_FMODE\_STREAM\_CODE@{LIS3DSH\_FIFO\_FMODE\_STREAM\_CODE}!lis3dsh.c@{lis3dsh.c}}
+\doxysubsubsection{\texorpdfstring{LIS3DSH\_FIFO\_FMODE\_STREAM\_CODE}{LIS3DSH\_FIFO\_FMODE\_STREAM\_CODE}}
+{\footnotesize\ttfamily \label{lis3dsh_8c_a4c6413ce7b43d01c2c206c7521ae7a32} 
+\+\#define LIS3\+DSH\+\_\+\+FIFO\+\_\+\+FMODE\+\_\+\+STREAM\+\_\+\+CODE~(0x2U)}
+
+\Hypertarget{lis3dsh_8c_a4cb340ba4a367628cc5151cf58c20961}\index{lis3dsh.c@{lis3dsh.c}!LIS3DSH\_FIFO\_STREAM\_MODE@{LIS3DSH\_FIFO\_STREAM\_MODE}}
+\index{LIS3DSH\_FIFO\_STREAM\_MODE@{LIS3DSH\_FIFO\_STREAM\_MODE}!lis3dsh.c@{lis3dsh.c}}
+\doxysubsubsection{\texorpdfstring{LIS3DSH\_FIFO\_STREAM\_MODE}{LIS3DSH\_FIFO\_STREAM\_MODE}}
+{\footnotesize\ttfamily \label{lis3dsh_8c_a4cb340ba4a367628cc5151cf58c20961} 
+\+\#define LIS3\+DSH\+\_\+\+FIFO\+\_\+\+STREAM\+\_\+\+MODE~(uint8\+\_\+t)(\doxymbox{\hyperlink{lis3dsh_8c_a4c6413ce7b43d01c2c206c7521ae7a32}{LIS3\+DSH\+\_\+\+FIFO\+\_\+\+FMODE\+\_\+\+STREAM\+\_\+\+CODE}} $<$$<$ \doxymbox{\hyperlink{lis3dsh_8c_a0aaf4ba5988841aca95b29ce888df2dd}{LIS3\+DSH\+\_\+\+FIFO\+\_\+\+FMODE\+\_\+\+Pos}})}
+
+\Hypertarget{lis3dsh_8c_a33dff99dd72f17083d8c45b5fd632778}\index{lis3dsh.c@{lis3dsh.c}!LIS3DSH\_REG\_CTRL4@{LIS3DSH\_REG\_CTRL4}}
+\index{LIS3DSH\_REG\_CTRL4@{LIS3DSH\_REG\_CTRL4}!lis3dsh.c@{lis3dsh.c}}
+\doxysubsubsection{\texorpdfstring{LIS3DSH\_REG\_CTRL4}{LIS3DSH\_REG\_CTRL4}}
+{\footnotesize\ttfamily \label{lis3dsh_8c_a33dff99dd72f17083d8c45b5fd632778} 
+\+\#define LIS3\+DSH\+\_\+\+REG\+\_\+\+CTRL4~(0x20U)}
+
+\Hypertarget{lis3dsh_8c_a8ff17379082742cd6298ca229f487803}\index{lis3dsh.c@{lis3dsh.c}!LIS3DSH\_REG\_FIFO\_CTRL@{LIS3DSH\_REG\_FIFO\_CTRL}}
+\index{LIS3DSH\_REG\_FIFO\_CTRL@{LIS3DSH\_REG\_FIFO\_CTRL}!lis3dsh.c@{lis3dsh.c}}
+\doxysubsubsection{\texorpdfstring{LIS3DSH\_REG\_FIFO\_CTRL}{LIS3DSH\_REG\_FIFO\_CTRL}}
+{\footnotesize\ttfamily \label{lis3dsh_8c_a8ff17379082742cd6298ca229f487803} 
+\+\#define LIS3\+DSH\+\_\+\+REG\+\_\+\+FIFO\+\_\+\+CTRL~(0x2\+EU)}
+
+
+
+\label{doc-func-members}
+\Hypertarget{lis3dsh_8c_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{lis3dsh_8c_a57b77140860579a5df21a59bbdeab73c}\index{lis3dsh.c@{lis3dsh.c}!Delay\_Loop@{Delay\_Loop}}
+\index{Delay\_Loop@{Delay\_Loop}!lis3dsh.c@{lis3dsh.c}}
+\doxysubsubsection{\texorpdfstring{Delay\_Loop()}{Delay\_Loop()}}
+{\footnotesize\ttfamily \label{lis3dsh_8c_a57b77140860579a5df21a59bbdeab73c} 
+void Delay\+\_\+\+Loop (\begin{DoxyParamCaption}\item[{volatile uint32\+\_\+t}]{t}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Busy-\/wait delay loop. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em t} & Loop count (CPU-\/frequency dependent). \\
+\hline
+\end{DoxyParams}
+\begin{DoxyWarning}{Warning}
+Not time-\/accurate. Prefer Sys\+Tick-\/based delays if possible. 
+\end{DoxyWarning}
+\Hypertarget{lis3dsh_8c_a19b572121e9e4d4ea85062e61f5e1d1d}\index{lis3dsh.c@{lis3dsh.c}!LIS3DSH\_Init@{LIS3DSH\_Init}}
+\index{LIS3DSH\_Init@{LIS3DSH\_Init}!lis3dsh.c@{lis3dsh.c}}
+\doxysubsubsection{\texorpdfstring{LIS3DSH\_Init()}{LIS3DSH\_Init()}}
+{\footnotesize\ttfamily \label{lis3dsh_8c_a19b572121e9e4d4ea85062e61f5e1d1d} 
+void LIS3\+DSH\+\_\+\+Init (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Initialize LIS3\+DSH configuration registers. 
+
+This function writes control registers over SPI.
+
+\begin{DoxyPrecond}{Precondition}
+SPI1 peripheral and PE3 (CS) GPIO must be initialized before calling. 
+\end{DoxyPrecond}
+\Hypertarget{lis3dsh_8c_ab44c8b48ed5e85e0d65744bc485a37bb}\index{lis3dsh.c@{lis3dsh.c}!LIS3DSH\_WriteReg@{LIS3DSH\_WriteReg}}
+\index{LIS3DSH\_WriteReg@{LIS3DSH\_WriteReg}!lis3dsh.c@{lis3dsh.c}}
+\doxysubsubsection{\texorpdfstring{LIS3DSH\_WriteReg()}{LIS3DSH\_WriteReg()}}
+{\footnotesize\ttfamily \label{lis3dsh_8c_ab44c8b48ed5e85e0d65744bc485a37bb} 
+void LIS3\+DSH\+\_\+\+Write\+Reg (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{reg}{, }\item[{uint8\+\_\+t}]{data}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Write a single LIS3\+DSH register over SPI1. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em reg} & Register address. \\
+\hline
+{\em data} & Data byte to write. \\
+\hline
+\end{DoxyParams}

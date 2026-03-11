@@ -1,0 +1,321 @@
+\doxysection{Application/\+performance.c File Reference}
+\hypertarget{performance_8c}{}\label{performance_8c}\index{Application/performance.c@{Application/performance.c}}
+
+
+Performance monitoring implementation (loop/\+task time, frame load/\+activity).  
+
+
+{\ttfamily \+\#include "{}config.\+h"{}}\newline
+{\ttfamily \+\#include "{}performance.\+h"{}}\newline
+{\ttfamily \+\#include "{}timer.\+h"{}}\newline
+{\ttfamily \+\#include "{}diagnostics.\+h"{}}\newline
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{performance_8c_abc3905246dbf3ee8d50da7130536c6f5}{Perf\+\_\+\+Init}} (void)
+\begin{DoxyCompactList}\small\item\em Initialize internal buffers/\+statistics. Call once at startup. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{performance_8c_a76e69c056377d94812b0b7031b589b52}{Perf\+\_\+\+Loop\+Start}} (void)
+\begin{DoxyCompactList}\small\item\em Mark start of one scheduler cycle measurement window. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{performance_8c_a6f4597647aae1172f6d866a3e7080404}{Perf\+\_\+\+Idle\+Start}} (void)
+\begin{DoxyCompactList}\small\item\em Mark beginning of an idle section inside the current loop cycle. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{performance_8c_a06ffb3a509cadef6a67f9790bfdb7d39}{Perf\+\_\+\+Idle\+End}} (void)
+\begin{DoxyCompactList}\small\item\em Mark end of an idle section and accumulate idle time. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{performance_8c_a57950bb98ea36e525482fa0bc174b176}{Perf\+\_\+\+Frame\+Mark}} (void)
+\begin{DoxyCompactList}\small\item\em Mark 200 Hz frame boundary and update frame-\/based metrics. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{performance_8c_a23466f932060b9e81cbaa256f42bc816}{Perf\+\_\+\+Loop\+End}} (void)
+\begin{DoxyCompactList}\small\item\em Mark end of one scheduler cycle, update diagnostics/\+statistics. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{performance_8c_a0684351221dc2e11c3d09523d5375a92}{Perf\+\_\+\+Task\+Start}} (uint32\+\_\+t id)
+\begin{DoxyCompactList}\small\item\em Mark start time of task execution. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{performance_8c_a2e7fe27ccbb272fd846c4aa543664452}{Perf\+\_\+\+Task\+End}} (uint32\+\_\+t id)
+\begin{DoxyCompactList}\small\item\em Mark end time of task execution and update per-\/task stats. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+static uint32\+\_\+t \doxymbox{\hyperlink{performance_8c_a86de797f4f0ebdbfb197dc06e0530e3e}{buffer}} \+[\doxymbox{\hyperlink{config_8h_ad051f72e5eb57360af99dc7b6688390e}{PERF\+\_\+\+LOOP\+\_\+\+BUFFER\+\_\+\+SIZE}}]\+
+\item 
+static uint32\+\_\+t \doxymbox{\hyperlink{performance_8c_aafd95f8c7a99b9189ede7cdf0871ebe8}{index}} = 0
+\item 
+static uint32\+\_\+t \doxymbox{\hyperlink{performance_8c_a86988a65e0d3ece7990c032c159786d6}{count}} = 0
+\item 
+static uint64\+\_\+t \doxymbox{\hyperlink{performance_8c_af91e0252c4c63af144003c586162cad3}{sum}} = 0
+\item 
+static uint32\+\_\+t \doxymbox{\hyperlink{performance_8c_a8fa31293ffdb9e8ab49b95f4f769e500}{min\+\_\+val}} = 0x\+FFFFFFFFU
+\item 
+static uint32\+\_\+t \doxymbox{\hyperlink{performance_8c_a80ca8be6c2468a8c769dea8792513758}{max\+\_\+val}} = 0U
+\item 
+static uint32\+\_\+t \doxymbox{\hyperlink{performance_8c_ab1cda5a9b5ed2b6a90a8a2ac8b55b048}{loop\+\_\+start\+\_\+us}}
+\item 
+static uint32\+\_\+t \doxymbox{\hyperlink{performance_8c_ade078325cf2edfffb5f8c41f250148f7}{idle\+\_\+start\+\_\+us}}
+\item 
+static uint32\+\_\+t \doxymbox{\hyperlink{performance_8c_a9c08e48618738e0768200dc5fcfc104e}{idle\+\_\+accum\+\_\+us}}
+\item 
+static uint16\+\_\+t \doxymbox{\hyperlink{performance_8c_a90faa1068e814d8b4bc1f8fa10fd2707}{loop\+\_\+time\+\_\+us}}
+\item 
+static uint32\+\_\+t \doxymbox{\hyperlink{performance_8c_a738f214a386d3df410cc572054135555}{frame\+\_\+idle\+\_\+us}} = 0
+\item 
+static uint32\+\_\+t \doxymbox{\hyperlink{performance_8c_acdc7c75028265794541bcebadd1ce908}{frame\+\_\+start\+\_\+us}} = 0
+\item 
+static uint32\+\_\+t \doxymbox{\hyperlink{performance_8c_a3e405ec742ffb13a65cdc965e151399f}{frame\+\_\+busy\+\_\+us}} = 0
+\item 
+static uint32\+\_\+t \doxymbox{\hyperlink{performance_8c_a6ed1ee8bed62e7937b5e2e55b200052e}{task\+\_\+buffer}} \+[\doxymbox{\hyperlink{config_8h_a97c4fc0c8184f7595096a17cec043271}{PERF\+\_\+\+TASK\+\_\+\+COUNT}}]\+\+[\doxymbox{\hyperlink{config_8h_a2aae55aaee38cf3904444e432b6620ff}{PERF\+\_\+\+TASK\+\_\+\+BUFFER\+\_\+\+SIZE}}]\+
+\item 
+static uint32\+\_\+t \doxymbox{\hyperlink{performance_8c_a598a87300e2cf08f31a2337b594d13f8}{task\+\_\+index}} \+[\doxymbox{\hyperlink{config_8h_a97c4fc0c8184f7595096a17cec043271}{PERF\+\_\+\+TASK\+\_\+\+COUNT}}]\+
+\item 
+static uint32\+\_\+t \doxymbox{\hyperlink{performance_8c_a3e7fa9dc1226b712df62a0947889bbd4}{task\+\_\+count}} \+[\doxymbox{\hyperlink{config_8h_a97c4fc0c8184f7595096a17cec043271}{PERF\+\_\+\+TASK\+\_\+\+COUNT}}]\+
+\item 
+static uint64\+\_\+t \doxymbox{\hyperlink{performance_8c_a1ec7a713bd331bde59cea8a91cf0ea0e}{task\+\_\+sum}} \+[\doxymbox{\hyperlink{config_8h_a97c4fc0c8184f7595096a17cec043271}{PERF\+\_\+\+TASK\+\_\+\+COUNT}}]\+
+\item 
+static uint32\+\_\+t \doxymbox{\hyperlink{performance_8c_a01b4f91bc6f5e50895dcb2ec47f1d738}{task\+\_\+min}} \+[\doxymbox{\hyperlink{config_8h_a97c4fc0c8184f7595096a17cec043271}{PERF\+\_\+\+TASK\+\_\+\+COUNT}}]\+
+\item 
+static uint32\+\_\+t \doxymbox{\hyperlink{performance_8c_a159361b8ff52abb44691e8d0c782cb14}{task\+\_\+max}} \+[\doxymbox{\hyperlink{config_8h_a97c4fc0c8184f7595096a17cec043271}{PERF\+\_\+\+TASK\+\_\+\+COUNT}}]\+
+\item 
+static uint32\+\_\+t \doxymbox{\hyperlink{performance_8c_a2b2f3dd40abaa3d27298bdb7db526d4f}{task\+\_\+start}} \+[\doxymbox{\hyperlink{config_8h_a97c4fc0c8184f7595096a17cec043271}{PERF\+\_\+\+TASK\+\_\+\+COUNT}}]\+
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Performance monitoring implementation (loop/\+task time, frame load/\+activity). 
+
+Measurements:\+
+\begin{DoxyItemize}
+\item loop\+\_\+time\+\_\+us:\+ total execution time of one \doxylink{scheduler_8c_a205d6efdbf335f33335b59ba95bbd25b}{Scheduler\+\_\+\+Run()} call (us).
+\item loop stats:\+ avg/\+min/\+max over last N samples using ring buffer + running sum.
+\item loop\+\_\+idle\+\_\+us:\+ accumulated time spent outside task callbacks within the loop (debug metric).
+\end{DoxyItemize}
+
+Frame-\/based metrics (recommended for streaming/\+interrupt-\/heavy systems):\+
+\begin{DoxyItemize}
+\item cpu\+\_\+load\+\_\+percent:\+ App Load (tasks only) over a fixed 200 Hz frame budget (PERF\+\_\+\+FRAME\+\_\+\+PERIOD\+\_\+\+US), scaled by 10000 (100.\+00\% = 10000). Computed from sum of task execution times.
+\item cpu\+\_\+activity\+\_\+percent:\+ Activity over the same frame budget computed as (budget -\/ frame\+\_\+idle\+\_\+us), scaled by 10000.
+\item frame\+\_\+time\+\_\+us:\+ measured time between consecutive \doxylink{performance_8c_a57950bb98ea36e525482fa0bc174b176}{Perf\+\_\+\+Frame\+Mark()} calls (debug/\+jitter).
+\end{DoxyItemize}
+
+\begin{DoxyNote}{Note}
+In continuous DMA streaming mode, true CPU idle (WFI) may not occur frequently. Therefore frame-\/based utilization/\+activity metrics are used instead of idle/\+total CPU load.
+\end{DoxyNote}
+\begin{DoxyAuthor}{Author}
+M. Sirac 
+\end{DoxyAuthor}
+\begin{DoxyDate}{Date}
+18 Feb 2026 
+\end{DoxyDate}
+
+
+\label{doc-func-members}
+\Hypertarget{performance_8c_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{performance_8c_a57950bb98ea36e525482fa0bc174b176}\index{performance.c@{performance.c}!Perf\_FrameMark@{Perf\_FrameMark}}
+\index{Perf\_FrameMark@{Perf\_FrameMark}!performance.c@{performance.c}}
+\doxysubsubsection{\texorpdfstring{Perf\_FrameMark()}{Perf\_FrameMark()}}
+{\footnotesize\ttfamily \label{performance_8c_a57950bb98ea36e525482fa0bc174b176} 
+void Perf\+\_\+\+Frame\+Mark (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Mark 200 Hz frame boundary and update frame-\/based metrics. 
+
+Updates diagnostics fields:\+
+\begin{DoxyItemize}
+\item cpu\+\_\+load\+\_\+percent (tasks-\/only utilization over PERF\+\_\+\+FRAME\+\_\+\+PERIOD\+\_\+\+US)
+\item cpu\+\_\+activity\+\_\+percent (budget -\/ measured idle window over PERF\+\_\+\+FRAME\+\_\+\+PERIOD\+\_\+\+US)
+\item frame\+\_\+time\+\_\+us and frame\+\_\+idle\+\_\+us (debug/\+jitter visibility)
+\end{DoxyItemize}
+
+\begin{DoxyNote}{Note}
+Call from the 200 Hz task (preferably at the end of Task\+\_\+200\+Hz) to finalize the frame. 
+\end{DoxyNote}
+\Hypertarget{performance_8c_a06ffb3a509cadef6a67f9790bfdb7d39}\index{performance.c@{performance.c}!Perf\_IdleEnd@{Perf\_IdleEnd}}
+\index{Perf\_IdleEnd@{Perf\_IdleEnd}!performance.c@{performance.c}}
+\doxysubsubsection{\texorpdfstring{Perf\_IdleEnd()}{Perf\_IdleEnd()}}
+{\footnotesize\ttfamily \label{performance_8c_a06ffb3a509cadef6a67f9790bfdb7d39} 
+void Perf\+\_\+\+Idle\+End (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Mark end of an idle section and accumulate idle time. 
+
+Typically called right before executing a task callback, and again at loop end. \Hypertarget{performance_8c_a6f4597647aae1172f6d866a3e7080404}\index{performance.c@{performance.c}!Perf\_IdleStart@{Perf\_IdleStart}}
+\index{Perf\_IdleStart@{Perf\_IdleStart}!performance.c@{performance.c}}
+\doxysubsubsection{\texorpdfstring{Perf\_IdleStart()}{Perf\_IdleStart()}}
+{\footnotesize\ttfamily \label{performance_8c_a6f4597647aae1172f6d866a3e7080404} 
+void Perf\+\_\+\+Idle\+Start (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Mark beginning of an idle section inside the current loop cycle. 
+
+Call when the scheduler is not executing any task callback (application-\/idle window). \Hypertarget{performance_8c_abc3905246dbf3ee8d50da7130536c6f5}\index{performance.c@{performance.c}!Perf\_Init@{Perf\_Init}}
+\index{Perf\_Init@{Perf\_Init}!performance.c@{performance.c}}
+\doxysubsubsection{\texorpdfstring{Perf\_Init()}{Perf\_Init()}}
+{\footnotesize\ttfamily \label{performance_8c_abc3905246dbf3ee8d50da7130536c6f5} 
+void Perf\+\_\+\+Init (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Initialize internal buffers/\+statistics. Call once at startup. 
+
+\Hypertarget{performance_8c_a23466f932060b9e81cbaa256f42bc816}\index{performance.c@{performance.c}!Perf\_LoopEnd@{Perf\_LoopEnd}}
+\index{Perf\_LoopEnd@{Perf\_LoopEnd}!performance.c@{performance.c}}
+\doxysubsubsection{\texorpdfstring{Perf\_LoopEnd()}{Perf\_LoopEnd()}}
+{\footnotesize\ttfamily \label{performance_8c_a23466f932060b9e81cbaa256f42bc816} 
+void Perf\+\_\+\+Loop\+End (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Mark end of one scheduler cycle, update diagnostics/\+statistics. 
+
+\Hypertarget{performance_8c_a76e69c056377d94812b0b7031b589b52}\index{performance.c@{performance.c}!Perf\_LoopStart@{Perf\_LoopStart}}
+\index{Perf\_LoopStart@{Perf\_LoopStart}!performance.c@{performance.c}}
+\doxysubsubsection{\texorpdfstring{Perf\_LoopStart()}{Perf\_LoopStart()}}
+{\footnotesize\ttfamily \label{performance_8c_a76e69c056377d94812b0b7031b589b52} 
+void Perf\+\_\+\+Loop\+Start (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Mark start of one scheduler cycle measurement window. 
+
+\Hypertarget{performance_8c_a2e7fe27ccbb272fd846c4aa543664452}\index{performance.c@{performance.c}!Perf\_TaskEnd@{Perf\_TaskEnd}}
+\index{Perf\_TaskEnd@{Perf\_TaskEnd}!performance.c@{performance.c}}
+\doxysubsubsection{\texorpdfstring{Perf\_TaskEnd()}{Perf\_TaskEnd()}}
+{\footnotesize\ttfamily \label{performance_8c_a2e7fe27ccbb272fd846c4aa543664452} 
+void Perf\+\_\+\+Task\+End (\begin{DoxyParamCaption}\item[{uint32\+\_\+t}]{id}{}\end{DoxyParamCaption})}
+
+
+
+Mark end time of task execution and update per-\/task stats. 
+
+\Hypertarget{performance_8c_a0684351221dc2e11c3d09523d5375a92}\index{performance.c@{performance.c}!Perf\_TaskStart@{Perf\_TaskStart}}
+\index{Perf\_TaskStart@{Perf\_TaskStart}!performance.c@{performance.c}}
+\doxysubsubsection{\texorpdfstring{Perf\_TaskStart()}{Perf\_TaskStart()}}
+{\footnotesize\ttfamily \label{performance_8c_a0684351221dc2e11c3d09523d5375a92} 
+void Perf\+\_\+\+Task\+Start (\begin{DoxyParamCaption}\item[{uint32\+\_\+t}]{id}{}\end{DoxyParamCaption})}
+
+
+
+Mark start time of task execution. 
+
+
+
+\label{doc-var-members}
+\Hypertarget{performance_8c_doc-var-members}
+\doxysubsection{Variable Documentation}
+\Hypertarget{performance_8c_a86de797f4f0ebdbfb197dc06e0530e3e}\index{performance.c@{performance.c}!buffer@{buffer}}
+\index{buffer@{buffer}!performance.c@{performance.c}}
+\doxysubsubsection{\texorpdfstring{buffer}{buffer}}
+{\footnotesize\ttfamily \label{performance_8c_a86de797f4f0ebdbfb197dc06e0530e3e} 
+uint32\+\_\+t buffer\+[\doxymbox{\hyperlink{config_8h_ad051f72e5eb57360af99dc7b6688390e}{PERF\+\_\+\+LOOP\+\_\+\+BUFFER\+\_\+\+SIZE}}]\+\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{performance_8c_a86988a65e0d3ece7990c032c159786d6}\index{performance.c@{performance.c}!count@{count}}
+\index{count@{count}!performance.c@{performance.c}}
+\doxysubsubsection{\texorpdfstring{count}{count}}
+{\footnotesize\ttfamily \label{performance_8c_a86988a65e0d3ece7990c032c159786d6} 
+uint32\+\_\+t count = 0\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{performance_8c_a3e405ec742ffb13a65cdc965e151399f}\index{performance.c@{performance.c}!frame\_busy\_us@{frame\_busy\_us}}
+\index{frame\_busy\_us@{frame\_busy\_us}!performance.c@{performance.c}}
+\doxysubsubsection{\texorpdfstring{frame\_busy\_us}{frame\_busy\_us}}
+{\footnotesize\ttfamily \label{performance_8c_a3e405ec742ffb13a65cdc965e151399f} 
+uint32\+\_\+t frame\+\_\+busy\+\_\+us = 0\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{performance_8c_a738f214a386d3df410cc572054135555}\index{performance.c@{performance.c}!frame\_idle\_us@{frame\_idle\_us}}
+\index{frame\_idle\_us@{frame\_idle\_us}!performance.c@{performance.c}}
+\doxysubsubsection{\texorpdfstring{frame\_idle\_us}{frame\_idle\_us}}
+{\footnotesize\ttfamily \label{performance_8c_a738f214a386d3df410cc572054135555} 
+uint32\+\_\+t frame\+\_\+idle\+\_\+us = 0\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{performance_8c_acdc7c75028265794541bcebadd1ce908}\index{performance.c@{performance.c}!frame\_start\_us@{frame\_start\_us}}
+\index{frame\_start\_us@{frame\_start\_us}!performance.c@{performance.c}}
+\doxysubsubsection{\texorpdfstring{frame\_start\_us}{frame\_start\_us}}
+{\footnotesize\ttfamily \label{performance_8c_acdc7c75028265794541bcebadd1ce908} 
+uint32\+\_\+t frame\+\_\+start\+\_\+us = 0\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{performance_8c_a9c08e48618738e0768200dc5fcfc104e}\index{performance.c@{performance.c}!idle\_accum\_us@{idle\_accum\_us}}
+\index{idle\_accum\_us@{idle\_accum\_us}!performance.c@{performance.c}}
+\doxysubsubsection{\texorpdfstring{idle\_accum\_us}{idle\_accum\_us}}
+{\footnotesize\ttfamily \label{performance_8c_a9c08e48618738e0768200dc5fcfc104e} 
+uint32\+\_\+t idle\+\_\+accum\+\_\+us\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{performance_8c_ade078325cf2edfffb5f8c41f250148f7}\index{performance.c@{performance.c}!idle\_start\_us@{idle\_start\_us}}
+\index{idle\_start\_us@{idle\_start\_us}!performance.c@{performance.c}}
+\doxysubsubsection{\texorpdfstring{idle\_start\_us}{idle\_start\_us}}
+{\footnotesize\ttfamily \label{performance_8c_ade078325cf2edfffb5f8c41f250148f7} 
+uint32\+\_\+t idle\+\_\+start\+\_\+us\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{performance_8c_aafd95f8c7a99b9189ede7cdf0871ebe8}\index{performance.c@{performance.c}!index@{index}}
+\index{index@{index}!performance.c@{performance.c}}
+\doxysubsubsection{\texorpdfstring{index}{index}}
+{\footnotesize\ttfamily \label{performance_8c_aafd95f8c7a99b9189ede7cdf0871ebe8} 
+uint32\+\_\+t index = 0\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{performance_8c_ab1cda5a9b5ed2b6a90a8a2ac8b55b048}\index{performance.c@{performance.c}!loop\_start\_us@{loop\_start\_us}}
+\index{loop\_start\_us@{loop\_start\_us}!performance.c@{performance.c}}
+\doxysubsubsection{\texorpdfstring{loop\_start\_us}{loop\_start\_us}}
+{\footnotesize\ttfamily \label{performance_8c_ab1cda5a9b5ed2b6a90a8a2ac8b55b048} 
+uint32\+\_\+t loop\+\_\+start\+\_\+us\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{performance_8c_a90faa1068e814d8b4bc1f8fa10fd2707}\index{performance.c@{performance.c}!loop\_time\_us@{loop\_time\_us}}
+\index{loop\_time\_us@{loop\_time\_us}!performance.c@{performance.c}}
+\doxysubsubsection{\texorpdfstring{loop\_time\_us}{loop\_time\_us}}
+{\footnotesize\ttfamily \label{performance_8c_a90faa1068e814d8b4bc1f8fa10fd2707} 
+uint16\+\_\+t loop\+\_\+time\+\_\+us\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{performance_8c_a80ca8be6c2468a8c769dea8792513758}\index{performance.c@{performance.c}!max\_val@{max\_val}}
+\index{max\_val@{max\_val}!performance.c@{performance.c}}
+\doxysubsubsection{\texorpdfstring{max\_val}{max\_val}}
+{\footnotesize\ttfamily \label{performance_8c_a80ca8be6c2468a8c769dea8792513758} 
+uint32\+\_\+t max\+\_\+val = 0U\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{performance_8c_a8fa31293ffdb9e8ab49b95f4f769e500}\index{performance.c@{performance.c}!min\_val@{min\_val}}
+\index{min\_val@{min\_val}!performance.c@{performance.c}}
+\doxysubsubsection{\texorpdfstring{min\_val}{min\_val}}
+{\footnotesize\ttfamily \label{performance_8c_a8fa31293ffdb9e8ab49b95f4f769e500} 
+uint32\+\_\+t min\+\_\+val = 0x\+FFFFFFFFU\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{performance_8c_af91e0252c4c63af144003c586162cad3}\index{performance.c@{performance.c}!sum@{sum}}
+\index{sum@{sum}!performance.c@{performance.c}}
+\doxysubsubsection{\texorpdfstring{sum}{sum}}
+{\footnotesize\ttfamily \label{performance_8c_af91e0252c4c63af144003c586162cad3} 
+uint64\+\_\+t sum = 0\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{performance_8c_a6ed1ee8bed62e7937b5e2e55b200052e}\index{performance.c@{performance.c}!task\_buffer@{task\_buffer}}
+\index{task\_buffer@{task\_buffer}!performance.c@{performance.c}}
+\doxysubsubsection{\texorpdfstring{task\_buffer}{task\_buffer}}
+{\footnotesize\ttfamily \label{performance_8c_a6ed1ee8bed62e7937b5e2e55b200052e} 
+uint32\+\_\+t task\+\_\+buffer\+[\doxymbox{\hyperlink{config_8h_a97c4fc0c8184f7595096a17cec043271}{PERF\+\_\+\+TASK\+\_\+\+COUNT}}]\+\+[\doxymbox{\hyperlink{config_8h_a2aae55aaee38cf3904444e432b6620ff}{PERF\+\_\+\+TASK\+\_\+\+BUFFER\+\_\+\+SIZE}}]\+\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{performance_8c_a3e7fa9dc1226b712df62a0947889bbd4}\index{performance.c@{performance.c}!task\_count@{task\_count}}
+\index{task\_count@{task\_count}!performance.c@{performance.c}}
+\doxysubsubsection{\texorpdfstring{task\_count}{task\_count}}
+{\footnotesize\ttfamily \label{performance_8c_a3e7fa9dc1226b712df62a0947889bbd4} 
+uint32\+\_\+t task\+\_\+count\+[\doxymbox{\hyperlink{config_8h_a97c4fc0c8184f7595096a17cec043271}{PERF\+\_\+\+TASK\+\_\+\+COUNT}}]\+\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{performance_8c_a598a87300e2cf08f31a2337b594d13f8}\index{performance.c@{performance.c}!task\_index@{task\_index}}
+\index{task\_index@{task\_index}!performance.c@{performance.c}}
+\doxysubsubsection{\texorpdfstring{task\_index}{task\_index}}
+{\footnotesize\ttfamily \label{performance_8c_a598a87300e2cf08f31a2337b594d13f8} 
+uint32\+\_\+t task\+\_\+index\+[\doxymbox{\hyperlink{config_8h_a97c4fc0c8184f7595096a17cec043271}{PERF\+\_\+\+TASK\+\_\+\+COUNT}}]\+\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{performance_8c_a159361b8ff52abb44691e8d0c782cb14}\index{performance.c@{performance.c}!task\_max@{task\_max}}
+\index{task\_max@{task\_max}!performance.c@{performance.c}}
+\doxysubsubsection{\texorpdfstring{task\_max}{task\_max}}
+{\footnotesize\ttfamily \label{performance_8c_a159361b8ff52abb44691e8d0c782cb14} 
+uint32\+\_\+t task\+\_\+max\+[\doxymbox{\hyperlink{config_8h_a97c4fc0c8184f7595096a17cec043271}{PERF\+\_\+\+TASK\+\_\+\+COUNT}}]\+\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{performance_8c_a01b4f91bc6f5e50895dcb2ec47f1d738}\index{performance.c@{performance.c}!task\_min@{task\_min}}
+\index{task\_min@{task\_min}!performance.c@{performance.c}}
+\doxysubsubsection{\texorpdfstring{task\_min}{task\_min}}
+{\footnotesize\ttfamily \label{performance_8c_a01b4f91bc6f5e50895dcb2ec47f1d738} 
+uint32\+\_\+t task\+\_\+min\+[\doxymbox{\hyperlink{config_8h_a97c4fc0c8184f7595096a17cec043271}{PERF\+\_\+\+TASK\+\_\+\+COUNT}}]\+\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{performance_8c_a2b2f3dd40abaa3d27298bdb7db526d4f}\index{performance.c@{performance.c}!task\_start@{task\_start}}
+\index{task\_start@{task\_start}!performance.c@{performance.c}}
+\doxysubsubsection{\texorpdfstring{task\_start}{task\_start}}
+{\footnotesize\ttfamily \label{performance_8c_a2b2f3dd40abaa3d27298bdb7db526d4f} 
+uint32\+\_\+t task\+\_\+start\+[\doxymbox{\hyperlink{config_8h_a97c4fc0c8184f7595096a17cec043271}{PERF\+\_\+\+TASK\+\_\+\+COUNT}}]\+\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{performance_8c_a1ec7a713bd331bde59cea8a91cf0ea0e}\index{performance.c@{performance.c}!task\_sum@{task\_sum}}
+\index{task\_sum@{task\_sum}!performance.c@{performance.c}}
+\doxysubsubsection{\texorpdfstring{task\_sum}{task\_sum}}
+{\footnotesize\ttfamily \label{performance_8c_a1ec7a713bd331bde59cea8a91cf0ea0e} 
+uint64\+\_\+t task\+\_\+sum\+[\doxymbox{\hyperlink{config_8h_a97c4fc0c8184f7595096a17cec043271}{PERF\+\_\+\+TASK\+\_\+\+COUNT}}]\+\hspace{0.3cm}{\ttfamily [static]}}
+

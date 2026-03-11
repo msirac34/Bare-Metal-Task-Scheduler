@@ -1,0 +1,96 @@
+\doxysection{Drivers/\+adc\+\_\+dma.h File Reference}
+\hypertarget{adc__dma_8h}{}\label{adc__dma_8h}\index{Drivers/adc\_dma.h@{Drivers/adc\_dma.h}}
+
+
+ADC1 + DMA2 Stream0 circular sampling for internal temperature sensor and Vrefint.  
+
+
+{\ttfamily \+\#include $<$stdint.\+h$>$}\newline
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{adc__dma_8h_a5137b551f1b83b0f4d8df7d071a3d3a6}{ADC\+\_\+\+Init}} (void)
+\begin{DoxyCompactList}\small\item\em Initialize ADC1 + DMA and start continuous conversion. \end{DoxyCompactList}\item 
+uint8\+\_\+t \doxymbox{\hyperlink{adc__dma_8h_a3edbebf991037d03c874271f1f925501}{ADC\+\_\+\+DMA\+\_\+\+Is\+Active}} (void)
+\begin{DoxyCompactList}\small\item\em Returns 1 if ADC DMA stream is enabled (running), else 0. \end{DoxyCompactList}\item 
+uint16\+\_\+t \doxymbox{\hyperlink{adc__dma_8h_a55d67d99795ac69f432842d6eff5bd7d}{ADC\+\_\+\+Get\+Temp\+Raw}} (void)
+\begin{DoxyCompactList}\small\item\em Get averaged raw temperature channel value (ADC counts). \end{DoxyCompactList}\item 
+uint16\+\_\+t \doxymbox{\hyperlink{adc__dma_8h_aa82ef56d7c3793d5bb15062b7b1ffc51}{ADC\+\_\+\+Get\+Vref\+Raw}} (void)
+\begin{DoxyCompactList}\small\item\em Get averaged raw Vrefint channel value (ADC counts). \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+ADC1 + DMA2 Stream0 circular sampling for internal temperature sensor and Vrefint. 
+
+This module configures:\+
+\begin{DoxyItemize}
+\item ADC1:\+ scan mode, continuous conversion
+\item DMA2 Stream0:\+ circular mode, memory increment
+\end{DoxyItemize}
+
+The DMA buffer stores interleaved samples in the configured ADC sequence order:\+ \+[TEMP, VREF, TEMP, VREF, ...]\+
+
+\begin{DoxyAuthor}{Author}
+M. Sirac 
+\end{DoxyAuthor}
+\begin{DoxyDate}{Date}
+11 Feb 2026 
+\end{DoxyDate}
+
+
+\label{doc-func-members}
+\Hypertarget{adc__dma_8h_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{adc__dma_8h_a3edbebf991037d03c874271f1f925501}\index{adc\_dma.h@{adc\_dma.h}!ADC\_DMA\_IsActive@{ADC\_DMA\_IsActive}}
+\index{ADC\_DMA\_IsActive@{ADC\_DMA\_IsActive}!adc\_dma.h@{adc\_dma.h}}
+\doxysubsubsection{\texorpdfstring{ADC\_DMA\_IsActive()}{ADC\_DMA\_IsActive()}}
+{\footnotesize\ttfamily \label{adc__dma_8h_a3edbebf991037d03c874271f1f925501} 
+uint8\+\_\+t ADC\+\_\+\+DMA\+\_\+\+Is\+Active (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Returns 1 if ADC DMA stream is enabled (running), else 0. 
+
+\Hypertarget{adc__dma_8h_a55d67d99795ac69f432842d6eff5bd7d}\index{adc\_dma.h@{adc\_dma.h}!ADC\_GetTempRaw@{ADC\_GetTempRaw}}
+\index{ADC\_GetTempRaw@{ADC\_GetTempRaw}!adc\_dma.h@{adc\_dma.h}}
+\doxysubsubsection{\texorpdfstring{ADC\_GetTempRaw()}{ADC\_GetTempRaw()}}
+{\footnotesize\ttfamily \label{adc__dma_8h_a55d67d99795ac69f432842d6eff5bd7d} 
+uint16\+\_\+t ADC\+\_\+\+Get\+Temp\+Raw (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Get averaged raw temperature channel value (ADC counts). 
+
+\begin{DoxyReturn}{Returns}
+Average of temperature samples (0..4095). 
+\end{DoxyReturn}
+\Hypertarget{adc__dma_8h_aa82ef56d7c3793d5bb15062b7b1ffc51}\index{adc\_dma.h@{adc\_dma.h}!ADC\_GetVrefRaw@{ADC\_GetVrefRaw}}
+\index{ADC\_GetVrefRaw@{ADC\_GetVrefRaw}!adc\_dma.h@{adc\_dma.h}}
+\doxysubsubsection{\texorpdfstring{ADC\_GetVrefRaw()}{ADC\_GetVrefRaw()}}
+{\footnotesize\ttfamily \label{adc__dma_8h_aa82ef56d7c3793d5bb15062b7b1ffc51} 
+uint16\+\_\+t ADC\+\_\+\+Get\+Vref\+Raw (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Get averaged raw Vrefint channel value (ADC counts). 
+
+\begin{DoxyReturn}{Returns}
+Average of Vrefint samples (0..4095). 
+\end{DoxyReturn}
+\Hypertarget{adc__dma_8h_a5137b551f1b83b0f4d8df7d071a3d3a6}\index{adc\_dma.h@{adc\_dma.h}!ADC\_Init@{ADC\_Init}}
+\index{ADC\_Init@{ADC\_Init}!adc\_dma.h@{adc\_dma.h}}
+\doxysubsubsection{\texorpdfstring{ADC\_Init()}{ADC\_Init()}}
+{\footnotesize\ttfamily \label{adc__dma_8h_a5137b551f1b83b0f4d8df7d071a3d3a6} 
+void ADC\+\_\+\+Init (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Initialize ADC1 + DMA and start continuous conversion. 
+
+\begin{DoxyPrecond}{Precondition}
+NUM\+\_\+\+OF\+\_\+\+CHANNELS must be even and \texorpdfstring{$>$}{>}= 2. 
+\end{DoxyPrecond}
+\begin{DoxyNote}{Note}
+ADC sequence order is TEMP then VREF. Buffer is interleaved accordingly. 
+\end{DoxyNote}
+Sample time:\+ internal channels (TEMP, VREF) require long sample time. Here:\+ 480 cycles (SMPR1 for channels 10..18).

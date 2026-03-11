@@ -1,0 +1,230 @@
+\doxysection{Application/\+acceleration.c File Reference}
+\hypertarget{acceleration_8c}{}\label{acceleration_8c}\index{Application/acceleration.c@{Application/acceleration.c}}
+
+
+Accelerometer sample parsing and moving average filtering.  
+
+
+{\ttfamily \+\#include "{}acceleration.\+h"{}}\newline
+{\ttfamily \+\#include "{}systick.\+h"{}}\newline
+{\ttfamily \+\#include "{}spi\+\_\+dma.\+h"{}}\newline
+{\ttfamily \+\#include "{}diagnostics.\+h"{}}\newline
+{\ttfamily \+\#include "{}config.\+h"{}}\newline
+\doxysubsubsection*{Macros}
+\begin{Indent}\textbf{ SPI DMA buffer byte indices (update to match sensor output order)}\par
+{\em \begin{DoxyNote}{Note}
+Current mapping assumes a 1-\/byte shifted stream (XH,YL,YH,ZL,ZH,XL). 
+\end{DoxyNote}
+}\begin{DoxyCompactItemize}
+\item 
+\+\#define \doxymbox{\hyperlink{acceleration_8c_a6adaf4ca3da3993fdb4606b92f4aab48}{ACCEL\+\_\+\+X\+\_\+\+H\+\_\+\+IDX}}~(0U)
+\item 
+\+\#define \doxymbox{\hyperlink{acceleration_8c_a9fce5faa8198ff5eef0654a0f572c8d6}{ACCEL\+\_\+\+Y\+\_\+\+L\+\_\+\+IDX}}~(1U)
+\item 
+\+\#define \doxymbox{\hyperlink{acceleration_8c_a7d61c26c27aba75a43e0c2cda5e421ec}{ACCEL\+\_\+\+Y\+\_\+\+H\+\_\+\+IDX}}~(2U)
+\item 
+\+\#define \doxymbox{\hyperlink{acceleration_8c_acb7e7910bbba181d8564b219780344a8}{ACCEL\+\_\+\+Z\+\_\+\+L\+\_\+\+IDX}}~(3U)
+\item 
+\+\#define \doxymbox{\hyperlink{acceleration_8c_acb1758e54e054ff5eff5e53c66847fe1}{ACCEL\+\_\+\+Z\+\_\+\+H\+\_\+\+IDX}}~(4U)
+\item 
+\+\#define \doxymbox{\hyperlink{acceleration_8c_a81f5098ce2546c67f4fa46f50010d8dc}{ACCEL\+\_\+\+X\+\_\+\+L\+\_\+\+IDX}}~(5U)
+\end{DoxyCompactItemize}
+\end{Indent}
+\begin{Indent}\textbf{ Invalid sample patterns}\par
+\begin{DoxyCompactItemize}
+\item 
+\+\#define \doxymbox{\hyperlink{acceleration_8c_ab903244435b5e30f587fee7fa1f5517c}{ACCEL\+\_\+\+INVALID\+\_\+\+ALL\+\_\+\+ZERO}}~((int16\+\_\+t)0)
+\item 
+\+\#define \doxymbox{\hyperlink{acceleration_8c_afce9dbe3c67a1ecab036945394264d75}{ACCEL\+\_\+\+INVALID\+\_\+\+ALL\+\_\+\+FF}}~((int16\+\_\+t)-\/1)
+\end{DoxyCompactItemize}
+\end{Indent}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+static int16\+\_\+t \doxymbox{\hyperlink{acceleration_8c_a130a2ebbeed2604e9e17648798498ddf}{Make\+S16}} (uint8\+\_\+t lo, uint8\+\_\+t hi)
+\item 
+void \doxymbox{\hyperlink{acceleration_8c_a88f9bbfa6417e7dacdef6a65d6c5f23e}{Acceleration\+\_\+\+Update}} (void)
+\begin{DoxyCompactList}\small\item\em Polls MEMS data-\/ready flag, parses raw samples, filters them and updates diagnostics. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+static int16\+\_\+t \doxymbox{\hyperlink{acceleration_8c_a2051ac801ddbaf79d11caed5d4c48bfb}{accel\+\_\+x}}
+\item 
+static int16\+\_\+t \doxymbox{\hyperlink{acceleration_8c_a80389c4df292cb5487a1247c9de837e9}{accel\+\_\+y}}
+\item 
+static int16\+\_\+t \doxymbox{\hyperlink{acceleration_8c_ac80d8f54779811121659297958285099}{accel\+\_\+z}}
+\item 
+static int16\+\_\+t \doxymbox{\hyperlink{acceleration_8c_ae88cf77b437d76308241753d5dd4d8b4}{buffer\+\_\+x}} \+[\doxymbox{\hyperlink{config_8h_a3c302b6c124bfdb5a873e54a346b997a}{FILTER\+\_\+\+SIZE}}]\+
+\item 
+static int16\+\_\+t \doxymbox{\hyperlink{acceleration_8c_aef036a0fc3bf73537ecd229af298b2da}{buffer\+\_\+y}} \+[\doxymbox{\hyperlink{config_8h_a3c302b6c124bfdb5a873e54a346b997a}{FILTER\+\_\+\+SIZE}}]\+
+\item 
+static int16\+\_\+t \doxymbox{\hyperlink{acceleration_8c_a9695a963cdabc5dec9b1733283312798}{buffer\+\_\+z}} \+[\doxymbox{\hyperlink{config_8h_a3c302b6c124bfdb5a873e54a346b997a}{FILTER\+\_\+\+SIZE}}]\+
+\item 
+static int32\+\_\+t \doxymbox{\hyperlink{acceleration_8c_a281b6ab1af2aeb1d1e963bd30532be4a}{sum\+\_\+x}} = 0
+\item 
+static int32\+\_\+t \doxymbox{\hyperlink{acceleration_8c_a35c25be3fd52d01d44d9c9dce9f219a8}{sum\+\_\+y}} = 0
+\item 
+static int32\+\_\+t \doxymbox{\hyperlink{acceleration_8c_a33d83bc201b834de17e6a2c8bbdb2f56}{sum\+\_\+z}} = 0
+\item 
+static uint8\+\_\+t \doxymbox{\hyperlink{acceleration_8c_aae5a12e607d0f782506d9e6ec6179c64}{index}} = 0
+\item 
+static uint8\+\_\+t \doxymbox{\hyperlink{acceleration_8c_a4b26d87b664c3b9513cdff9a590c9304}{initialized}} = 0
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Accelerometer sample parsing and moving average filtering. 
+
+Byte mapping in SPI DMA buffer must match MEMS register order. Update the ACCEL\+\_\+\texorpdfstring{$\ast$}{*} byte index macros accordingly.
+
+\begin{DoxyAuthor}{Author}
+M. Sirac 
+\end{DoxyAuthor}
+\begin{DoxyDate}{Date}
+16 Feb 2026 
+\end{DoxyDate}
+
+
+\label{doc-define-members}
+\Hypertarget{acceleration_8c_doc-define-members}
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{acceleration_8c_afce9dbe3c67a1ecab036945394264d75}\index{acceleration.c@{acceleration.c}!ACCEL\_INVALID\_ALL\_FF@{ACCEL\_INVALID\_ALL\_FF}}
+\index{ACCEL\_INVALID\_ALL\_FF@{ACCEL\_INVALID\_ALL\_FF}!acceleration.c@{acceleration.c}}
+\doxysubsubsection{\texorpdfstring{ACCEL\_INVALID\_ALL\_FF}{ACCEL\_INVALID\_ALL\_FF}}
+{\footnotesize\ttfamily \label{acceleration_8c_afce9dbe3c67a1ecab036945394264d75} 
+\+\#define ACCEL\+\_\+\+INVALID\+\_\+\+ALL\+\_\+\+FF~((int16\+\_\+t)-\/1)}
+
+\Hypertarget{acceleration_8c_ab903244435b5e30f587fee7fa1f5517c}\index{acceleration.c@{acceleration.c}!ACCEL\_INVALID\_ALL\_ZERO@{ACCEL\_INVALID\_ALL\_ZERO}}
+\index{ACCEL\_INVALID\_ALL\_ZERO@{ACCEL\_INVALID\_ALL\_ZERO}!acceleration.c@{acceleration.c}}
+\doxysubsubsection{\texorpdfstring{ACCEL\_INVALID\_ALL\_ZERO}{ACCEL\_INVALID\_ALL\_ZERO}}
+{\footnotesize\ttfamily \label{acceleration_8c_ab903244435b5e30f587fee7fa1f5517c} 
+\+\#define ACCEL\+\_\+\+INVALID\+\_\+\+ALL\+\_\+\+ZERO~((int16\+\_\+t)0)}
+
+\Hypertarget{acceleration_8c_a6adaf4ca3da3993fdb4606b92f4aab48}\index{acceleration.c@{acceleration.c}!ACCEL\_X\_H\_IDX@{ACCEL\_X\_H\_IDX}}
+\index{ACCEL\_X\_H\_IDX@{ACCEL\_X\_H\_IDX}!acceleration.c@{acceleration.c}}
+\doxysubsubsection{\texorpdfstring{ACCEL\_X\_H\_IDX}{ACCEL\_X\_H\_IDX}}
+{\footnotesize\ttfamily \label{acceleration_8c_a6adaf4ca3da3993fdb4606b92f4aab48} 
+\+\#define ACCEL\+\_\+\+X\+\_\+\+H\+\_\+\+IDX~(0U)}
+
+\Hypertarget{acceleration_8c_a81f5098ce2546c67f4fa46f50010d8dc}\index{acceleration.c@{acceleration.c}!ACCEL\_X\_L\_IDX@{ACCEL\_X\_L\_IDX}}
+\index{ACCEL\_X\_L\_IDX@{ACCEL\_X\_L\_IDX}!acceleration.c@{acceleration.c}}
+\doxysubsubsection{\texorpdfstring{ACCEL\_X\_L\_IDX}{ACCEL\_X\_L\_IDX}}
+{\footnotesize\ttfamily \label{acceleration_8c_a81f5098ce2546c67f4fa46f50010d8dc} 
+\+\#define ACCEL\+\_\+\+X\+\_\+\+L\+\_\+\+IDX~(5U)}
+
+\Hypertarget{acceleration_8c_a7d61c26c27aba75a43e0c2cda5e421ec}\index{acceleration.c@{acceleration.c}!ACCEL\_Y\_H\_IDX@{ACCEL\_Y\_H\_IDX}}
+\index{ACCEL\_Y\_H\_IDX@{ACCEL\_Y\_H\_IDX}!acceleration.c@{acceleration.c}}
+\doxysubsubsection{\texorpdfstring{ACCEL\_Y\_H\_IDX}{ACCEL\_Y\_H\_IDX}}
+{\footnotesize\ttfamily \label{acceleration_8c_a7d61c26c27aba75a43e0c2cda5e421ec} 
+\+\#define ACCEL\+\_\+\+Y\+\_\+\+H\+\_\+\+IDX~(2U)}
+
+\Hypertarget{acceleration_8c_a9fce5faa8198ff5eef0654a0f572c8d6}\index{acceleration.c@{acceleration.c}!ACCEL\_Y\_L\_IDX@{ACCEL\_Y\_L\_IDX}}
+\index{ACCEL\_Y\_L\_IDX@{ACCEL\_Y\_L\_IDX}!acceleration.c@{acceleration.c}}
+\doxysubsubsection{\texorpdfstring{ACCEL\_Y\_L\_IDX}{ACCEL\_Y\_L\_IDX}}
+{\footnotesize\ttfamily \label{acceleration_8c_a9fce5faa8198ff5eef0654a0f572c8d6} 
+\+\#define ACCEL\+\_\+\+Y\+\_\+\+L\+\_\+\+IDX~(1U)}
+
+\Hypertarget{acceleration_8c_acb1758e54e054ff5eff5e53c66847fe1}\index{acceleration.c@{acceleration.c}!ACCEL\_Z\_H\_IDX@{ACCEL\_Z\_H\_IDX}}
+\index{ACCEL\_Z\_H\_IDX@{ACCEL\_Z\_H\_IDX}!acceleration.c@{acceleration.c}}
+\doxysubsubsection{\texorpdfstring{ACCEL\_Z\_H\_IDX}{ACCEL\_Z\_H\_IDX}}
+{\footnotesize\ttfamily \label{acceleration_8c_acb1758e54e054ff5eff5e53c66847fe1} 
+\+\#define ACCEL\+\_\+\+Z\+\_\+\+H\+\_\+\+IDX~(4U)}
+
+\Hypertarget{acceleration_8c_acb7e7910bbba181d8564b219780344a8}\index{acceleration.c@{acceleration.c}!ACCEL\_Z\_L\_IDX@{ACCEL\_Z\_L\_IDX}}
+\index{ACCEL\_Z\_L\_IDX@{ACCEL\_Z\_L\_IDX}!acceleration.c@{acceleration.c}}
+\doxysubsubsection{\texorpdfstring{ACCEL\_Z\_L\_IDX}{ACCEL\_Z\_L\_IDX}}
+{\footnotesize\ttfamily \label{acceleration_8c_acb7e7910bbba181d8564b219780344a8} 
+\+\#define ACCEL\+\_\+\+Z\+\_\+\+L\+\_\+\+IDX~(3U)}
+
+
+
+\label{doc-func-members}
+\Hypertarget{acceleration_8c_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{acceleration_8c_a88f9bbfa6417e7dacdef6a65d6c5f23e}\index{acceleration.c@{acceleration.c}!Acceleration\_Update@{Acceleration\_Update}}
+\index{Acceleration\_Update@{Acceleration\_Update}!acceleration.c@{acceleration.c}}
+\doxysubsubsection{\texorpdfstring{Acceleration\_Update()}{Acceleration\_Update()}}
+{\footnotesize\ttfamily \label{acceleration_8c_a88f9bbfa6417e7dacdef6a65d6c5f23e} 
+void Acceleration\+\_\+\+Update (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Polls MEMS data-\/ready flag, parses raw samples, filters them and updates diagnostics. 
+
+Expected call rate:\+ periodic (e.\+g., scheduler tick). On successful update:\+ mems\+\_\+valid=1 and mems\+\_\+last\+\_\+update\+\_\+ms updated. On timeout:\+ mems\+\_\+valid=0 and timeout counter may increase (depending on implementation). \Hypertarget{acceleration_8c_a130a2ebbeed2604e9e17648798498ddf}\index{acceleration.c@{acceleration.c}!MakeS16@{MakeS16}}
+\index{MakeS16@{MakeS16}!acceleration.c@{acceleration.c}}
+\doxysubsubsection{\texorpdfstring{MakeS16()}{MakeS16()}}
+{\footnotesize\ttfamily \label{acceleration_8c_a130a2ebbeed2604e9e17648798498ddf} 
+int16\+\_\+t Make\+S16 (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{lo}{, }\item[{uint8\+\_\+t}]{hi}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}}
+
+
+
+\label{doc-var-members}
+\Hypertarget{acceleration_8c_doc-var-members}
+\doxysubsection{Variable Documentation}
+\Hypertarget{acceleration_8c_a2051ac801ddbaf79d11caed5d4c48bfb}\index{acceleration.c@{acceleration.c}!accel\_x@{accel\_x}}
+\index{accel\_x@{accel\_x}!acceleration.c@{acceleration.c}}
+\doxysubsubsection{\texorpdfstring{accel\_x}{accel\_x}}
+{\footnotesize\ttfamily \label{acceleration_8c_a2051ac801ddbaf79d11caed5d4c48bfb} 
+int16\+\_\+t accel\+\_\+x\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{acceleration_8c_a80389c4df292cb5487a1247c9de837e9}\index{acceleration.c@{acceleration.c}!accel\_y@{accel\_y}}
+\index{accel\_y@{accel\_y}!acceleration.c@{acceleration.c}}
+\doxysubsubsection{\texorpdfstring{accel\_y}{accel\_y}}
+{\footnotesize\ttfamily \label{acceleration_8c_a80389c4df292cb5487a1247c9de837e9} 
+int16\+\_\+t accel\+\_\+y\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{acceleration_8c_ac80d8f54779811121659297958285099}\index{acceleration.c@{acceleration.c}!accel\_z@{accel\_z}}
+\index{accel\_z@{accel\_z}!acceleration.c@{acceleration.c}}
+\doxysubsubsection{\texorpdfstring{accel\_z}{accel\_z}}
+{\footnotesize\ttfamily \label{acceleration_8c_ac80d8f54779811121659297958285099} 
+int16\+\_\+t accel\+\_\+z\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{acceleration_8c_ae88cf77b437d76308241753d5dd4d8b4}\index{acceleration.c@{acceleration.c}!buffer\_x@{buffer\_x}}
+\index{buffer\_x@{buffer\_x}!acceleration.c@{acceleration.c}}
+\doxysubsubsection{\texorpdfstring{buffer\_x}{buffer\_x}}
+{\footnotesize\ttfamily \label{acceleration_8c_ae88cf77b437d76308241753d5dd4d8b4} 
+int16\+\_\+t buffer\+\_\+x\+[\doxymbox{\hyperlink{config_8h_a3c302b6c124bfdb5a873e54a346b997a}{FILTER\+\_\+\+SIZE}}]\+\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{acceleration_8c_aef036a0fc3bf73537ecd229af298b2da}\index{acceleration.c@{acceleration.c}!buffer\_y@{buffer\_y}}
+\index{buffer\_y@{buffer\_y}!acceleration.c@{acceleration.c}}
+\doxysubsubsection{\texorpdfstring{buffer\_y}{buffer\_y}}
+{\footnotesize\ttfamily \label{acceleration_8c_aef036a0fc3bf73537ecd229af298b2da} 
+int16\+\_\+t buffer\+\_\+y\+[\doxymbox{\hyperlink{config_8h_a3c302b6c124bfdb5a873e54a346b997a}{FILTER\+\_\+\+SIZE}}]\+\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{acceleration_8c_a9695a963cdabc5dec9b1733283312798}\index{acceleration.c@{acceleration.c}!buffer\_z@{buffer\_z}}
+\index{buffer\_z@{buffer\_z}!acceleration.c@{acceleration.c}}
+\doxysubsubsection{\texorpdfstring{buffer\_z}{buffer\_z}}
+{\footnotesize\ttfamily \label{acceleration_8c_a9695a963cdabc5dec9b1733283312798} 
+int16\+\_\+t buffer\+\_\+z\+[\doxymbox{\hyperlink{config_8h_a3c302b6c124bfdb5a873e54a346b997a}{FILTER\+\_\+\+SIZE}}]\+\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{acceleration_8c_aae5a12e607d0f782506d9e6ec6179c64}\index{acceleration.c@{acceleration.c}!index@{index}}
+\index{index@{index}!acceleration.c@{acceleration.c}}
+\doxysubsubsection{\texorpdfstring{index}{index}}
+{\footnotesize\ttfamily \label{acceleration_8c_aae5a12e607d0f782506d9e6ec6179c64} 
+uint8\+\_\+t index = 0\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{acceleration_8c_a4b26d87b664c3b9513cdff9a590c9304}\index{acceleration.c@{acceleration.c}!initialized@{initialized}}
+\index{initialized@{initialized}!acceleration.c@{acceleration.c}}
+\doxysubsubsection{\texorpdfstring{initialized}{initialized}}
+{\footnotesize\ttfamily \label{acceleration_8c_a4b26d87b664c3b9513cdff9a590c9304} 
+uint8\+\_\+t initialized = 0\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{acceleration_8c_a281b6ab1af2aeb1d1e963bd30532be4a}\index{acceleration.c@{acceleration.c}!sum\_x@{sum\_x}}
+\index{sum\_x@{sum\_x}!acceleration.c@{acceleration.c}}
+\doxysubsubsection{\texorpdfstring{sum\_x}{sum\_x}}
+{\footnotesize\ttfamily \label{acceleration_8c_a281b6ab1af2aeb1d1e963bd30532be4a} 
+int32\+\_\+t sum\+\_\+x = 0\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{acceleration_8c_a35c25be3fd52d01d44d9c9dce9f219a8}\index{acceleration.c@{acceleration.c}!sum\_y@{sum\_y}}
+\index{sum\_y@{sum\_y}!acceleration.c@{acceleration.c}}
+\doxysubsubsection{\texorpdfstring{sum\_y}{sum\_y}}
+{\footnotesize\ttfamily \label{acceleration_8c_a35c25be3fd52d01d44d9c9dce9f219a8} 
+int32\+\_\+t sum\+\_\+y = 0\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{acceleration_8c_a33d83bc201b834de17e6a2c8bbdb2f56}\index{acceleration.c@{acceleration.c}!sum\_z@{sum\_z}}
+\index{sum\_z@{sum\_z}!acceleration.c@{acceleration.c}}
+\doxysubsubsection{\texorpdfstring{sum\_z}{sum\_z}}
+{\footnotesize\ttfamily \label{acceleration_8c_a33d83bc201b834de17e6a2c8bbdb2f56} 
+int32\+\_\+t sum\+\_\+z = 0\hspace{0.3cm}{\ttfamily [static]}}
+

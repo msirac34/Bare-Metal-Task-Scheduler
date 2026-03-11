@@ -1,0 +1,137 @@
+\doxysection{Board/\+system.c File Reference}
+\hypertarget{system_8c}{}\label{system_8c}\index{Board/system.c@{Board/system.c}}
+
+
+System-\/level initialization (FPU and system clock).  
+
+
+{\ttfamily \+\#include "{}system.\+h"{}}\newline
+{\ttfamily \+\#include "{}stm32f4xx.\+h"{}}\newline
+\doxysubsubsection*{Macros}
+\begin{Indent}\textbf{ FPU configuration}\par
+\begin{DoxyCompactItemize}
+\item 
+\+\#define \doxymbox{\hyperlink{system_8c_afa00fe36dfbf590d4f5968cd22da41a5}{SCB\+\_\+\+CPACR\+\_\+\+CP10\+\_\+\+CP11\+\_\+\+FULL\+\_\+\+ACCESS}}~(0x\+FU $<$$<$ 20U)
+\end{DoxyCompactItemize}
+\end{Indent}
+\begin{Indent}\textbf{ Clock configuration constants (project-\/specific)}\par
+\begin{DoxyCompactItemize}
+\item 
+\+\#define \doxymbox{\hyperlink{system_8c_a570593c1c1c0e863ba360e777f34f5ec}{HSE\+\_\+\+READY\+\_\+\+TIMEOUT\+\_\+\+LOOP\+\_\+\+GUARD}}~(0U) /\+\texorpdfstring{$\ast$}{*} unused:\+ placeholder if you later add timeout \texorpdfstring{$\ast$}{*}/\+
+\item 
+\+\#define \doxymbox{\hyperlink{system_8c_a3fe94c536e75d99c795f4daf69ca22c5}{PLL\+\_\+\+M\+\_\+\+VALUE}}~(8U)
+\item 
+\+\#define \doxymbox{\hyperlink{system_8c_a92802a9311b5b1c853e1979d2e0103f1}{PLL\+\_\+\+N\+\_\+\+VALUE}}~(336U)
+\item 
+\+\#define \doxymbox{\hyperlink{system_8c_a96b558af487f4f5bdcc66a08a46b5efd}{PLL\+\_\+\+P\+\_\+\+BITS\+\_\+\+DIV2}}~(0U)   /\+\texorpdfstring{$\ast$}{*} PLLP bits:\+ 00 -\/$>$ /\+2 \texorpdfstring{$\ast$}{*}/\+
+\item 
+\+\#define \doxymbox{\hyperlink{system_8c_ad88805ff3a41133852a19b5309cfc306}{PLL\+\_\+\+Q\+\_\+\+VALUE}}~(7U)
+\item 
+\+\#define \doxymbox{\hyperlink{system_8c_ad5aff59ea264b795de4a64bfad7065be}{FLASH\+\_\+\+LATENCY\+\_\+168\+MHZ}}~(FLASH\+\_\+\+ACR\+\_\+\+LATENCY\+\_\+5\+WS)
+\end{DoxyCompactItemize}
+\end{Indent}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{system_8c_a23bf5dfe5a2e37fa8557d9bc6f1b5720}{FPU\+\_\+\+Enable}} (void)
+\begin{DoxyCompactList}\small\item\em Enable full access to the Floating Point Unit (FPU). \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{system_8c_a4ee5840233644c3821175ec1ea6c265e}{Clock\+\_\+\+Init}} (void)
+\begin{DoxyCompactList}\small\item\em Configure system clock to 168 MHz using HSE and PLL. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+System-\/level initialization (FPU and system clock). 
+
+Configures FPU access and sets SYSCLK to 168 MHz from HSE using PLL.
+
+\begin{DoxyAuthor}{Author}
+M. Sirac 
+\end{DoxyAuthor}
+\begin{DoxyDate}{Date}
+20 Feb 2026 
+\end{DoxyDate}
+
+
+\label{doc-define-members}
+\Hypertarget{system_8c_doc-define-members}
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{system_8c_ad5aff59ea264b795de4a64bfad7065be}\index{system.c@{system.c}!FLASH\_LATENCY\_168MHZ@{FLASH\_LATENCY\_168MHZ}}
+\index{FLASH\_LATENCY\_168MHZ@{FLASH\_LATENCY\_168MHZ}!system.c@{system.c}}
+\doxysubsubsection{\texorpdfstring{FLASH\_LATENCY\_168MHZ}{FLASH\_LATENCY\_168MHZ}}
+{\footnotesize\ttfamily \label{system_8c_ad5aff59ea264b795de4a64bfad7065be} 
+\+\#define FLASH\+\_\+\+LATENCY\+\_\+168\+MHZ~(FLASH\+\_\+\+ACR\+\_\+\+LATENCY\+\_\+5\+WS)}
+
+\Hypertarget{system_8c_a570593c1c1c0e863ba360e777f34f5ec}\index{system.c@{system.c}!HSE\_READY\_TIMEOUT\_LOOP\_GUARD@{HSE\_READY\_TIMEOUT\_LOOP\_GUARD}}
+\index{HSE\_READY\_TIMEOUT\_LOOP\_GUARD@{HSE\_READY\_TIMEOUT\_LOOP\_GUARD}!system.c@{system.c}}
+\doxysubsubsection{\texorpdfstring{HSE\_READY\_TIMEOUT\_LOOP\_GUARD}{HSE\_READY\_TIMEOUT\_LOOP\_GUARD}}
+{\footnotesize\ttfamily \label{system_8c_a570593c1c1c0e863ba360e777f34f5ec} 
+\+\#define HSE\+\_\+\+READY\+\_\+\+TIMEOUT\+\_\+\+LOOP\+\_\+\+GUARD~(0U) /\+\texorpdfstring{$\ast$}{*} unused:\+ placeholder if you later add timeout \texorpdfstring{$\ast$}{*}/\+}
+
+\Hypertarget{system_8c_a3fe94c536e75d99c795f4daf69ca22c5}\index{system.c@{system.c}!PLL\_M\_VALUE@{PLL\_M\_VALUE}}
+\index{PLL\_M\_VALUE@{PLL\_M\_VALUE}!system.c@{system.c}}
+\doxysubsubsection{\texorpdfstring{PLL\_M\_VALUE}{PLL\_M\_VALUE}}
+{\footnotesize\ttfamily \label{system_8c_a3fe94c536e75d99c795f4daf69ca22c5} 
+\+\#define PLL\+\_\+\+M\+\_\+\+VALUE~(8U)}
+
+\Hypertarget{system_8c_a92802a9311b5b1c853e1979d2e0103f1}\index{system.c@{system.c}!PLL\_N\_VALUE@{PLL\_N\_VALUE}}
+\index{PLL\_N\_VALUE@{PLL\_N\_VALUE}!system.c@{system.c}}
+\doxysubsubsection{\texorpdfstring{PLL\_N\_VALUE}{PLL\_N\_VALUE}}
+{\footnotesize\ttfamily \label{system_8c_a92802a9311b5b1c853e1979d2e0103f1} 
+\+\#define PLL\+\_\+\+N\+\_\+\+VALUE~(336U)}
+
+\Hypertarget{system_8c_a96b558af487f4f5bdcc66a08a46b5efd}\index{system.c@{system.c}!PLL\_P\_BITS\_DIV2@{PLL\_P\_BITS\_DIV2}}
+\index{PLL\_P\_BITS\_DIV2@{PLL\_P\_BITS\_DIV2}!system.c@{system.c}}
+\doxysubsubsection{\texorpdfstring{PLL\_P\_BITS\_DIV2}{PLL\_P\_BITS\_DIV2}}
+{\footnotesize\ttfamily \label{system_8c_a96b558af487f4f5bdcc66a08a46b5efd} 
+\+\#define PLL\+\_\+\+P\+\_\+\+BITS\+\_\+\+DIV2~(0U)   /\+\texorpdfstring{$\ast$}{*} PLLP bits:\+ 00 -\/$>$ /\+2 \texorpdfstring{$\ast$}{*}/\+}
+
+\Hypertarget{system_8c_ad88805ff3a41133852a19b5309cfc306}\index{system.c@{system.c}!PLL\_Q\_VALUE@{PLL\_Q\_VALUE}}
+\index{PLL\_Q\_VALUE@{PLL\_Q\_VALUE}!system.c@{system.c}}
+\doxysubsubsection{\texorpdfstring{PLL\_Q\_VALUE}{PLL\_Q\_VALUE}}
+{\footnotesize\ttfamily \label{system_8c_ad88805ff3a41133852a19b5309cfc306} 
+\+\#define PLL\+\_\+\+Q\+\_\+\+VALUE~(7U)}
+
+\Hypertarget{system_8c_afa00fe36dfbf590d4f5968cd22da41a5}\index{system.c@{system.c}!SCB\_CPACR\_CP10\_CP11\_FULL\_ACCESS@{SCB\_CPACR\_CP10\_CP11\_FULL\_ACCESS}}
+\index{SCB\_CPACR\_CP10\_CP11\_FULL\_ACCESS@{SCB\_CPACR\_CP10\_CP11\_FULL\_ACCESS}!system.c@{system.c}}
+\doxysubsubsection{\texorpdfstring{SCB\_CPACR\_CP10\_CP11\_FULL\_ACCESS}{SCB\_CPACR\_CP10\_CP11\_FULL\_ACCESS}}
+{\footnotesize\ttfamily \label{system_8c_afa00fe36dfbf590d4f5968cd22da41a5} 
+\+\#define SCB\+\_\+\+CPACR\+\_\+\+CP10\+\_\+\+CP11\+\_\+\+FULL\+\_\+\+ACCESS~(0x\+FU $<$$<$ 20U)}
+
+CP10 and CP11 full access mask 
+
+\label{doc-func-members}
+\Hypertarget{system_8c_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{system_8c_a4ee5840233644c3821175ec1ea6c265e}\index{system.c@{system.c}!Clock\_Init@{Clock\_Init}}
+\index{Clock\_Init@{Clock\_Init}!system.c@{system.c}}
+\doxysubsubsection{\texorpdfstring{Clock\_Init()}{Clock\_Init()}}
+{\footnotesize\ttfamily \label{system_8c_a4ee5840233644c3821175ec1ea6c265e} 
+void Clock\+\_\+\+Init (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Configure system clock to 168 MHz using HSE and PLL. 
+
+Expected configuration:\+
+\begin{DoxyItemize}
+\item HSE = 8 MHz
+\item PLLM = 8
+\item PLLN = 336
+\item PLLP = 2
+\item PLLQ = 7
+\item AHB = 168 MHz, APB1 = 42 MHz, APB2 = 84 MHz 
+\end{DoxyItemize}\Hypertarget{system_8c_a23bf5dfe5a2e37fa8557d9bc6f1b5720}\index{system.c@{system.c}!FPU\_Enable@{FPU\_Enable}}
+\index{FPU\_Enable@{FPU\_Enable}!system.c@{system.c}}
+\doxysubsubsection{\texorpdfstring{FPU\_Enable()}{FPU\_Enable()}}
+{\footnotesize\ttfamily \label{system_8c_a23bf5dfe5a2e37fa8557d9bc6f1b5720} 
+void FPU\+\_\+\+Enable (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Enable full access to the Floating Point Unit (FPU). 
+
+Sets CP10 and CP11 to full access in SCB-\/\texorpdfstring{$>$}{>}CPACR.
+
+\begin{DoxyNote}{Note}
+Should be called early during startup, before any floating-\/point operations. 
+\end{DoxyNote}

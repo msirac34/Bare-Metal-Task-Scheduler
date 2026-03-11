@@ -1,0 +1,109 @@
+\doxysection{diagnostics.\+h}
+\hypertarget{diagnostics_8h_source}{}\label{diagnostics_8h_source}\index{Application/diagnostics.h@{Application/diagnostics.h}}
+\doxymbox{\hyperlink{diagnostics_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ }
+\DoxyCodeLine{00022\ }
+\DoxyCodeLine{00023\ \textcolor{preprocessor}{\#ifndef\ DIAGNOSTICS\_H\_}}
+\DoxyCodeLine{00024\ \textcolor{preprocessor}{\#define\ DIAGNOSTICS\_H\_}}
+\DoxyCodeLine{00025\ }
+\DoxyCodeLine{00026\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
+\DoxyCodeLine{00027\ \textcolor{keyword}{extern}\ \textcolor{stringliteral}{"{}C"{}}\ \{}
+\DoxyCodeLine{00028\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00029\ }
+\DoxyCodeLine{00030\ \textcolor{preprocessor}{\#include\ <stdint.h>}}
+\DoxyCodeLine{00031\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{config_8h}{config.h}}"{}}}
+\DoxyCodeLine{00032\ }
+\DoxyCodeLine{00034\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00035\ \{}
+\DoxyCodeLine{00036\ \ \ \ \ \doxymbox{\hyperlink{diagnostics_8h_ab572fdaee730b2684fc0b2eab132641caf26ec4f571166296f428c4d2b5991dcd}{DIAG\_RESET\_UNKNOWN}}\ \ \ \ \ \ =\ 0x00,\ }
+\DoxyCodeLine{00037\ \ \ \ \ \doxymbox{\hyperlink{diagnostics_8h_ab572fdaee730b2684fc0b2eab132641cab14cb9c487be4e2b7cd7638c440ab7c8}{DIAG\_RESET\_POWER\_ON}}\ \ \ \ \ =\ 0x01,\ }
+\DoxyCodeLine{00038\ \ \ \ \ \doxymbox{\hyperlink{diagnostics_8h_ab572fdaee730b2684fc0b2eab132641ca85dcfdf7878e7f23adcc17b81cdc27c6}{DIAG\_RESET\_PIN}}\ \ \ \ \ \ \ \ \ \ =\ 0x02,\ }
+\DoxyCodeLine{00039\ \ \ \ \ \doxymbox{\hyperlink{diagnostics_8h_ab572fdaee730b2684fc0b2eab132641ca72501cfab5650c195a00d004d4ba0dc9}{DIAG\_RESET\_SOFTWARE}}\ \ \ \ \ =\ 0x04,\ }
+\DoxyCodeLine{00040\ \ \ \ \ \doxymbox{\hyperlink{diagnostics_8h_ab572fdaee730b2684fc0b2eab132641ca5c5384c4282e38f96faa22711cc027e0}{DIAG\_RESET\_IWDG}}\ \ \ \ \ \ \ \ \ =\ 0x08,\ }
+\DoxyCodeLine{00041\ \ \ \ \ \doxymbox{\hyperlink{diagnostics_8h_ab572fdaee730b2684fc0b2eab132641ca8ef1ace4b382bef1bc7f044a50afe0b0}{DIAG\_RESET\_WWDG}}\ \ \ \ \ \ \ \ \ =\ 0x10,\ }
+\DoxyCodeLine{00042\ \ \ \ \ \doxymbox{\hyperlink{diagnostics_8h_ab572fdaee730b2684fc0b2eab132641cabdd3de8af193b3153e9ba589d9b7fa49}{DIAG\_RESET\_BROWN\_OUT}}\ \ \ \ =\ 0x20\ \ }
+\DoxyCodeLine{00043\ \}\ \doxymbox{\hyperlink{diagnostics_8h_ab572fdaee730b2684fc0b2eab132641c}{DiagResetReason\_t}};}
+\DoxyCodeLine{00044\ }
+\DoxyCodeLine{00051\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct}}
+\DoxyCodeLine{00052\ \{}
+\DoxyCodeLine{00053\ \ \ \ \ \textcolor{comment}{/*\ =================\ System\ Core\ =================\ */}}
+\DoxyCodeLine{00054\ }
+\DoxyCodeLine{00055\ \ \ \ \ uint32\_t\ \doxymbox{\hyperlink{struct_diagnostics__t_a8429eeab84492503596186b0e15bce27}{uptime\_ms}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00056\ \ \ \ \ \doxymbox{\hyperlink{diagnostics_8h_ab572fdaee730b2684fc0b2eab132641c}{DiagResetReason\_t}}\ \doxymbox{\hyperlink{struct_diagnostics__t_a192c18e39e7c0c54cb82447bad1e3e21}{reset\_reason}};\ \ \ \ \ }
+\DoxyCodeLine{00057\ }
+\DoxyCodeLine{00058\ \ \ \ \ \textcolor{comment}{/*\ =================\ Temperature\ =================\ */}}
+\DoxyCodeLine{00059\ }
+\DoxyCodeLine{00060\ \ \ \ \ int16\_t\ \ \doxymbox{\hyperlink{struct_diagnostics__t_abbbcc252b290aba76b2fc002c02add56}{temp\_raw}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00061\ \ \ \ \ int16\_t\ \ \doxymbox{\hyperlink{struct_diagnostics__t_a8b12ce62ed314f7020fc3eb1aedecb2e}{temp\_filtered}};\ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00062\ \ \ \ \ int16\_t\ \ \doxymbox{\hyperlink{struct_diagnostics__t_a5575a9b6e0039099fc8bb00e3b7130fb}{temp\_min}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00063\ \ \ \ \ int16\_t\ \ \doxymbox{\hyperlink{struct_diagnostics__t_aa16dd2955bf97bb24f78f75b70fdcbcd}{temp\_max}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00064\ \ \ \ \ uint32\_t\ \doxymbox{\hyperlink{struct_diagnostics__t_afdad3690bdb6a1652dc876fe459c265b}{temp\_last\_update\_ms}};\ \ \ \ \ \ \ }
+\DoxyCodeLine{00065\ \ \ \ \ uint8\_t\ \ \doxymbox{\hyperlink{struct_diagnostics__t_a653ffbd502b933361ad737d2db7c517f}{temp\_valid}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00066\ }
+\DoxyCodeLine{00067\ \ \ \ \ \textcolor{comment}{/*\ =================\ MEMS\ (Accelerometer)\ =================\ */}}
+\DoxyCodeLine{00068\ }
+\DoxyCodeLine{00069\ \ \ \ \ uint32\_t\ \doxymbox{\hyperlink{struct_diagnostics__t_aafc7a2426784a38f65f46f33082cc5a8}{mems\_update\_count}};\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00070\ \ \ \ \ uint32\_t\ \doxymbox{\hyperlink{struct_diagnostics__t_ab310b0a3b1389f5f234e3fcd9a77a9c5}{mems\_timeout\_count}};\ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00071\ \ \ \ \ uint32\_t\ \doxymbox{\hyperlink{struct_diagnostics__t_a5f521250779675d2d28c75021dbba825}{mems\_error\_count}};\ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00072\ \ \ \ \ uint32\_t\ \doxymbox{\hyperlink{struct_diagnostics__t_afb07c88b0c0dcbd86c8ad854fe6764b2}{mems\_last\_update\_ms}};\ \ \ \ \ \ \ }
+\DoxyCodeLine{00073\ \ \ \ \ uint8\_t\ \ \doxymbox{\hyperlink{struct_diagnostics__t_a6c25e4af3c88039a84ccb6b0b1ae37fc}{mems\_valid}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00074\ }
+\DoxyCodeLine{00075\ \ \ \ \ int16\_t\ \doxymbox{\hyperlink{struct_diagnostics__t_a7db0b019c2c9cee1b36b889046833d1c}{mems\_raw\_x}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00076\ \ \ \ \ int16\_t\ \doxymbox{\hyperlink{struct_diagnostics__t_a133d79a76885e407406aaf5e8e94f7c0}{mems\_raw\_y}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00077\ \ \ \ \ int16\_t\ \doxymbox{\hyperlink{struct_diagnostics__t_ae64604b89b0d82fd2f4d94b3acc73e22}{mems\_raw\_z}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00078\ }
+\DoxyCodeLine{00079\ \ \ \ \ int16\_t\ \doxymbox{\hyperlink{struct_diagnostics__t_a357e7d4dab7dd8a9ecee1566dc6adba5}{mems\_filt\_x}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00080\ \ \ \ \ int16\_t\ \doxymbox{\hyperlink{struct_diagnostics__t_a548e2cc5cd47600b8727ae65a31fda9c}{mems\_filt\_y}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00081\ \ \ \ \ int16\_t\ \doxymbox{\hyperlink{struct_diagnostics__t_a396517484f9c5d5d91cca20d7a52552c}{mems\_filt\_z}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00082\ }
+\DoxyCodeLine{00083\ \ \ \ \ \textcolor{comment}{/*\ =================\ Scheduler\ Loop\ /\ Performance\ =================\ */}}
+\DoxyCodeLine{00084\ }
+\DoxyCodeLine{00085\ \ \ \ \ uint16\_t\ \doxymbox{\hyperlink{struct_diagnostics__t_a0ea2c764eb90365be3617c2ff527d3a5}{loop\_time\_us}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00086\ \ \ \ \ uint16\_t\ \doxymbox{\hyperlink{struct_diagnostics__t_a75f15fb9303d30e77e541414ebd8f866}{loop\_time\_avg\_us}};\ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00087\ \ \ \ \ uint16\_t\ \doxymbox{\hyperlink{struct_diagnostics__t_a3b777eb75e4b59b9cab9a7f327c228c2}{loop\_time\_min\_us}};\ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00088\ \ \ \ \ uint16\_t\ \doxymbox{\hyperlink{struct_diagnostics__t_a9390ffb0ee552d0aaa1a5bc7e5f92401}{loop\_time\_max\_us}};\ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00089\ \ \ \ \ uint32\_t\ \doxymbox{\hyperlink{struct_diagnostics__t_a19aa82aad5fe546fcade7460d10a2690}{loop\_count}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00090\ }
+\DoxyCodeLine{00091\ \ \ \ \ uint16\_t\ \doxymbox{\hyperlink{struct_diagnostics__t_a733323c6bbec27843d1d10517ae2a229}{loop\_idle\_us}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00092\ }
+\DoxyCodeLine{00093\ \ \ \ \ uint16\_t\ \doxymbox{\hyperlink{struct_diagnostics__t_a00ea495a739105dc7c1f10c92a0387d6}{frame\_idle\_us}};\ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00094\ \ \ \ \ uint16\_t\ \doxymbox{\hyperlink{struct_diagnostics__t_a336e024e7c57d477980d0181ad2b73bb}{frame\_time\_us}};\ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00095\ }
+\DoxyCodeLine{00096\ \ \ \ \ uint16\_t\ \doxymbox{\hyperlink{struct_diagnostics__t_abe10876bb3942d763b1830840e96101e}{cpu\_load\_percent}};\ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00097\ \ \ \ \ uint16\_t\ \doxymbox{\hyperlink{struct_diagnostics__t_a8a4dacb8c78ead3d1db41969e3016b2a}{cpu\_activity\_percent}};\ \ \ \ \ \ }
+\DoxyCodeLine{00098\ }
+\DoxyCodeLine{00099\ \ \ \ \ \textcolor{comment}{/*\ =================\ Per-\/task\ Performance\ (optional)\ =================\ */}}
+\DoxyCodeLine{00100\ }
+\DoxyCodeLine{00101\ \ \ \ \ uint16\_t\ \doxymbox{\hyperlink{struct_diagnostics__t_a0082206e3f4add8716b59960cd6a1baa}{task\_time\_max\_us}}[\doxymbox{\hyperlink{config_8h_a97c4fc0c8184f7595096a17cec043271}{PERF\_TASK\_COUNT}}];\ }
+\DoxyCodeLine{00102\ \ \ \ \ uint16\_t\ \doxymbox{\hyperlink{struct_diagnostics__t_a87a0d17cae58dd120ea88d58cd03bcd1}{task\_time\_avg\_us}}[\doxymbox{\hyperlink{config_8h_a97c4fc0c8184f7595096a17cec043271}{PERF\_TASK\_COUNT}}];\ }
+\DoxyCodeLine{00103\ }
+\DoxyCodeLine{00104\ \ \ \ \ uint32\_t\ \doxymbox{\hyperlink{struct_diagnostics__t_a0a35d3a434cc67a367c36594fca7abff}{task\_run\_count}}[\doxymbox{\hyperlink{config_8h_a97c4fc0c8184f7595096a17cec043271}{PERF\_TASK\_COUNT}}];\ \ \ }
+\DoxyCodeLine{00105\ \ \ \ \ uint32\_t\ \doxymbox{\hyperlink{struct_diagnostics__t_abfa36fe054f824736f4e4714d38aa9b2}{task\_deadline\_miss}}[\doxymbox{\hyperlink{config_8h_a97c4fc0c8184f7595096a17cec043271}{PERF\_TASK\_COUNT}}];\ }
+\DoxyCodeLine{00106\ }
+\DoxyCodeLine{00107\ \ \ \ \ \textcolor{comment}{/*\ =================\ Communication\ =================\ */}}
+\DoxyCodeLine{00108\ }
+\DoxyCodeLine{00109\ \ \ \ \ uint32\_t\ \doxymbox{\hyperlink{struct_diagnostics__t_a01d2fe6cad18cf5b67ab865865eb87eb}{tx\_packet\_count}};\ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00110\ \ \ \ \ uint32\_t\ \doxymbox{\hyperlink{struct_diagnostics__t_ac12f32a661cb52a2405a1a6d3b25f9ab}{rx\_packet\_count}};\ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00111\ \ \ \ \ uint32\_t\ \doxymbox{\hyperlink{struct_diagnostics__t_a0e647b1ec1d4ebccba5b5bdf8b10e326}{tx\_byte\_count}};\ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00112\ \ \ \ \ uint32\_t\ \doxymbox{\hyperlink{struct_diagnostics__t_a403a139012782695f22b2341fd3b3e86}{rx\_byte\_count}};\ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00113\ \ \ \ \ uint32\_t\ \doxymbox{\hyperlink{struct_diagnostics__t_aa1b09a9182e756530cf66c0a79da328b}{header\_error\_count}};\ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00114\ \ \ \ \ uint32\_t\ \doxymbox{\hyperlink{struct_diagnostics__t_a84c427093de8a67776fe062c0340216d}{crc\_error\_count}};\ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00115\ }
+\DoxyCodeLine{00116\ \}\ \doxymbox{\hyperlink{struct_diagnostics__t}{Diagnostics\_t}};}
+\DoxyCodeLine{00117\ }
+\DoxyCodeLine{00119\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{diagnostics_8h_ae8282928ff334a91f9ab2b7e9fc6cc86}{Diagnostics\_Init}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00120\ }
+\DoxyCodeLine{00122\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{diagnostics_8h_aef71840d2a71b5bc0a6de18ced5f87b0}{Diagnostics\_UpdateUptime}}(uint32\_t\ tick);}
+\DoxyCodeLine{00123\ }
+\DoxyCodeLine{00125\ \doxymbox{\hyperlink{struct_diagnostics__t}{Diagnostics\_t}}*\ \doxymbox{\hyperlink{diagnostics_8h_a9dacb1fc50883ad2b44d1902a05b78b5}{Diagnostics\_Get}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00126\ }
+\DoxyCodeLine{00128\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{diagnostics_8h_a6028c957b93f17d791d267a4bc2cb3ce}{Diagnostics\_ClearResetReason}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00129\ }
+\DoxyCodeLine{00130\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
+\DoxyCodeLine{00131\ \}}
+\DoxyCodeLine{00132\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00133\ }
+\DoxyCodeLine{00134\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ DIAGNOSTICS\_H\_\ */}\textcolor{preprocessor}{}}
+
+\end{DoxyCode}

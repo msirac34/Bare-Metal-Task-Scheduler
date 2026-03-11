@@ -1,0 +1,40 @@
+\doxysection{uart\+\_\+dma.\+h}
+\hypertarget{uart__dma_8h_source}{}\label{uart__dma_8h_source}\index{Drivers/uart\_dma.h@{Drivers/uart\_dma.h}}
+\doxymbox{\hyperlink{uart__dma_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ }
+\DoxyCodeLine{00016\ }
+\DoxyCodeLine{00017\ \textcolor{preprocessor}{\#ifndef\ UART\_DMA\_H\_}}
+\DoxyCodeLine{00018\ \textcolor{preprocessor}{\#define\ UART\_DMA\_H\_}}
+\DoxyCodeLine{00019\ }
+\DoxyCodeLine{00020\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
+\DoxyCodeLine{00021\ \textcolor{keyword}{extern}\ \textcolor{stringliteral}{"{}C"{}}\ \{}
+\DoxyCodeLine{00022\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00023\ }
+\DoxyCodeLine{00024\ \textcolor{preprocessor}{\#include\ <stdint.h>}}
+\DoxyCodeLine{00025\ }
+\DoxyCodeLine{00026\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{config_8h}{config.h}}"{}}}
+\DoxyCodeLine{00027\ }
+\DoxyCodeLine{00031\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{uart__dma_8h_a2555c1963dd8a5e545bab5e450fc9c5b}{UART\_DMA\_Init}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00032\ }
+\DoxyCodeLine{00039\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{uart__dma_8h_a8f8693b4ef7bac31a2ddb053c8477e6f}{UART\_DMA\_RX\_Config}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00040\ }
+\DoxyCodeLine{00047\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{uart__dma_8h_ac2706390ebadc1ac0e4160a02fa20aab}{UART\_DMA\_TX\_Config}}(uint32\_t\ msg\_to\_snd,\ uint32\_t\ msg\_len);}
+\DoxyCodeLine{00048\ }
+\DoxyCodeLine{00053\ \textcolor{keyword}{const}\ uint8\_t*\ \doxymbox{\hyperlink{uart__dma_8h_ab41b4720a576302b2e2842007f4416ce}{UART\_DMA\_GetRxBuffer}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00054\ }
+\DoxyCodeLine{00059\ uint8\_t\ \doxymbox{\hyperlink{uart__dma_8h_abe605b059b24580ad1bdf478048cb3f0}{UART\_DMA\_IsRxComplete}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00060\ }
+\DoxyCodeLine{00064\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{uart__dma_8h_a94c20dffb17fd4030e5a26a82da93305}{UART\_DMA\_ClearRxComplete}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00065\ }
+\DoxyCodeLine{00070\ uint8\_t\ \doxymbox{\hyperlink{uart__dma_8h_a19cf6fdce4cf7d2ed34fcf5c55fd96db}{UART\_DMA\_IsTxComplete}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00071\ }
+\DoxyCodeLine{00075\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{uart__dma_8h_adb110b056323ded0cee7e657df7079f3}{UART\_DMA\_ClearTxComplete}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00076\ }
+\DoxyCodeLine{00077\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
+\DoxyCodeLine{00078\ \}}
+\DoxyCodeLine{00079\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00080\ }
+\DoxyCodeLine{00081\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ UART\_DMA\_H\_\ */}\textcolor{preprocessor}{}}
+
+\end{DoxyCode}

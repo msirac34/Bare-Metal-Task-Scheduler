@@ -1,0 +1,149 @@
+\doxysection{Application/\+led.h File Reference}
+\hypertarget{led_8h}{}\label{led_8h}\index{Application/led.h@{Application/led.h}}
+
+
+LED PWM driver and LED visualization task interface.  
+
+
+{\ttfamily \+\#include $<$stdint.\+h$>$}\newline
+\doxysubsubsection*{Enumerations}
+\begin{DoxyCompactItemize}
+\item 
+enum \doxymbox{\hyperlink{led_8h_a5729010b84747e876198fd71b327876d}{Led\+Id\+\_\+t}} \{ \doxymbox{\hyperlink{led_8h_a5729010b84747e876198fd71b327876dabf9eac52d3b8563bcb2246418164593e}{LED\+\_\+\+LEFT}} = 0
+, \doxymbox{\hyperlink{led_8h_a5729010b84747e876198fd71b327876dab9a494f0eb318ffe83ce65b5b51097f8}{LED\+\_\+\+RIGHT}}
+, \doxymbox{\hyperlink{led_8h_a5729010b84747e876198fd71b327876dad8436e97847ba4ad9ebcab8712bd14df}{LED\+\_\+\+TOP}}
+, \doxymbox{\hyperlink{led_8h_a5729010b84747e876198fd71b327876da38a33587f28c5049da24cc87202a85e2}{LED\+\_\+\+BOTTOM}}
+ \}
+\begin{DoxyCompactList}\small\item\em LED identifiers. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{led_8h_ab3570a8c9e1266519ad1c7e00093812b}{LED\+\_\+\+Init}} (void)
+\begin{DoxyCompactList}\small\item\em Initialize GPIO and TIM4 for PWM output. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{led_8h_a5a557639e5294039305b11ba91bbe284}{LED\+\_\+\+Set\+Brightness}} (uint8\+\_\+t led, uint8\+\_\+t duty)
+\begin{DoxyCompactList}\small\item\em Set LED brightness as a duty percentage. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{led_8h_a9f88e960f6e44349cf2e623023b40a26}{LED\+\_\+\+Task}} (void)
+\begin{DoxyCompactList}\small\item\em Periodic LED update task. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+LED PWM driver and LED visualization task interface. 
+
+This module initializes TIM4 PWM outputs (PD12..PD15) and provides basic per-\/\+LED brightness control. It also contains a periodic task that maps accelerometer direction to LED brightness levels.
+
+Hardware mapping (STM32\+F4 Discovery-\/style):\+
+\begin{DoxyItemize}
+\item TIM4\+\_\+\+CH1 -\/\texorpdfstring{$>$}{>} PD12 (LED\+\_\+\+RIGHT)
+\item TIM4\+\_\+\+CH2 -\/\texorpdfstring{$>$}{>} PD13 (LED\+\_\+\+BOTTOM)
+\item TIM4\+\_\+\+CH3 -\/\texorpdfstring{$>$}{>} PD14 (LED\+\_\+\+LEFT)
+\item TIM4\+\_\+\+CH4 -\/\texorpdfstring{$>$}{>} PD15 (LED\+\_\+\+TOP)
+\end{DoxyItemize}
+
+\begin{DoxyAuthor}{Author}
+M. Sirac 
+\end{DoxyAuthor}
+\begin{DoxyDate}{Date}
+17 Feb 2026 
+\end{DoxyDate}
+
+
+\label{doc-enum-members}
+\Hypertarget{led_8h_doc-enum-members}
+\doxysubsection{Enumeration Type Documentation}
+\Hypertarget{led_8h_a5729010b84747e876198fd71b327876d}\index{led.h@{led.h}!LedId\_t@{LedId\_t}}
+\index{LedId\_t@{LedId\_t}!led.h@{led.h}}
+\doxysubsubsection{\texorpdfstring{LedId\_t}{LedId\_t}}
+{\footnotesize\ttfamily \label{led_8h_a5729010b84747e876198fd71b327876d} 
+enum \doxymbox{\hyperlink{led_8h_a5729010b84747e876198fd71b327876d}{Led\+Id\+\_\+t}}}
+
+
+
+LED identifiers. 
+
+The enum order is used by \doxylink{led_8h_a5a557639e5294039305b11ba91bbe284}{LED\+\_\+\+Set\+Brightness()} switch mapping. \begin{DoxyEnumFields}[2]{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{LED\_LEFT@{LED\_LEFT}!led.h@{led.h}}
+\index{led.h@{led.h}!LED\_LEFT@{LED\_LEFT}}
+}\Hypertarget{led_8h_a5729010b84747e876198fd71b327876dabf9eac52d3b8563bcb2246418164593e}\label{led_8h_a5729010b84747e876198fd71b327876dabf9eac52d3b8563bcb2246418164593e} 
+LED\+\_\+\+LEFT&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{LED\_RIGHT@{LED\_RIGHT}!led.h@{led.h}}
+\index{led.h@{led.h}!LED\_RIGHT@{LED\_RIGHT}}
+}\Hypertarget{led_8h_a5729010b84747e876198fd71b327876dab9a494f0eb318ffe83ce65b5b51097f8}\label{led_8h_a5729010b84747e876198fd71b327876dab9a494f0eb318ffe83ce65b5b51097f8} 
+LED\+\_\+\+RIGHT&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{LED\_TOP@{LED\_TOP}!led.h@{led.h}}
+\index{led.h@{led.h}!LED\_TOP@{LED\_TOP}}
+}\Hypertarget{led_8h_a5729010b84747e876198fd71b327876dad8436e97847ba4ad9ebcab8712bd14df}\label{led_8h_a5729010b84747e876198fd71b327876dad8436e97847ba4ad9ebcab8712bd14df} 
+LED\+\_\+\+TOP&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{LED\_BOTTOM@{LED\_BOTTOM}!led.h@{led.h}}
+\index{led.h@{led.h}!LED\_BOTTOM@{LED\_BOTTOM}}
+}\Hypertarget{led_8h_a5729010b84747e876198fd71b327876da38a33587f28c5049da24cc87202a85e2}\label{led_8h_a5729010b84747e876198fd71b327876da38a33587f28c5049da24cc87202a85e2} 
+LED\+\_\+\+BOTTOM&\\
+\hline
+
+\end{DoxyEnumFields}
+
+
+\label{doc-func-members}
+\Hypertarget{led_8h_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{led_8h_ab3570a8c9e1266519ad1c7e00093812b}\index{led.h@{led.h}!LED\_Init@{LED\_Init}}
+\index{LED\_Init@{LED\_Init}!led.h@{led.h}}
+\doxysubsubsection{\texorpdfstring{LED\_Init()}{LED\_Init()}}
+{\footnotesize\ttfamily \label{led_8h_ab3570a8c9e1266519ad1c7e00093812b} 
+void LED\+\_\+\+Init (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Initialize GPIO and TIM4 for PWM output. 
+
+Configures PD12..PD15 as AF2 (TIM4) and enables PWM mode on TIM4 channels.
+
+\begin{DoxyNote}{Note}
+This function assumes TIM4 clock and GPIO clocks follow the default STM32\+F4 RCC configuration used in the project. 
+\end{DoxyNote}
+\Hypertarget{led_8h_a5a557639e5294039305b11ba91bbe284}\index{led.h@{led.h}!LED\_SetBrightness@{LED\_SetBrightness}}
+\index{LED\_SetBrightness@{LED\_SetBrightness}!led.h@{led.h}}
+\doxysubsubsection{\texorpdfstring{LED\_SetBrightness()}{LED\_SetBrightness()}}
+{\footnotesize\ttfamily \label{led_8h_a5a557639e5294039305b11ba91bbe284} 
+void LED\+\_\+\+Set\+Brightness (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{led}{, }\item[{uint8\+\_\+t}]{duty}{}\end{DoxyParamCaption})}
+
+
+
+Set LED brightness as a duty percentage. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em led} & LED identifier (see \doxylink{led_8h_a5729010b84747e876198fd71b327876d}{Led\+Id\+\_\+t}). \\
+\hline
+{\em duty} & Duty cycle percentage (expected range:\+ 0..100).\\
+\hline
+\end{DoxyParams}
+\begin{DoxyNote}{Note}
+No clamping is performed in the current implementation; ensure duty is within 0..100 to avoid exceeding the configured PWM range. 
+\end{DoxyNote}
+\Hypertarget{led_8h_a9f88e960f6e44349cf2e623023b40a26}\index{led.h@{led.h}!LED\_Task@{LED\_Task}}
+\index{LED\_Task@{LED\_Task}!led.h@{led.h}}
+\doxysubsubsection{\texorpdfstring{LED\_Task()}{LED\_Task()}}
+{\footnotesize\ttfamily \label{led_8h_a9f88e960f6e44349cf2e623023b40a26} 
+void LED\+\_\+\+Task (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Periodic LED update task. 
+
+Reads filtered accelerometer values from Diagnostics, checks alarm status, and sets LED brightness levels to visualize orientation on the X-\/Y plane.
+
+Behavior:\+
+\begin{DoxyItemize}
+\item If alarm is active:\+ all LEDs set to 100\% and task returns.
+\item Otherwise:\+ normalize (x,y,z) vector and map x/\+y sign \& magnitude to LEDs.
+\end{DoxyItemize}
+
+\begin{DoxyNote}{Note}
+This task depends on Diagnostics and Alarm modules (application-\/level behavior). 
+\end{DoxyNote}

@@ -1,0 +1,178 @@
+\doxysection{Application/\+comm.c File Reference}
+\hypertarget{comm_8c}{}\label{comm_8c}\index{Application/comm.c@{Application/comm.c}}
+
+
+Communication module implementation (telemetry + async command handling).  
+
+
+{\ttfamily \+\#include "{}comm.\+h"{}}\newline
+{\ttfamily \+\#include "{}systick.\+h"{}}\newline
+{\ttfamily \+\#include "{}diagnostics.\+h"{}}\newline
+{\ttfamily \+\#include "{}scheduler.\+h"{}}\newline
+{\ttfamily \+\#include "{}task.\+h"{}}\newline
+{\ttfamily \+\#include "{}uart\+\_\+dma.\+h"{}}\newline
+{\ttfamily \+\#include "{}packet.\+h"{}}\newline
+{\ttfamily \+\#include "{}alarm.\+h"{}}\newline
+{\ttfamily \+\#include "{}config.\+h"{}}\newline
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+static void \doxymbox{\hyperlink{comm_8c_abb5db8b60f45602edef4c18493361d30}{Comm\+\_\+\+Send\+Telemetry}} (void)
+\begin{DoxyCompactList}\small\item\em Send telemetry packet if TX is available. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{comm_8c_a98a59b5ab5cde59154465aab070afa30}{Comm\+\_\+\+Init}} (void)
+\begin{DoxyCompactList}\small\item\em Initialize communication module and register async event task. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{comm_8c_ae63517d73cc0abaa23b3cbab191d3e0e}{Comm\+\_\+\+Task50\+Hz}} (void)
+\begin{DoxyCompactList}\small\item\em 50 Hz communication service task (RX parse + telemetry send). \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{comm_8c_a3693626379ac8e24c8c7dfad0438b953}{Comm\+\_\+\+Async\+Handler}} (void)
+\begin{DoxyCompactList}\small\item\em Asynchronous handler for servicing requested command responses (event-\/driven). \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+static uint32\+\_\+t \doxymbox{\hyperlink{comm_8c_a93728e69865614412212bce86bba8e0d}{s\+\_\+telemetry\+\_\+counter}} = 0
+\begin{DoxyCompactList}\small\item\em Telemetry frame counter included in telemetry payload. \end{DoxyCompactList}\item 
+static uint8\+\_\+t \doxymbox{\hyperlink{comm_8c_a69d8c20f28a7e321eea37b6977a6365e}{s\+\_\+telemetry\+\_\+buffer}} \+[\doxymbox{\hyperlink{config_8h_aa4a82cd7a032cfc1f3004f154f8c14c4}{COMM\+\_\+\+TLM\+\_\+\+BUFFER\+\_\+\+SIZE}}]\+
+\begin{DoxyCompactList}\small\item\em Telemetry build buffer. \end{DoxyCompactList}\item 
+static uint8\+\_\+t \doxymbox{\hyperlink{comm_8c_a47d72788e765e5a48ce3d7b025e24490}{s\+\_\+uart\+\_\+tx\+\_\+buffer}} \+[\doxymbox{\hyperlink{config_8h_a7030c153fb6ff907af5332009a586efb}{COMM\+\_\+\+TX\+\_\+\+BUFFER\+\_\+\+SIZE}}]\+
+\begin{DoxyCompactList}\small\item\em TX buffer for async responses. \end{DoxyCompactList}\item 
+static uint8\+\_\+t \doxymbox{\hyperlink{comm_8c_aed1d8746a12aaeaee8e032565504cc0c}{s\+\_\+requested\+\_\+type}} = 0
+\begin{DoxyCompactList}\small\item\em Last requested packet type. \end{DoxyCompactList}\item 
+static volatile uint8\+\_\+t \doxymbox{\hyperlink{comm_8c_a8cbbda48963cd814eb4903d9e9ec9335}{s\+\_\+req\+\_\+pending}} = 0
+\begin{DoxyCompactList}\small\item\em Set when a valid request is pending for async handler. \end{DoxyCompactList}\item 
+static int \doxymbox{\hyperlink{comm_8c_ad0e71dbd6fb595663ba31927f6ad0577}{s\+\_\+async\+\_\+task\+\_\+id}} = -\/1
+\begin{DoxyCompactList}\small\item\em Scheduler task id for async event handler. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Communication module implementation (telemetry + async command handling). 
+
+RX path:\+
+\begin{DoxyItemize}
+\item UART DMA RX fills COMM\+\_\+\+RX\+\_\+\+BUFFER\+\_\+\+SIZE buffer.
+\item Comm\+\_\+\+Task50\+Hz polls RX complete flag, validates header + CRC, then triggers async event.
+\end{DoxyItemize}
+
+TX path:\+
+\begin{DoxyItemize}
+\item Telemetry is sent periodically (50 Hz task calls \doxylink{comm_8c_abb5db8b60f45602edef4c18493361d30}{Comm\+\_\+\+Send\+Telemetry()}).
+\item Async responses are sent by \doxylink{comm_8c_a3693626379ac8e24c8c7dfad0438b953}{Comm\+\_\+\+Async\+Handler()} without blocking.
+\end{DoxyItemize}
+
+\begin{DoxyNote}{Note}
+No busy-\/wait loops are used. If TX is busy, the handler returns and will retry later.
+\end{DoxyNote}
+\begin{DoxyAuthor}{Author}
+M. Sirac 
+\end{DoxyAuthor}
+\begin{DoxyDate}{Date}
+19 Feb 2026 
+\end{DoxyDate}
+
+
+\label{doc-func-members}
+\Hypertarget{comm_8c_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{comm_8c_a3693626379ac8e24c8c7dfad0438b953}\index{comm.c@{comm.c}!Comm\_AsyncHandler@{Comm\_AsyncHandler}}
+\index{Comm\_AsyncHandler@{Comm\_AsyncHandler}!comm.c@{comm.c}}
+\doxysubsubsection{\texorpdfstring{Comm\_AsyncHandler()}{Comm\_AsyncHandler()}}
+{\footnotesize\ttfamily \label{comm_8c_a3693626379ac8e24c8c7dfad0438b953} 
+void Comm\+\_\+\+Async\+Handler (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Asynchronous handler for servicing requested command responses (event-\/driven). 
+
+\Hypertarget{comm_8c_a98a59b5ab5cde59154465aab070afa30}\index{comm.c@{comm.c}!Comm\_Init@{Comm\_Init}}
+\index{Comm\_Init@{Comm\_Init}!comm.c@{comm.c}}
+\doxysubsubsection{\texorpdfstring{Comm\_Init()}{Comm\_Init()}}
+{\footnotesize\ttfamily \label{comm_8c_a98a59b5ab5cde59154465aab070afa30} 
+void Comm\+\_\+\+Init (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Initialize communication module and register async event task. 
+
+\Hypertarget{comm_8c_abb5db8b60f45602edef4c18493361d30}\index{comm.c@{comm.c}!Comm\_SendTelemetry@{Comm\_SendTelemetry}}
+\index{Comm\_SendTelemetry@{Comm\_SendTelemetry}!comm.c@{comm.c}}
+\doxysubsubsection{\texorpdfstring{Comm\_SendTelemetry()}{Comm\_SendTelemetry()}}
+{\footnotesize\ttfamily \label{comm_8c_abb5db8b60f45602edef4c18493361d30} 
+void Comm\+\_\+\+Send\+Telemetry (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Send telemetry packet if TX is available. 
+
+Telemetry is skipped if TX DMA is currently busy to avoid blocking and jitter. \Hypertarget{comm_8c_ae63517d73cc0abaa23b3cbab191d3e0e}\index{comm.c@{comm.c}!Comm\_Task50Hz@{Comm\_Task50Hz}}
+\index{Comm\_Task50Hz@{Comm\_Task50Hz}!comm.c@{comm.c}}
+\doxysubsubsection{\texorpdfstring{Comm\_Task50Hz()}{Comm\_Task50Hz()}}
+{\footnotesize\ttfamily \label{comm_8c_ae63517d73cc0abaa23b3cbab191d3e0e} 
+void Comm\+\_\+\+Task50\+Hz (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+50 Hz communication service task (RX parse + telemetry send). 
+
+
+
+\label{doc-var-members}
+\Hypertarget{comm_8c_doc-var-members}
+\doxysubsection{Variable Documentation}
+\Hypertarget{comm_8c_ad0e71dbd6fb595663ba31927f6ad0577}\index{comm.c@{comm.c}!s\_async\_task\_id@{s\_async\_task\_id}}
+\index{s\_async\_task\_id@{s\_async\_task\_id}!comm.c@{comm.c}}
+\doxysubsubsection{\texorpdfstring{s\_async\_task\_id}{s\_async\_task\_id}}
+{\footnotesize\ttfamily \label{comm_8c_ad0e71dbd6fb595663ba31927f6ad0577} 
+int s\+\_\+async\+\_\+task\+\_\+id = -\/1\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Scheduler task id for async event handler. 
+
+\Hypertarget{comm_8c_a8cbbda48963cd814eb4903d9e9ec9335}\index{comm.c@{comm.c}!s\_req\_pending@{s\_req\_pending}}
+\index{s\_req\_pending@{s\_req\_pending}!comm.c@{comm.c}}
+\doxysubsubsection{\texorpdfstring{s\_req\_pending}{s\_req\_pending}}
+{\footnotesize\ttfamily \label{comm_8c_a8cbbda48963cd814eb4903d9e9ec9335} 
+volatile uint8\+\_\+t s\+\_\+req\+\_\+pending = 0\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Set when a valid request is pending for async handler. 
+
+\Hypertarget{comm_8c_aed1d8746a12aaeaee8e032565504cc0c}\index{comm.c@{comm.c}!s\_requested\_type@{s\_requested\_type}}
+\index{s\_requested\_type@{s\_requested\_type}!comm.c@{comm.c}}
+\doxysubsubsection{\texorpdfstring{s\_requested\_type}{s\_requested\_type}}
+{\footnotesize\ttfamily \label{comm_8c_aed1d8746a12aaeaee8e032565504cc0c} 
+uint8\+\_\+t s\+\_\+requested\+\_\+type = 0\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Last requested packet type. 
+
+\Hypertarget{comm_8c_a69d8c20f28a7e321eea37b6977a6365e}\index{comm.c@{comm.c}!s\_telemetry\_buffer@{s\_telemetry\_buffer}}
+\index{s\_telemetry\_buffer@{s\_telemetry\_buffer}!comm.c@{comm.c}}
+\doxysubsubsection{\texorpdfstring{s\_telemetry\_buffer}{s\_telemetry\_buffer}}
+{\footnotesize\ttfamily \label{comm_8c_a69d8c20f28a7e321eea37b6977a6365e} 
+uint8\+\_\+t s\+\_\+telemetry\+\_\+buffer\+[\doxymbox{\hyperlink{config_8h_aa4a82cd7a032cfc1f3004f154f8c14c4}{COMM\+\_\+\+TLM\+\_\+\+BUFFER\+\_\+\+SIZE}}]\+\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Telemetry build buffer. 
+
+\Hypertarget{comm_8c_a93728e69865614412212bce86bba8e0d}\index{comm.c@{comm.c}!s\_telemetry\_counter@{s\_telemetry\_counter}}
+\index{s\_telemetry\_counter@{s\_telemetry\_counter}!comm.c@{comm.c}}
+\doxysubsubsection{\texorpdfstring{s\_telemetry\_counter}{s\_telemetry\_counter}}
+{\footnotesize\ttfamily \label{comm_8c_a93728e69865614412212bce86bba8e0d} 
+uint32\+\_\+t s\+\_\+telemetry\+\_\+counter = 0\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Telemetry frame counter included in telemetry payload. 
+
+\Hypertarget{comm_8c_a47d72788e765e5a48ce3d7b025e24490}\index{comm.c@{comm.c}!s\_uart\_tx\_buffer@{s\_uart\_tx\_buffer}}
+\index{s\_uart\_tx\_buffer@{s\_uart\_tx\_buffer}!comm.c@{comm.c}}
+\doxysubsubsection{\texorpdfstring{s\_uart\_tx\_buffer}{s\_uart\_tx\_buffer}}
+{\footnotesize\ttfamily \label{comm_8c_a47d72788e765e5a48ce3d7b025e24490} 
+uint8\+\_\+t s\+\_\+uart\+\_\+tx\+\_\+buffer\+[\doxymbox{\hyperlink{config_8h_a7030c153fb6ff907af5332009a586efb}{COMM\+\_\+\+TX\+\_\+\+BUFFER\+\_\+\+SIZE}}]\+\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+TX buffer for async responses. 
+

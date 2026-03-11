@@ -1,0 +1,69 @@
+\doxysection{Board/\+system.h File Reference}
+\hypertarget{system_8h}{}\label{system_8h}\index{Board/system.h@{Board/system.h}}
+
+
+System-\/level initialization (FPU and system clock).  
+
+
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{system_8h_a23bf5dfe5a2e37fa8557d9bc6f1b5720}{FPU\+\_\+\+Enable}} (void)
+\begin{DoxyCompactList}\small\item\em Enable full access to the Floating Point Unit (FPU). \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{system_8h_a4ee5840233644c3821175ec1ea6c265e}{Clock\+\_\+\+Init}} (void)
+\begin{DoxyCompactList}\small\item\em Configure system clock to 168 MHz using HSE and PLL. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+System-\/level initialization (FPU and system clock). 
+
+Provides minimal system setup functions for STM32\+F4:\+
+\begin{DoxyItemize}
+\item FPU access enable
+\item System clock configuration (HSE + PLL)
+\end{DoxyItemize}
+
+\begin{DoxyAuthor}{Author}
+M. Sirac 
+\end{DoxyAuthor}
+\begin{DoxyDate}{Date}
+20 Feb 2026 
+\end{DoxyDate}
+
+
+\label{doc-func-members}
+\Hypertarget{system_8h_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{system_8h_a4ee5840233644c3821175ec1ea6c265e}\index{system.h@{system.h}!Clock\_Init@{Clock\_Init}}
+\index{Clock\_Init@{Clock\_Init}!system.h@{system.h}}
+\doxysubsubsection{\texorpdfstring{Clock\_Init()}{Clock\_Init()}}
+{\footnotesize\ttfamily \label{system_8h_a4ee5840233644c3821175ec1ea6c265e} 
+void Clock\+\_\+\+Init (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Configure system clock to 168 MHz using HSE and PLL. 
+
+Expected configuration:\+
+\begin{DoxyItemize}
+\item HSE = 8 MHz
+\item PLLM = 8
+\item PLLN = 336
+\item PLLP = 2
+\item PLLQ = 7
+\item AHB = 168 MHz, APB1 = 42 MHz, APB2 = 84 MHz 
+\end{DoxyItemize}\Hypertarget{system_8h_a23bf5dfe5a2e37fa8557d9bc6f1b5720}\index{system.h@{system.h}!FPU\_Enable@{FPU\_Enable}}
+\index{FPU\_Enable@{FPU\_Enable}!system.h@{system.h}}
+\doxysubsubsection{\texorpdfstring{FPU\_Enable()}{FPU\_Enable()}}
+{\footnotesize\ttfamily \label{system_8h_a23bf5dfe5a2e37fa8557d9bc6f1b5720} 
+void FPU\+\_\+\+Enable (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Enable full access to the Floating Point Unit (FPU). 
+
+Sets CP10 and CP11 to full access in SCB-\/\texorpdfstring{$>$}{>}CPACR.
+
+\begin{DoxyNote}{Note}
+Should be called early during startup, before any floating-\/point operations. 
+\end{DoxyNote}

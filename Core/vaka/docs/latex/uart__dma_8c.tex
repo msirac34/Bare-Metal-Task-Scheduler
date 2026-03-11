@@ -1,0 +1,422 @@
+\doxysection{Drivers/\+uart\+\_\+dma.c File Reference}
+\hypertarget{uart__dma_8c}{}\label{uart__dma_8c}\index{Drivers/uart\_dma.c@{Drivers/uart\_dma.c}}
+
+
+UART2 DMA driver implementation (TX/\+\+RX).  
+
+
+{\ttfamily \+\#include "{}uart\+\_\+dma.\+h"{}}\newline
+{\ttfamily \+\#include "{}stm32f4xx.\+h"{}}\newline
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\+\#define \doxymbox{\hyperlink{uart__dma_8c_a2cbd34d04f5b47ae4215e08c7dd676cd}{UART2\+EN}}~(1U$<$$<$17)
+\item 
+\+\#define \doxymbox{\hyperlink{uart__dma_8c_a4fa1263231bb75f3fdee49f04b1441bc}{GPIOAEN}}~(1U$<$$<$0)
+\item 
+\+\#define \doxymbox{\hyperlink{uart__dma_8c_a33e90b554e956f63783de3ec55fccb2a}{CR1\+\_\+\+TE}}~(1U$<$$<$3)
+\item 
+\+\#define \doxymbox{\hyperlink{uart__dma_8c_a525a42341ba9922554fe28824e666719}{CR1\+\_\+\+RE}}~(1U$<$$<$2)
+\item 
+\+\#define \doxymbox{\hyperlink{uart__dma_8c_ac8ec7755fac5d7c52ed289bafa08c334}{CR1\+\_\+\+UE}}~(1U$<$$<$13)
+\item 
+\+\#define \doxymbox{\hyperlink{uart__dma_8c_ab0e736e7c088d148d05d30e386ba41ef}{CR3\+\_\+\+DMAT}}~(1U$<$$<$7)
+\item 
+\+\#define \doxymbox{\hyperlink{uart__dma_8c_a43601dfc47b40f473796e3700612b161}{CR3\+\_\+\+DMAR}}~(1U$<$$<$6)
+\item 
+\+\#define \doxymbox{\hyperlink{uart__dma_8c_a176af068481f1ab6cc4fb651649c6101}{SR\+\_\+\+TC}}~(1U$<$$<$6)
+\item 
+\+\#define \doxymbox{\hyperlink{uart__dma_8c_a2c7ed0283bd6f2f9d791860d6254ef4f}{UART\+\_\+\+BAUDRATE}}~115200U
+\item 
+\+\#define \doxymbox{\hyperlink{uart__dma_8c_ace06715211f680ea5e9f6b448fbbf3b9}{UART2\+\_\+\+PCLK\+\_\+\+HZ}}~42000000U  /\+\texorpdfstring{$\ast$}{*} TODO:\+ derive from clock config \texorpdfstring{$\ast$}{*}/\+
+\item 
+\+\#define \doxymbox{\hyperlink{uart__dma_8c_a1b9b984b0ddada1fb7ffc0918cfe0eaf}{DMA1\+EN}}~(1U$<$$<$21)
+\item 
+\+\#define \doxymbox{\hyperlink{uart__dma_8c_af188b96239525518b46ced2017c351bd}{DMA\+\_\+\+SCR\+\_\+\+EN}}~(1U$<$$<$0)
+\item 
+\+\#define \doxymbox{\hyperlink{uart__dma_8c_a2a864f8f550085a7539ae1b67907f5d9}{DMA\+\_\+\+SCR\+\_\+\+MINC}}~(1U$<$$<$10)
+\item 
+\+\#define \doxymbox{\hyperlink{uart__dma_8c_a5f93abfc3efc9c836f87789bb34a8a62}{DMA\+\_\+\+SCR\+\_\+\+CIRC}}~(1U$<$$<$8)
+\item 
+\+\#define \doxymbox{\hyperlink{uart__dma_8c_ab9ef247b23ed9bd971041289dabbc305}{DMA\+\_\+\+SCR\+\_\+\+TCIE}}~(1U$<$$<$4)
+\item 
+\+\#define \doxymbox{\hyperlink{uart__dma_8c_a1c563d6e5cecf1a36d1f1dd9826ac170}{HIFCR\+\_\+\+CDMEIF5}}~(1U$<$$<$8)
+\item 
+\+\#define \doxymbox{\hyperlink{uart__dma_8c_add133858c4b472e7895af7b3c05d18e5}{HIFCR\+\_\+\+CTEIF5}}~(1U$<$$<$9)
+\item 
+\+\#define \doxymbox{\hyperlink{uart__dma_8c_a90dbbdfb664c5dfacf584e219e318788}{HIFCR\+\_\+\+CTCIF5}}~(1U$<$$<$11)
+\item 
+\+\#define \doxymbox{\hyperlink{uart__dma_8c_a3a371efc28d0c31ba8679b4b96db46bd}{HIFCR\+\_\+\+CDMEIF6}}~(1U$<$$<$18)
+\item 
+\+\#define \doxymbox{\hyperlink{uart__dma_8c_a407420f261a963679cdfeaa8d6e92f28}{HIFCR\+\_\+\+CTEIF6}}~(1U$<$$<$19)
+\item 
+\+\#define \doxymbox{\hyperlink{uart__dma_8c_ac336239faa5fa5e065c52450520518c5}{HIFCR\+\_\+\+CTCIF6}}~(1U$<$$<$21)
+\item 
+\+\#define \doxymbox{\hyperlink{uart__dma_8c_a8763e225123f74777a760b2755dc649f}{HIFSR\+\_\+\+TCIF5}}~(1U$<$$<$11)
+\item 
+\+\#define \doxymbox{\hyperlink{uart__dma_8c_a0e0a777248b3b9953171aaff6442488b}{HIFSR\+\_\+\+TCIF6}}~(1U$<$$<$21)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+static uint16\+\_\+t \doxymbox{\hyperlink{uart__dma_8c_af98791fc43319e7c281b3e243d5ec9c4}{UART\+\_\+\+Compute\+\_\+\+Baudrate}} (uint32\+\_\+t periph\+\_\+clk, uint32\+\_\+t baudrate)
+\item 
+static void \doxymbox{\hyperlink{uart__dma_8c_ac4461ad80c3e05394da2fa2f4b49dc06}{UART\+\_\+\+Set\+\_\+\+Baudrate}} (uint32\+\_\+t periph\+\_\+clk, uint32\+\_\+t baudrate)
+\item 
+void \doxymbox{\hyperlink{uart__dma_8c_a2555c1963dd8a5e545bab5e450fc9c5b}{UART\+\_\+\+DMA\+\_\+\+Init}} (void)
+\begin{DoxyCompactList}\small\item\em Initialize UART2 and DMA clocks, GPIO pins and basic UART settings. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{uart__dma_8c_a8f8693b4ef7bac31a2ddb053c8477e6f}{UART\+\_\+\+DMA\+\_\+\+RX\+\_\+\+Config}} (void)
+\begin{DoxyCompactList}\small\item\em Configure UART RX DMA stream. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{uart__dma_8c_ac2706390ebadc1ac0e4160a02fa20aab}{UART\+\_\+\+DMA\+\_\+\+TX\+\_\+\+Config}} (uint32\+\_\+t msg\+\_\+to\+\_\+snd, uint32\+\_\+t msg\+\_\+len)
+\begin{DoxyCompactList}\small\item\em Configure and start UART TX DMA transfer. \end{DoxyCompactList}\item 
+const uint8\+\_\+t \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{uart__dma_8c_ab41b4720a576302b2e2842007f4416ce}{UART\+\_\+\+DMA\+\_\+\+Get\+Rx\+Buffer}} (void)
+\begin{DoxyCompactList}\small\item\em Get pointer to UART RX buffer (read-\/only). \end{DoxyCompactList}\item 
+uint8\+\_\+t \doxymbox{\hyperlink{uart__dma_8c_abe605b059b24580ad1bdf478048cb3f0}{UART\+\_\+\+DMA\+\_\+\+Is\+Rx\+Complete}} (void)
+\begin{DoxyCompactList}\small\item\em Check if a new RX buffer has been received (buffer full event). \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{uart__dma_8c_a94c20dffb17fd4030e5a26a82da93305}{UART\+\_\+\+DMA\+\_\+\+Clear\+Rx\+Complete}} (void)
+\begin{DoxyCompactList}\small\item\em Clear RX complete flag after processing received data. \end{DoxyCompactList}\item 
+uint8\+\_\+t \doxymbox{\hyperlink{uart__dma_8c_a19cf6fdce4cf7d2ed34fcf5c55fd96db}{UART\+\_\+\+DMA\+\_\+\+Is\+Tx\+Complete}} (void)
+\begin{DoxyCompactList}\small\item\em Check if TX DMA transfer is complete and UART is ready for next TX. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{uart__dma_8c_adb110b056323ded0cee7e657df7079f3}{UART\+\_\+\+DMA\+\_\+\+Clear\+Tx\+Complete}} (void)
+\begin{DoxyCompactList}\small\item\em Clear TX complete flag (mark TX as busy) before starting a new transfer. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{uart__dma_8c_aa28fd448462a6347589129f63bb0a388}{DMA1\+\_\+\+Stream6\+\_\+\+IRQHandler}} (void)
+\begin{DoxyCompactList}\small\item\em DMA1 Stream6 interrupt handler (USART2\+\_\+\+TX). \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{uart__dma_8c_ac201b60d58b0eba2ce0b55710eb3c4d0}{DMA1\+\_\+\+Stream5\+\_\+\+IRQHandler}} (void)
+\begin{DoxyCompactList}\small\item\em DMA1 Stream5 interrupt handler (USART2\+\_\+\+RX). \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+static uint8\+\_\+t \doxymbox{\hyperlink{uart__dma_8c_a7f3feab9b1d16eb50a61bae608bbdb17}{s\+\_\+rx\+\_\+buffer}} \+[\doxymbox{\hyperlink{config_8h_a10f18e06ea02d3d4fe50598d59911346}{COMM\+\_\+\+RX\+\_\+\+BUFFER\+\_\+\+SIZE}}]\+
+\begin{DoxyCompactList}\small\item\em Internal RX buffer filled by DMA (circular). \end{DoxyCompactList}\item 
+static volatile uint8\+\_\+t \doxymbox{\hyperlink{uart__dma_8c_a013413b07b2a3219e33041c19df74ca6}{s\+\_\+rx\+\_\+cmplt}} = 0
+\begin{DoxyCompactList}\small\item\em RX complete flag set by DMA1\+\_\+\+Stream5 IRQ. \end{DoxyCompactList}\item 
+static volatile uint8\+\_\+t \doxymbox{\hyperlink{uart__dma_8c_af52f0bf9f1b36c6aa485582a66bcee5f}{s\+\_\+tx\+\_\+cmplt}} = 1
+\begin{DoxyCompactList}\small\item\em TX complete flag set by DMA1\+\_\+\+Stream6 IRQ. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+UART2 DMA driver implementation (TX/\+\+RX). 
+
+Notes:\+
+\begin{DoxyItemize}
+\item RX uses DMA circular mode with COMM\+\_\+\+RX\+\_\+\+BUFFER\+\_\+\+SIZE bytes.
+\item ISR only sets internal flags; heavy work is deferred to scheduler tasks.
+\end{DoxyItemize}
+
+\begin{DoxyAuthor}{Author}
+M. Sirac 
+\end{DoxyAuthor}
+\begin{DoxyDate}{Date}
+19 Feb 2026 
+\end{DoxyDate}
+
+
+\label{doc-define-members}
+\Hypertarget{uart__dma_8c_doc-define-members}
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{uart__dma_8c_a525a42341ba9922554fe28824e666719}\index{uart\_dma.c@{uart\_dma.c}!CR1\_RE@{CR1\_RE}}
+\index{CR1\_RE@{CR1\_RE}!uart\_dma.c@{uart\_dma.c}}
+\doxysubsubsection{\texorpdfstring{CR1\_RE}{CR1\_RE}}
+{\footnotesize\ttfamily \label{uart__dma_8c_a525a42341ba9922554fe28824e666719} 
+\+\#define CR1\+\_\+\+RE~(1U$<$$<$2)}
+
+\Hypertarget{uart__dma_8c_a33e90b554e956f63783de3ec55fccb2a}\index{uart\_dma.c@{uart\_dma.c}!CR1\_TE@{CR1\_TE}}
+\index{CR1\_TE@{CR1\_TE}!uart\_dma.c@{uart\_dma.c}}
+\doxysubsubsection{\texorpdfstring{CR1\_TE}{CR1\_TE}}
+{\footnotesize\ttfamily \label{uart__dma_8c_a33e90b554e956f63783de3ec55fccb2a} 
+\+\#define CR1\+\_\+\+TE~(1U$<$$<$3)}
+
+\Hypertarget{uart__dma_8c_ac8ec7755fac5d7c52ed289bafa08c334}\index{uart\_dma.c@{uart\_dma.c}!CR1\_UE@{CR1\_UE}}
+\index{CR1\_UE@{CR1\_UE}!uart\_dma.c@{uart\_dma.c}}
+\doxysubsubsection{\texorpdfstring{CR1\_UE}{CR1\_UE}}
+{\footnotesize\ttfamily \label{uart__dma_8c_ac8ec7755fac5d7c52ed289bafa08c334} 
+\+\#define CR1\+\_\+\+UE~(1U$<$$<$13)}
+
+\Hypertarget{uart__dma_8c_a43601dfc47b40f473796e3700612b161}\index{uart\_dma.c@{uart\_dma.c}!CR3\_DMAR@{CR3\_DMAR}}
+\index{CR3\_DMAR@{CR3\_DMAR}!uart\_dma.c@{uart\_dma.c}}
+\doxysubsubsection{\texorpdfstring{CR3\_DMAR}{CR3\_DMAR}}
+{\footnotesize\ttfamily \label{uart__dma_8c_a43601dfc47b40f473796e3700612b161} 
+\+\#define CR3\+\_\+\+DMAR~(1U$<$$<$6)}
+
+\Hypertarget{uart__dma_8c_ab0e736e7c088d148d05d30e386ba41ef}\index{uart\_dma.c@{uart\_dma.c}!CR3\_DMAT@{CR3\_DMAT}}
+\index{CR3\_DMAT@{CR3\_DMAT}!uart\_dma.c@{uart\_dma.c}}
+\doxysubsubsection{\texorpdfstring{CR3\_DMAT}{CR3\_DMAT}}
+{\footnotesize\ttfamily \label{uart__dma_8c_ab0e736e7c088d148d05d30e386ba41ef} 
+\+\#define CR3\+\_\+\+DMAT~(1U$<$$<$7)}
+
+\Hypertarget{uart__dma_8c_a1b9b984b0ddada1fb7ffc0918cfe0eaf}\index{uart\_dma.c@{uart\_dma.c}!DMA1EN@{DMA1EN}}
+\index{DMA1EN@{DMA1EN}!uart\_dma.c@{uart\_dma.c}}
+\doxysubsubsection{\texorpdfstring{DMA1EN}{DMA1EN}}
+{\footnotesize\ttfamily \label{uart__dma_8c_a1b9b984b0ddada1fb7ffc0918cfe0eaf} 
+\+\#define DMA1\+EN~(1U$<$$<$21)}
+
+\Hypertarget{uart__dma_8c_a5f93abfc3efc9c836f87789bb34a8a62}\index{uart\_dma.c@{uart\_dma.c}!DMA\_SCR\_CIRC@{DMA\_SCR\_CIRC}}
+\index{DMA\_SCR\_CIRC@{DMA\_SCR\_CIRC}!uart\_dma.c@{uart\_dma.c}}
+\doxysubsubsection{\texorpdfstring{DMA\_SCR\_CIRC}{DMA\_SCR\_CIRC}}
+{\footnotesize\ttfamily \label{uart__dma_8c_a5f93abfc3efc9c836f87789bb34a8a62} 
+\+\#define DMA\+\_\+\+SCR\+\_\+\+CIRC~(1U$<$$<$8)}
+
+\Hypertarget{uart__dma_8c_af188b96239525518b46ced2017c351bd}\index{uart\_dma.c@{uart\_dma.c}!DMA\_SCR\_EN@{DMA\_SCR\_EN}}
+\index{DMA\_SCR\_EN@{DMA\_SCR\_EN}!uart\_dma.c@{uart\_dma.c}}
+\doxysubsubsection{\texorpdfstring{DMA\_SCR\_EN}{DMA\_SCR\_EN}}
+{\footnotesize\ttfamily \label{uart__dma_8c_af188b96239525518b46ced2017c351bd} 
+\+\#define DMA\+\_\+\+SCR\+\_\+\+EN~(1U$<$$<$0)}
+
+\Hypertarget{uart__dma_8c_a2a864f8f550085a7539ae1b67907f5d9}\index{uart\_dma.c@{uart\_dma.c}!DMA\_SCR\_MINC@{DMA\_SCR\_MINC}}
+\index{DMA\_SCR\_MINC@{DMA\_SCR\_MINC}!uart\_dma.c@{uart\_dma.c}}
+\doxysubsubsection{\texorpdfstring{DMA\_SCR\_MINC}{DMA\_SCR\_MINC}}
+{\footnotesize\ttfamily \label{uart__dma_8c_a2a864f8f550085a7539ae1b67907f5d9} 
+\+\#define DMA\+\_\+\+SCR\+\_\+\+MINC~(1U$<$$<$10)}
+
+\Hypertarget{uart__dma_8c_ab9ef247b23ed9bd971041289dabbc305}\index{uart\_dma.c@{uart\_dma.c}!DMA\_SCR\_TCIE@{DMA\_SCR\_TCIE}}
+\index{DMA\_SCR\_TCIE@{DMA\_SCR\_TCIE}!uart\_dma.c@{uart\_dma.c}}
+\doxysubsubsection{\texorpdfstring{DMA\_SCR\_TCIE}{DMA\_SCR\_TCIE}}
+{\footnotesize\ttfamily \label{uart__dma_8c_ab9ef247b23ed9bd971041289dabbc305} 
+\+\#define DMA\+\_\+\+SCR\+\_\+\+TCIE~(1U$<$$<$4)}
+
+\Hypertarget{uart__dma_8c_a4fa1263231bb75f3fdee49f04b1441bc}\index{uart\_dma.c@{uart\_dma.c}!GPIOAEN@{GPIOAEN}}
+\index{GPIOAEN@{GPIOAEN}!uart\_dma.c@{uart\_dma.c}}
+\doxysubsubsection{\texorpdfstring{GPIOAEN}{GPIOAEN}}
+{\footnotesize\ttfamily \label{uart__dma_8c_a4fa1263231bb75f3fdee49f04b1441bc} 
+\+\#define GPIOAEN~(1U$<$$<$0)}
+
+\Hypertarget{uart__dma_8c_a1c563d6e5cecf1a36d1f1dd9826ac170}\index{uart\_dma.c@{uart\_dma.c}!HIFCR\_CDMEIF5@{HIFCR\_CDMEIF5}}
+\index{HIFCR\_CDMEIF5@{HIFCR\_CDMEIF5}!uart\_dma.c@{uart\_dma.c}}
+\doxysubsubsection{\texorpdfstring{HIFCR\_CDMEIF5}{HIFCR\_CDMEIF5}}
+{\footnotesize\ttfamily \label{uart__dma_8c_a1c563d6e5cecf1a36d1f1dd9826ac170} 
+\+\#define HIFCR\+\_\+\+CDMEIF5~(1U$<$$<$8)}
+
+\Hypertarget{uart__dma_8c_a3a371efc28d0c31ba8679b4b96db46bd}\index{uart\_dma.c@{uart\_dma.c}!HIFCR\_CDMEIF6@{HIFCR\_CDMEIF6}}
+\index{HIFCR\_CDMEIF6@{HIFCR\_CDMEIF6}!uart\_dma.c@{uart\_dma.c}}
+\doxysubsubsection{\texorpdfstring{HIFCR\_CDMEIF6}{HIFCR\_CDMEIF6}}
+{\footnotesize\ttfamily \label{uart__dma_8c_a3a371efc28d0c31ba8679b4b96db46bd} 
+\+\#define HIFCR\+\_\+\+CDMEIF6~(1U$<$$<$18)}
+
+\Hypertarget{uart__dma_8c_a90dbbdfb664c5dfacf584e219e318788}\index{uart\_dma.c@{uart\_dma.c}!HIFCR\_CTCIF5@{HIFCR\_CTCIF5}}
+\index{HIFCR\_CTCIF5@{HIFCR\_CTCIF5}!uart\_dma.c@{uart\_dma.c}}
+\doxysubsubsection{\texorpdfstring{HIFCR\_CTCIF5}{HIFCR\_CTCIF5}}
+{\footnotesize\ttfamily \label{uart__dma_8c_a90dbbdfb664c5dfacf584e219e318788} 
+\+\#define HIFCR\+\_\+\+CTCIF5~(1U$<$$<$11)}
+
+\Hypertarget{uart__dma_8c_ac336239faa5fa5e065c52450520518c5}\index{uart\_dma.c@{uart\_dma.c}!HIFCR\_CTCIF6@{HIFCR\_CTCIF6}}
+\index{HIFCR\_CTCIF6@{HIFCR\_CTCIF6}!uart\_dma.c@{uart\_dma.c}}
+\doxysubsubsection{\texorpdfstring{HIFCR\_CTCIF6}{HIFCR\_CTCIF6}}
+{\footnotesize\ttfamily \label{uart__dma_8c_ac336239faa5fa5e065c52450520518c5} 
+\+\#define HIFCR\+\_\+\+CTCIF6~(1U$<$$<$21)}
+
+\Hypertarget{uart__dma_8c_add133858c4b472e7895af7b3c05d18e5}\index{uart\_dma.c@{uart\_dma.c}!HIFCR\_CTEIF5@{HIFCR\_CTEIF5}}
+\index{HIFCR\_CTEIF5@{HIFCR\_CTEIF5}!uart\_dma.c@{uart\_dma.c}}
+\doxysubsubsection{\texorpdfstring{HIFCR\_CTEIF5}{HIFCR\_CTEIF5}}
+{\footnotesize\ttfamily \label{uart__dma_8c_add133858c4b472e7895af7b3c05d18e5} 
+\+\#define HIFCR\+\_\+\+CTEIF5~(1U$<$$<$9)}
+
+\Hypertarget{uart__dma_8c_a407420f261a963679cdfeaa8d6e92f28}\index{uart\_dma.c@{uart\_dma.c}!HIFCR\_CTEIF6@{HIFCR\_CTEIF6}}
+\index{HIFCR\_CTEIF6@{HIFCR\_CTEIF6}!uart\_dma.c@{uart\_dma.c}}
+\doxysubsubsection{\texorpdfstring{HIFCR\_CTEIF6}{HIFCR\_CTEIF6}}
+{\footnotesize\ttfamily \label{uart__dma_8c_a407420f261a963679cdfeaa8d6e92f28} 
+\+\#define HIFCR\+\_\+\+CTEIF6~(1U$<$$<$19)}
+
+\Hypertarget{uart__dma_8c_a8763e225123f74777a760b2755dc649f}\index{uart\_dma.c@{uart\_dma.c}!HIFSR\_TCIF5@{HIFSR\_TCIF5}}
+\index{HIFSR\_TCIF5@{HIFSR\_TCIF5}!uart\_dma.c@{uart\_dma.c}}
+\doxysubsubsection{\texorpdfstring{HIFSR\_TCIF5}{HIFSR\_TCIF5}}
+{\footnotesize\ttfamily \label{uart__dma_8c_a8763e225123f74777a760b2755dc649f} 
+\+\#define HIFSR\+\_\+\+TCIF5~(1U$<$$<$11)}
+
+\Hypertarget{uart__dma_8c_a0e0a777248b3b9953171aaff6442488b}\index{uart\_dma.c@{uart\_dma.c}!HIFSR\_TCIF6@{HIFSR\_TCIF6}}
+\index{HIFSR\_TCIF6@{HIFSR\_TCIF6}!uart\_dma.c@{uart\_dma.c}}
+\doxysubsubsection{\texorpdfstring{HIFSR\_TCIF6}{HIFSR\_TCIF6}}
+{\footnotesize\ttfamily \label{uart__dma_8c_a0e0a777248b3b9953171aaff6442488b} 
+\+\#define HIFSR\+\_\+\+TCIF6~(1U$<$$<$21)}
+
+\Hypertarget{uart__dma_8c_a176af068481f1ab6cc4fb651649c6101}\index{uart\_dma.c@{uart\_dma.c}!SR\_TC@{SR\_TC}}
+\index{SR\_TC@{SR\_TC}!uart\_dma.c@{uart\_dma.c}}
+\doxysubsubsection{\texorpdfstring{SR\_TC}{SR\_TC}}
+{\footnotesize\ttfamily \label{uart__dma_8c_a176af068481f1ab6cc4fb651649c6101} 
+\+\#define SR\+\_\+\+TC~(1U$<$$<$6)}
+
+\Hypertarget{uart__dma_8c_ace06715211f680ea5e9f6b448fbbf3b9}\index{uart\_dma.c@{uart\_dma.c}!UART2\_PCLK\_HZ@{UART2\_PCLK\_HZ}}
+\index{UART2\_PCLK\_HZ@{UART2\_PCLK\_HZ}!uart\_dma.c@{uart\_dma.c}}
+\doxysubsubsection{\texorpdfstring{UART2\_PCLK\_HZ}{UART2\_PCLK\_HZ}}
+{\footnotesize\ttfamily \label{uart__dma_8c_ace06715211f680ea5e9f6b448fbbf3b9} 
+\+\#define UART2\+\_\+\+PCLK\+\_\+\+HZ~42000000U  /\+\texorpdfstring{$\ast$}{*} TODO:\+ derive from clock config \texorpdfstring{$\ast$}{*}/\+}
+
+\Hypertarget{uart__dma_8c_a2cbd34d04f5b47ae4215e08c7dd676cd}\index{uart\_dma.c@{uart\_dma.c}!UART2EN@{UART2EN}}
+\index{UART2EN@{UART2EN}!uart\_dma.c@{uart\_dma.c}}
+\doxysubsubsection{\texorpdfstring{UART2EN}{UART2EN}}
+{\footnotesize\ttfamily \label{uart__dma_8c_a2cbd34d04f5b47ae4215e08c7dd676cd} 
+\+\#define UART2\+EN~(1U$<$$<$17)}
+
+\Hypertarget{uart__dma_8c_a2c7ed0283bd6f2f9d791860d6254ef4f}\index{uart\_dma.c@{uart\_dma.c}!UART\_BAUDRATE@{UART\_BAUDRATE}}
+\index{UART\_BAUDRATE@{UART\_BAUDRATE}!uart\_dma.c@{uart\_dma.c}}
+\doxysubsubsection{\texorpdfstring{UART\_BAUDRATE}{UART\_BAUDRATE}}
+{\footnotesize\ttfamily \label{uart__dma_8c_a2c7ed0283bd6f2f9d791860d6254ef4f} 
+\+\#define UART\+\_\+\+BAUDRATE~115200U}
+
+
+
+\label{doc-func-members}
+\Hypertarget{uart__dma_8c_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{uart__dma_8c_ac201b60d58b0eba2ce0b55710eb3c4d0}\index{uart\_dma.c@{uart\_dma.c}!DMA1\_Stream5\_IRQHandler@{DMA1\_Stream5\_IRQHandler}}
+\index{DMA1\_Stream5\_IRQHandler@{DMA1\_Stream5\_IRQHandler}!uart\_dma.c@{uart\_dma.c}}
+\doxysubsubsection{\texorpdfstring{DMA1\_Stream5\_IRQHandler()}{DMA1\_Stream5\_IRQHandler()}}
+{\footnotesize\ttfamily \label{uart__dma_8c_ac201b60d58b0eba2ce0b55710eb3c4d0} 
+void DMA1\+\_\+\+Stream5\+\_\+\+IRQHandler (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+DMA1 Stream5 interrupt handler (USART2\+\_\+\+RX). 
+
+Sets RX complete flag when RX buffer has been filled once (TC event) and clears DMA TC flag. \Hypertarget{uart__dma_8c_aa28fd448462a6347589129f63bb0a388}\index{uart\_dma.c@{uart\_dma.c}!DMA1\_Stream6\_IRQHandler@{DMA1\_Stream6\_IRQHandler}}
+\index{DMA1\_Stream6\_IRQHandler@{DMA1\_Stream6\_IRQHandler}!uart\_dma.c@{uart\_dma.c}}
+\doxysubsubsection{\texorpdfstring{DMA1\_Stream6\_IRQHandler()}{DMA1\_Stream6\_IRQHandler()}}
+{\footnotesize\ttfamily \label{uart__dma_8c_aa28fd448462a6347589129f63bb0a388} 
+void DMA1\+\_\+\+Stream6\+\_\+\+IRQHandler (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+DMA1 Stream6 interrupt handler (USART2\+\_\+\+TX). 
+
+Sets TX complete flag and clears DMA TC flag. \Hypertarget{uart__dma_8c_af98791fc43319e7c281b3e243d5ec9c4}\index{uart\_dma.c@{uart\_dma.c}!UART\_Compute\_Baudrate@{UART\_Compute\_Baudrate}}
+\index{UART\_Compute\_Baudrate@{UART\_Compute\_Baudrate}!uart\_dma.c@{uart\_dma.c}}
+\doxysubsubsection{\texorpdfstring{UART\_Compute\_Baudrate()}{UART\_Compute\_Baudrate()}}
+{\footnotesize\ttfamily \label{uart__dma_8c_af98791fc43319e7c281b3e243d5ec9c4} 
+uint16\+\_\+t UART\+\_\+\+Compute\+\_\+\+Baudrate (\begin{DoxyParamCaption}\item[{uint32\+\_\+t}]{periph\+\_\+clk}{, }\item[{uint32\+\_\+t}]{baudrate}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{uart__dma_8c_a94c20dffb17fd4030e5a26a82da93305}\index{uart\_dma.c@{uart\_dma.c}!UART\_DMA\_ClearRxComplete@{UART\_DMA\_ClearRxComplete}}
+\index{UART\_DMA\_ClearRxComplete@{UART\_DMA\_ClearRxComplete}!uart\_dma.c@{uart\_dma.c}}
+\doxysubsubsection{\texorpdfstring{UART\_DMA\_ClearRxComplete()}{UART\_DMA\_ClearRxComplete()}}
+{\footnotesize\ttfamily \label{uart__dma_8c_a94c20dffb17fd4030e5a26a82da93305} 
+void UART\+\_\+\+DMA\+\_\+\+Clear\+Rx\+Complete (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Clear RX complete flag after processing received data. 
+
+\Hypertarget{uart__dma_8c_adb110b056323ded0cee7e657df7079f3}\index{uart\_dma.c@{uart\_dma.c}!UART\_DMA\_ClearTxComplete@{UART\_DMA\_ClearTxComplete}}
+\index{UART\_DMA\_ClearTxComplete@{UART\_DMA\_ClearTxComplete}!uart\_dma.c@{uart\_dma.c}}
+\doxysubsubsection{\texorpdfstring{UART\_DMA\_ClearTxComplete()}{UART\_DMA\_ClearTxComplete()}}
+{\footnotesize\ttfamily \label{uart__dma_8c_adb110b056323ded0cee7e657df7079f3} 
+void UART\+\_\+\+DMA\+\_\+\+Clear\+Tx\+Complete (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Clear TX complete flag (mark TX as busy) before starting a new transfer. 
+
+\Hypertarget{uart__dma_8c_ab41b4720a576302b2e2842007f4416ce}\index{uart\_dma.c@{uart\_dma.c}!UART\_DMA\_GetRxBuffer@{UART\_DMA\_GetRxBuffer}}
+\index{UART\_DMA\_GetRxBuffer@{UART\_DMA\_GetRxBuffer}!uart\_dma.c@{uart\_dma.c}}
+\doxysubsubsection{\texorpdfstring{UART\_DMA\_GetRxBuffer()}{UART\_DMA\_GetRxBuffer()}}
+{\footnotesize\ttfamily \label{uart__dma_8c_ab41b4720a576302b2e2842007f4416ce} 
+const uint8\+\_\+t \texorpdfstring{$\ast$}{*} UART\+\_\+\+DMA\+\_\+\+Get\+Rx\+Buffer (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Get pointer to UART RX buffer (read-\/only). 
+
+\begin{DoxyReturn}{Returns}
+Pointer to internal RX buffer of size COMM\+\_\+\+RX\+\_\+\+BUFFER\+\_\+\+SIZE. 
+\end{DoxyReturn}
+\Hypertarget{uart__dma_8c_a2555c1963dd8a5e545bab5e450fc9c5b}\index{uart\_dma.c@{uart\_dma.c}!UART\_DMA\_Init@{UART\_DMA\_Init}}
+\index{UART\_DMA\_Init@{UART\_DMA\_Init}!uart\_dma.c@{uart\_dma.c}}
+\doxysubsubsection{\texorpdfstring{UART\_DMA\_Init()}{UART\_DMA\_Init()}}
+{\footnotesize\ttfamily \label{uart__dma_8c_a2555c1963dd8a5e545bab5e450fc9c5b} 
+void UART\+\_\+\+DMA\+\_\+\+Init (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Initialize UART2 and DMA clocks, GPIO pins and basic UART settings. 
+
+\Hypertarget{uart__dma_8c_abe605b059b24580ad1bdf478048cb3f0}\index{uart\_dma.c@{uart\_dma.c}!UART\_DMA\_IsRxComplete@{UART\_DMA\_IsRxComplete}}
+\index{UART\_DMA\_IsRxComplete@{UART\_DMA\_IsRxComplete}!uart\_dma.c@{uart\_dma.c}}
+\doxysubsubsection{\texorpdfstring{UART\_DMA\_IsRxComplete()}{UART\_DMA\_IsRxComplete()}}
+{\footnotesize\ttfamily \label{uart__dma_8c_abe605b059b24580ad1bdf478048cb3f0} 
+uint8\+\_\+t UART\+\_\+\+DMA\+\_\+\+Is\+Rx\+Complete (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Check if a new RX buffer has been received (buffer full event). 
+
+\begin{DoxyReturn}{Returns}
+1 if RX complete flag is set, 0 otherwise. 
+\end{DoxyReturn}
+\Hypertarget{uart__dma_8c_a19cf6fdce4cf7d2ed34fcf5c55fd96db}\index{uart\_dma.c@{uart\_dma.c}!UART\_DMA\_IsTxComplete@{UART\_DMA\_IsTxComplete}}
+\index{UART\_DMA\_IsTxComplete@{UART\_DMA\_IsTxComplete}!uart\_dma.c@{uart\_dma.c}}
+\doxysubsubsection{\texorpdfstring{UART\_DMA\_IsTxComplete()}{UART\_DMA\_IsTxComplete()}}
+{\footnotesize\ttfamily \label{uart__dma_8c_a19cf6fdce4cf7d2ed34fcf5c55fd96db} 
+uint8\+\_\+t UART\+\_\+\+DMA\+\_\+\+Is\+Tx\+Complete (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Check if TX DMA transfer is complete and UART is ready for next TX. 
+
+\begin{DoxyReturn}{Returns}
+1 if TX complete flag is set, 0 otherwise. 
+\end{DoxyReturn}
+\Hypertarget{uart__dma_8c_a8f8693b4ef7bac31a2ddb053c8477e6f}\index{uart\_dma.c@{uart\_dma.c}!UART\_DMA\_RX\_Config@{UART\_DMA\_RX\_Config}}
+\index{UART\_DMA\_RX\_Config@{UART\_DMA\_RX\_Config}!uart\_dma.c@{uart\_dma.c}}
+\doxysubsubsection{\texorpdfstring{UART\_DMA\_RX\_Config()}{UART\_DMA\_RX\_Config()}}
+{\footnotesize\ttfamily \label{uart__dma_8c_a8f8693b4ef7bac31a2ddb053c8477e6f} 
+void UART\+\_\+\+DMA\+\_\+\+RX\+\_\+\+Config (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Configure UART RX DMA stream. 
+
+RX is configured in circular mode. When the RX buffer is completely filled, DMA transfer-\/complete interrupt sets an internal RX complete flag. \Hypertarget{uart__dma_8c_ac2706390ebadc1ac0e4160a02fa20aab}\index{uart\_dma.c@{uart\_dma.c}!UART\_DMA\_TX\_Config@{UART\_DMA\_TX\_Config}}
+\index{UART\_DMA\_TX\_Config@{UART\_DMA\_TX\_Config}!uart\_dma.c@{uart\_dma.c}}
+\doxysubsubsection{\texorpdfstring{UART\_DMA\_TX\_Config()}{UART\_DMA\_TX\_Config()}}
+{\footnotesize\ttfamily \label{uart__dma_8c_ac2706390ebadc1ac0e4160a02fa20aab} 
+void UART\+\_\+\+DMA\+\_\+\+TX\+\_\+\+Config (\begin{DoxyParamCaption}\item[{uint32\+\_\+t}]{msg\+\_\+to\+\_\+snd}{, }\item[{uint32\+\_\+t}]{msg\+\_\+len}{}\end{DoxyParamCaption})}
+
+
+
+Configure and start UART TX DMA transfer. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em msg\+\_\+to\+\_\+snd} & Pointer to memory buffer to transmit. \\
+\hline
+{\em msg\+\_\+len} & Number of bytes to transmit. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{uart__dma_8c_ac4461ad80c3e05394da2fa2f4b49dc06}\index{uart\_dma.c@{uart\_dma.c}!UART\_Set\_Baudrate@{UART\_Set\_Baudrate}}
+\index{UART\_Set\_Baudrate@{UART\_Set\_Baudrate}!uart\_dma.c@{uart\_dma.c}}
+\doxysubsubsection{\texorpdfstring{UART\_Set\_Baudrate()}{UART\_Set\_Baudrate()}}
+{\footnotesize\ttfamily \label{uart__dma_8c_ac4461ad80c3e05394da2fa2f4b49dc06} 
+void UART\+\_\+\+Set\+\_\+\+Baudrate (\begin{DoxyParamCaption}\item[{uint32\+\_\+t}]{periph\+\_\+clk}{, }\item[{uint32\+\_\+t}]{baudrate}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+\label{doc-var-members}
+\Hypertarget{uart__dma_8c_doc-var-members}
+\doxysubsection{Variable Documentation}
+\Hypertarget{uart__dma_8c_a7f3feab9b1d16eb50a61bae608bbdb17}\index{uart\_dma.c@{uart\_dma.c}!s\_rx\_buffer@{s\_rx\_buffer}}
+\index{s\_rx\_buffer@{s\_rx\_buffer}!uart\_dma.c@{uart\_dma.c}}
+\doxysubsubsection{\texorpdfstring{s\_rx\_buffer}{s\_rx\_buffer}}
+{\footnotesize\ttfamily \label{uart__dma_8c_a7f3feab9b1d16eb50a61bae608bbdb17} 
+uint8\+\_\+t s\+\_\+rx\+\_\+buffer\+[\doxymbox{\hyperlink{config_8h_a10f18e06ea02d3d4fe50598d59911346}{COMM\+\_\+\+RX\+\_\+\+BUFFER\+\_\+\+SIZE}}]\+\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Internal RX buffer filled by DMA (circular). 
+
+\Hypertarget{uart__dma_8c_a013413b07b2a3219e33041c19df74ca6}\index{uart\_dma.c@{uart\_dma.c}!s\_rx\_cmplt@{s\_rx\_cmplt}}
+\index{s\_rx\_cmplt@{s\_rx\_cmplt}!uart\_dma.c@{uart\_dma.c}}
+\doxysubsubsection{\texorpdfstring{s\_rx\_cmplt}{s\_rx\_cmplt}}
+{\footnotesize\ttfamily \label{uart__dma_8c_a013413b07b2a3219e33041c19df74ca6} 
+volatile uint8\+\_\+t s\+\_\+rx\+\_\+cmplt = 0\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+RX complete flag set by DMA1\+\_\+\+Stream5 IRQ. 
+
+\Hypertarget{uart__dma_8c_af52f0bf9f1b36c6aa485582a66bcee5f}\index{uart\_dma.c@{uart\_dma.c}!s\_tx\_cmplt@{s\_tx\_cmplt}}
+\index{s\_tx\_cmplt@{s\_tx\_cmplt}!uart\_dma.c@{uart\_dma.c}}
+\doxysubsubsection{\texorpdfstring{s\_tx\_cmplt}{s\_tx\_cmplt}}
+{\footnotesize\ttfamily \label{uart__dma_8c_af52f0bf9f1b36c6aa485582a66bcee5f} 
+volatile uint8\+\_\+t s\+\_\+tx\+\_\+cmplt = 1\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+TX complete flag set by DMA1\+\_\+\+Stream6 IRQ. 
+

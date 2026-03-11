@@ -1,0 +1,170 @@
+\doxysection{Application/\+diagnostics.h File Reference}
+\hypertarget{diagnostics_8h}{}\label{diagnostics_8h}\index{Application/diagnostics.h@{Application/diagnostics.h}}
+
+
+System-\/wide diagnostics structure and API.  
+
+
+{\ttfamily \+\#include $<$stdint.\+h$>$}\newline
+{\ttfamily \+\#include "{}config.\+h"{}}\newline
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+struct \doxymbox{\hyperlink{struct_diagnostics__t}{Diagnostics\+\_\+t}}
+\begin{DoxyCompactList}\small\item\em System diagnostics structure reported via telemetry. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Enumerations}
+\begin{DoxyCompactItemize}
+\item 
+enum \doxymbox{\hyperlink{diagnostics_8h_ab572fdaee730b2684fc0b2eab132641c}{Diag\+Reset\+Reason\+\_\+t}} \{ \newline
+\doxymbox{\hyperlink{diagnostics_8h_ab572fdaee730b2684fc0b2eab132641caf26ec4f571166296f428c4d2b5991dcd}{DIAG\+\_\+\+RESET\+\_\+\+UNKNOWN}} = 0x00
+, \doxymbox{\hyperlink{diagnostics_8h_ab572fdaee730b2684fc0b2eab132641cab14cb9c487be4e2b7cd7638c440ab7c8}{DIAG\+\_\+\+RESET\+\_\+\+POWER\+\_\+\+ON}} = 0x01
+, \doxymbox{\hyperlink{diagnostics_8h_ab572fdaee730b2684fc0b2eab132641ca85dcfdf7878e7f23adcc17b81cdc27c6}{DIAG\+\_\+\+RESET\+\_\+\+PIN}} = 0x02
+, \doxymbox{\hyperlink{diagnostics_8h_ab572fdaee730b2684fc0b2eab132641ca72501cfab5650c195a00d004d4ba0dc9}{DIAG\+\_\+\+RESET\+\_\+\+SOFTWARE}} = 0x04
+, \newline
+\doxymbox{\hyperlink{diagnostics_8h_ab572fdaee730b2684fc0b2eab132641ca5c5384c4282e38f96faa22711cc027e0}{DIAG\+\_\+\+RESET\+\_\+\+IWDG}} = 0x08
+, \doxymbox{\hyperlink{diagnostics_8h_ab572fdaee730b2684fc0b2eab132641ca8ef1ace4b382bef1bc7f044a50afe0b0}{DIAG\+\_\+\+RESET\+\_\+\+WWDG}} = 0x10
+, \doxymbox{\hyperlink{diagnostics_8h_ab572fdaee730b2684fc0b2eab132641cabdd3de8af193b3153e9ba589d9b7fa49}{DIAG\+\_\+\+RESET\+\_\+\+BROWN\+\_\+\+OUT}} = 0x20
+ \}
+\begin{DoxyCompactList}\small\item\em Reset reason bitmask. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{diagnostics_8h_ae8282928ff334a91f9ab2b7e9fc6cc86}{Diagnostics\+\_\+\+Init}} (void)
+\begin{DoxyCompactList}\small\item\em Initialize diagnostics fields and detect reset reason flags. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{diagnostics_8h_aef71840d2a71b5bc0a6de18ced5f87b0}{Diagnostics\+\_\+\+Update\+Uptime}} (uint32\+\_\+t tick)
+\begin{DoxyCompactList}\small\item\em Update uptime using millisecond tick counter. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{struct_diagnostics__t}{Diagnostics\+\_\+t}} \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{diagnostics_8h_a9dacb1fc50883ad2b44d1902a05b78b5}{Diagnostics\+\_\+\+Get}} (void)
+\begin{DoxyCompactList}\small\item\em Get pointer to global diagnostics instance. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{diagnostics_8h_a6028c957b93f17d791d267a4bc2cb3ce}{Diagnostics\+\_\+\+Clear\+Reset\+Reason}} (void)
+\begin{DoxyCompactList}\small\item\em Clear reset reason field after reporting. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+System-\/wide diagnostics structure and API. 
+
+Holds health/\+performance counters used for telemetry and debugging:\+
+\begin{DoxyItemize}
+\item Reset reason bitmask
+\item Uptime
+\item Sensor validity and min/\+max
+\item Loop performance stats (time/\+avg/\+min/\+max/\+count)
+\item CPU load (scaled percent)
+\item Optional per-\/task time stats and counters
+\end{DoxyItemize}
+
+CPU load scaling (0..10000):\+
+\begin{DoxyItemize}
+\item cpu\+\_\+load\+\_\+percent:\+ App Load (tasks only) scaled by 10000.
+\item cpu\+\_\+activity\+\_\+percent:\+ Activity (everything except measured idle windows) scaled by 10000. 0 =\texorpdfstring{$>$}{>} 0.\+00\% 10000 =\texorpdfstring{$>$}{>} 100.\+00\%
+\end{DoxyItemize}
+
+\begin{DoxyAuthor}{Author}
+M. Sirac 
+\end{DoxyAuthor}
+\begin{DoxyDate}{Date}
+11 Feb 2026 
+\end{DoxyDate}
+
+
+\label{doc-enum-members}
+\Hypertarget{diagnostics_8h_doc-enum-members}
+\doxysubsection{Enumeration Type Documentation}
+\Hypertarget{diagnostics_8h_ab572fdaee730b2684fc0b2eab132641c}\index{diagnostics.h@{diagnostics.h}!DiagResetReason\_t@{DiagResetReason\_t}}
+\index{DiagResetReason\_t@{DiagResetReason\_t}!diagnostics.h@{diagnostics.h}}
+\doxysubsubsection{\texorpdfstring{DiagResetReason\_t}{DiagResetReason\_t}}
+{\footnotesize\ttfamily \label{diagnostics_8h_ab572fdaee730b2684fc0b2eab132641c} 
+enum \doxymbox{\hyperlink{diagnostics_8h_ab572fdaee730b2684fc0b2eab132641c}{Diag\+Reset\+Reason\+\_\+t}}}
+
+
+
+Reset reason bitmask. 
+
+\begin{DoxyEnumFields}[2]{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DIAG\_RESET\_UNKNOWN@{DIAG\_RESET\_UNKNOWN}!diagnostics.h@{diagnostics.h}}
+\index{diagnostics.h@{diagnostics.h}!DIAG\_RESET\_UNKNOWN@{DIAG\_RESET\_UNKNOWN}}
+}\Hypertarget{diagnostics_8h_ab572fdaee730b2684fc0b2eab132641caf26ec4f571166296f428c4d2b5991dcd}\label{diagnostics_8h_ab572fdaee730b2684fc0b2eab132641caf26ec4f571166296f428c4d2b5991dcd} 
+DIAG\+\_\+\+RESET\+\_\+\+UNKNOWN&Reset cause is unknown /\+ not set. \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DIAG\_RESET\_POWER\_ON@{DIAG\_RESET\_POWER\_ON}!diagnostics.h@{diagnostics.h}}
+\index{diagnostics.h@{diagnostics.h}!DIAG\_RESET\_POWER\_ON@{DIAG\_RESET\_POWER\_ON}}
+}\Hypertarget{diagnostics_8h_ab572fdaee730b2684fc0b2eab132641cab14cb9c487be4e2b7cd7638c440ab7c8}\label{diagnostics_8h_ab572fdaee730b2684fc0b2eab132641cab14cb9c487be4e2b7cd7638c440ab7c8} 
+DIAG\+\_\+\+RESET\+\_\+\+POWER\+\_\+\+ON&Power-\/on reset (POR). \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DIAG\_RESET\_PIN@{DIAG\_RESET\_PIN}!diagnostics.h@{diagnostics.h}}
+\index{diagnostics.h@{diagnostics.h}!DIAG\_RESET\_PIN@{DIAG\_RESET\_PIN}}
+}\Hypertarget{diagnostics_8h_ab572fdaee730b2684fc0b2eab132641ca85dcfdf7878e7f23adcc17b81cdc27c6}\label{diagnostics_8h_ab572fdaee730b2684fc0b2eab132641ca85dcfdf7878e7f23adcc17b81cdc27c6} 
+DIAG\+\_\+\+RESET\+\_\+\+PIN&External pin reset (NRST). \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DIAG\_RESET\_SOFTWARE@{DIAG\_RESET\_SOFTWARE}!diagnostics.h@{diagnostics.h}}
+\index{diagnostics.h@{diagnostics.h}!DIAG\_RESET\_SOFTWARE@{DIAG\_RESET\_SOFTWARE}}
+}\Hypertarget{diagnostics_8h_ab572fdaee730b2684fc0b2eab132641ca72501cfab5650c195a00d004d4ba0dc9}\label{diagnostics_8h_ab572fdaee730b2684fc0b2eab132641ca72501cfab5650c195a00d004d4ba0dc9} 
+DIAG\+\_\+\+RESET\+\_\+\+SOFTWARE&Software reset request. \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DIAG\_RESET\_IWDG@{DIAG\_RESET\_IWDG}!diagnostics.h@{diagnostics.h}}
+\index{diagnostics.h@{diagnostics.h}!DIAG\_RESET\_IWDG@{DIAG\_RESET\_IWDG}}
+}\Hypertarget{diagnostics_8h_ab572fdaee730b2684fc0b2eab132641ca5c5384c4282e38f96faa22711cc027e0}\label{diagnostics_8h_ab572fdaee730b2684fc0b2eab132641ca5c5384c4282e38f96faa22711cc027e0} 
+DIAG\+\_\+\+RESET\+\_\+\+IWDG&Independent watchdog reset. \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DIAG\_RESET\_WWDG@{DIAG\_RESET\_WWDG}!diagnostics.h@{diagnostics.h}}
+\index{diagnostics.h@{diagnostics.h}!DIAG\_RESET\_WWDG@{DIAG\_RESET\_WWDG}}
+}\Hypertarget{diagnostics_8h_ab572fdaee730b2684fc0b2eab132641ca8ef1ace4b382bef1bc7f044a50afe0b0}\label{diagnostics_8h_ab572fdaee730b2684fc0b2eab132641ca8ef1ace4b382bef1bc7f044a50afe0b0} 
+DIAG\+\_\+\+RESET\+\_\+\+WWDG&Window watchdog reset. \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DIAG\_RESET\_BROWN\_OUT@{DIAG\_RESET\_BROWN\_OUT}!diagnostics.h@{diagnostics.h}}
+\index{diagnostics.h@{diagnostics.h}!DIAG\_RESET\_BROWN\_OUT@{DIAG\_RESET\_BROWN\_OUT}}
+}\Hypertarget{diagnostics_8h_ab572fdaee730b2684fc0b2eab132641cabdd3de8af193b3153e9ba589d9b7fa49}\label{diagnostics_8h_ab572fdaee730b2684fc0b2eab132641cabdd3de8af193b3153e9ba589d9b7fa49} 
+DIAG\+\_\+\+RESET\+\_\+\+BROWN\+\_\+\+OUT&Brown-\/out reset (BOR). \\
+\hline
+
+\end{DoxyEnumFields}
+
+
+\label{doc-func-members}
+\Hypertarget{diagnostics_8h_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{diagnostics_8h_a6028c957b93f17d791d267a4bc2cb3ce}\index{diagnostics.h@{diagnostics.h}!Diagnostics\_ClearResetReason@{Diagnostics\_ClearResetReason}}
+\index{Diagnostics\_ClearResetReason@{Diagnostics\_ClearResetReason}!diagnostics.h@{diagnostics.h}}
+\doxysubsubsection{\texorpdfstring{Diagnostics\_ClearResetReason()}{Diagnostics\_ClearResetReason()}}
+{\footnotesize\ttfamily \label{diagnostics_8h_a6028c957b93f17d791d267a4bc2cb3ce} 
+void Diagnostics\+\_\+\+Clear\+Reset\+Reason (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Clear reset reason field after reporting. 
+
+\Hypertarget{diagnostics_8h_a9dacb1fc50883ad2b44d1902a05b78b5}\index{diagnostics.h@{diagnostics.h}!Diagnostics\_Get@{Diagnostics\_Get}}
+\index{Diagnostics\_Get@{Diagnostics\_Get}!diagnostics.h@{diagnostics.h}}
+\doxysubsubsection{\texorpdfstring{Diagnostics\_Get()}{Diagnostics\_Get()}}
+{\footnotesize\ttfamily \label{diagnostics_8h_a9dacb1fc50883ad2b44d1902a05b78b5} 
+\doxymbox{\hyperlink{struct_diagnostics__t}{Diagnostics\+\_\+t}} \texorpdfstring{$\ast$}{*} Diagnostics\+\_\+\+Get (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Get pointer to global diagnostics instance. 
+
+\Hypertarget{diagnostics_8h_ae8282928ff334a91f9ab2b7e9fc6cc86}\index{diagnostics.h@{diagnostics.h}!Diagnostics\_Init@{Diagnostics\_Init}}
+\index{Diagnostics\_Init@{Diagnostics\_Init}!diagnostics.h@{diagnostics.h}}
+\doxysubsubsection{\texorpdfstring{Diagnostics\_Init()}{Diagnostics\_Init()}}
+{\footnotesize\ttfamily \label{diagnostics_8h_ae8282928ff334a91f9ab2b7e9fc6cc86} 
+void Diagnostics\+\_\+\+Init (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Initialize diagnostics fields and detect reset reason flags. 
+
+\Hypertarget{diagnostics_8h_aef71840d2a71b5bc0a6de18ced5f87b0}\index{diagnostics.h@{diagnostics.h}!Diagnostics\_UpdateUptime@{Diagnostics\_UpdateUptime}}
+\index{Diagnostics\_UpdateUptime@{Diagnostics\_UpdateUptime}!diagnostics.h@{diagnostics.h}}
+\doxysubsubsection{\texorpdfstring{Diagnostics\_UpdateUptime()}{Diagnostics\_UpdateUptime()}}
+{\footnotesize\ttfamily \label{diagnostics_8h_aef71840d2a71b5bc0a6de18ced5f87b0} 
+void Diagnostics\+\_\+\+Update\+Uptime (\begin{DoxyParamCaption}\item[{uint32\+\_\+t}]{tick}{}\end{DoxyParamCaption})}
+
+
+
+Update uptime using millisecond tick counter. 
+

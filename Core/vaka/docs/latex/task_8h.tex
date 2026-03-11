@@ -1,0 +1,182 @@
+\doxysection{Application/\+task.h File Reference}
+\hypertarget{task_8h}{}\label{task_8h}\index{Application/task.h@{Application/task.h}}
+
+
+Application task callbacks executed by the bare-\/metal scheduler.  
+
+
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{task_8h_a93a3e6f218d99503eb8a5385de23a6d1}{Task\+\_\+1\+Hz}} (void)
+\begin{DoxyCompactList}\small\item\em 1 Hz periodic task (system housekeeping). \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{task_8h_a63109c6db59bf0ede1d85adc3f9233fc}{Task\+\_\+5\+Hz}} (void)
+\begin{DoxyCompactList}\small\item\em 5 Hz periodic task (reserved for future diagnostics). \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{task_8h_ae1eeeb7993d25e00835726863e8afc10}{Task\+\_\+10\+Hz}} (void)
+\begin{DoxyCompactList}\small\item\em 10 Hz periodic task (temperature sensor update). \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{task_8h_a9fe11b6121df5454cb40d0e860e7a7e8}{Task\+\_\+20\+Hz}} (void)
+\begin{DoxyCompactList}\small\item\em 20 Hz periodic task (LED status control). \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{task_8h_a331cc7d0b84b299d1c882a1ccc6ab539}{Task\+\_\+50\+Hz}} (void)
+\begin{DoxyCompactList}\small\item\em 50 Hz periodic task (watchdog refresh and communication service). \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{task_8h_ac0671da7fabea1b360631e65a7a697c8}{Task\+\_\+100\+Hz}} (void)
+\begin{DoxyCompactList}\small\item\em 100 Hz periodic task (reserved). \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{task_8h_a2bab1d8ea435766ff1725226ce32efb4}{Task\+\_\+200\+Hz}} (void)
+\begin{DoxyCompactList}\small\item\em 200 Hz periodic task (acceleration acquisition). \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{task_8h_a5f282898abc0b58637d6eee056c12f4c}{Task\+\_\+\+Button\+Event}} (void)
+\begin{DoxyCompactList}\small\item\em Button event task. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{task_8h_a167827c112831637891b35d7ea91a649}{Task\+\_\+\+Async\+Handler}} (void)
+\begin{DoxyCompactList}\small\item\em Asynchronous communication handler. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Application task callbacks executed by the bare-\/metal scheduler. 
+
+This module contains all application-\/level tasks. The scheduler is only responsible for timing and triggering; actual system behavior is implemented here.
+
+Task frequencies:\+
+\begin{DoxyItemize}
+\item 1 Hz :\+ Reserved
+\item 5 Hz :\+ Reserved
+\item 10 Hz :\+ Temperature acquisition
+\item 20 Hz :\+ LED status management
+\item 50 Hz :\+ Watchdog refresh and communication service
+\item 100 Hz :\+ Reserved
+\item 200 Hz :\+ Acceleration acquisition
+\end{DoxyItemize}
+
+Event tasks:\+
+\begin{DoxyItemize}
+\item Button\+Event :\+ Clears alarm
+\item Async\+Handler :\+ Handles asynchronous communication requests
+\end{DoxyItemize}
+
+\begin{DoxyNote}{Note}
+None of the task functions should block or wait (no busy-\/wait loops, no long delays). Tasks must complete quickly to preserve real-\/time behavior. 
+\end{DoxyNote}
+\begin{DoxyAuthor}{Author}
+M. Sirac 
+\end{DoxyAuthor}
+\begin{DoxyDate}{Date}
+11 Feb 2026 
+\end{DoxyDate}
+
+
+\label{doc-func-members}
+\Hypertarget{task_8h_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{task_8h_ac0671da7fabea1b360631e65a7a697c8}\index{task.h@{task.h}!Task\_100Hz@{Task\_100Hz}}
+\index{Task\_100Hz@{Task\_100Hz}!task.h@{task.h}}
+\doxysubsubsection{\texorpdfstring{Task\_100Hz()}{Task\_100Hz()}}
+{\footnotesize\ttfamily \label{task_8h_ac0671da7fabea1b360631e65a7a697c8} 
+void Task\+\_\+100\+Hz (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+100 Hz periodic task (reserved). 
+
+100 Hz periodic task (reserved). \Hypertarget{task_8h_ae1eeeb7993d25e00835726863e8afc10}\index{task.h@{task.h}!Task\_10Hz@{Task\_10Hz}}
+\index{Task\_10Hz@{Task\_10Hz}!task.h@{task.h}}
+\doxysubsubsection{\texorpdfstring{Task\_10Hz()}{Task\_10Hz()}}
+{\footnotesize\ttfamily \label{task_8h_ae1eeeb7993d25e00835726863e8afc10} 
+void Task\+\_\+10\+Hz (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+10 Hz periodic task (temperature sensor update). 
+
+10 Hz periodic task (temperature sensor update).
+
+Updates temperature measurement from sensor and makes it available to diagnostics and telemetry modules. \Hypertarget{task_8h_a93a3e6f218d99503eb8a5385de23a6d1}\index{task.h@{task.h}!Task\_1Hz@{Task\_1Hz}}
+\index{Task\_1Hz@{Task\_1Hz}!task.h@{task.h}}
+\doxysubsubsection{\texorpdfstring{Task\_1Hz()}{Task\_1Hz()}}
+{\footnotesize\ttfamily \label{task_8h_a93a3e6f218d99503eb8a5385de23a6d1} 
+void Task\+\_\+1\+Hz (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+1 Hz periodic task (system housekeeping). 
+
+1 Hz periodic task (system housekeeping).
+
+Intended for low priority maintenance operations such as diagnostics, uptime reporting, or slow monitoring tasks. \Hypertarget{task_8h_a2bab1d8ea435766ff1725226ce32efb4}\index{task.h@{task.h}!Task\_200Hz@{Task\_200Hz}}
+\index{Task\_200Hz@{Task\_200Hz}!task.h@{task.h}}
+\doxysubsubsection{\texorpdfstring{Task\_200Hz()}{Task\_200Hz()}}
+{\footnotesize\ttfamily \label{task_8h_a2bab1d8ea435766ff1725226ce32efb4} 
+void Task\+\_\+200\+Hz (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+200 Hz periodic task (acceleration acquisition). 
+
+200 Hz periodic task (acceleration acquisition).
+
+Reads accelerometer data and updates filtered acceleration values. This is a time-\/critical task and must execute quickly. \Hypertarget{task_8h_a9fe11b6121df5454cb40d0e860e7a7e8}\index{task.h@{task.h}!Task\_20Hz@{Task\_20Hz}}
+\index{Task\_20Hz@{Task\_20Hz}!task.h@{task.h}}
+\doxysubsubsection{\texorpdfstring{Task\_20Hz()}{Task\_20Hz()}}
+{\footnotesize\ttfamily \label{task_8h_a9fe11b6121df5454cb40d0e860e7a7e8} 
+void Task\+\_\+20\+Hz (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+20 Hz periodic task (LED status control). 
+
+20 Hz periodic task (LED status control).
+
+Drives status LED patterns representing system state. \Hypertarget{task_8h_a331cc7d0b84b299d1c882a1ccc6ab539}\index{task.h@{task.h}!Task\_50Hz@{Task\_50Hz}}
+\index{Task\_50Hz@{Task\_50Hz}!task.h@{task.h}}
+\doxysubsubsection{\texorpdfstring{Task\_50Hz()}{Task\_50Hz()}}
+{\footnotesize\ttfamily \label{task_8h_a331cc7d0b84b299d1c882a1ccc6ab539} 
+void Task\+\_\+50\+Hz (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+50 Hz periodic task (watchdog refresh and communication service). 
+
+50 Hz periodic task (watchdog refresh and communication service).
+
+Responsibilities:\+
+\begin{DoxyItemize}
+\item Refresh independent watchdog to prevent system reset
+\item Service periodic communication tasks (telemetry, state updates) 
+\end{DoxyItemize}\Hypertarget{task_8h_a63109c6db59bf0ede1d85adc3f9233fc}\index{task.h@{task.h}!Task\_5Hz@{Task\_5Hz}}
+\index{Task\_5Hz@{Task\_5Hz}!task.h@{task.h}}
+\doxysubsubsection{\texorpdfstring{Task\_5Hz()}{Task\_5Hz()}}
+{\footnotesize\ttfamily \label{task_8h_a63109c6db59bf0ede1d85adc3f9233fc} 
+void Task\+\_\+5\+Hz (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+5 Hz periodic task (reserved for future diagnostics). 
+
+5 Hz periodic task (reserved for future diagnostics). \Hypertarget{task_8h_a167827c112831637891b35d7ea91a649}\index{task.h@{task.h}!Task\_AsyncHandler@{Task\_AsyncHandler}}
+\index{Task\_AsyncHandler@{Task\_AsyncHandler}!task.h@{task.h}}
+\doxysubsubsection{\texorpdfstring{Task\_AsyncHandler()}{Task\_AsyncHandler()}}
+{\footnotesize\ttfamily \label{task_8h_a167827c112831637891b35d7ea91a649} 
+void Task\+\_\+\+Async\+Handler (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Asynchronous communication handler. 
+
+Handles command-\/response style communication packets requested by the ground station interface.
+
+Asynchronous communication handler.
+
+Processes command packets received from the ground station interface and generates requested response packets. \Hypertarget{task_8h_a5f282898abc0b58637d6eee056c12f4c}\index{task.h@{task.h}!Task\_ButtonEvent@{Task\_ButtonEvent}}
+\index{Task\_ButtonEvent@{Task\_ButtonEvent}!task.h@{task.h}}
+\doxysubsubsection{\texorpdfstring{Task\_ButtonEvent()}{Task\_ButtonEvent()}}
+{\footnotesize\ttfamily \label{task_8h_a5f282898abc0b58637d6eee056c12f4c} 
+void Task\+\_\+\+Button\+Event (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Button event task. 
+
+Triggered when the user button interrupt occurs. Clears active alarm conditions.
+
+\begin{DoxyNote}{Note}
+Intended to be triggered via \doxylink{scheduler_8c_aa2ead1d777db86ca2ee32d48eab3d12a}{Scheduler\+\_\+\+Trigger\+Event()} from ISR.
+\end{DoxyNote}
+Button event task.
+
+Executed when the user button interrupt triggers an event. Clears alarm conditions. 

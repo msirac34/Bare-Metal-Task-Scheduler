@@ -1,0 +1,121 @@
+\doxysection{Drivers/\+iwdg.c File Reference}
+\hypertarget{iwdg_8c}{}\label{iwdg_8c}\index{Drivers/iwdg.c@{Drivers/iwdg.c}}
+
+
+Independent Watchdog (IWDG) driver implementation.  
+
+
+{\ttfamily \+\#include "{}iwdg.\+h"{}}\newline
+{\ttfamily \+\#include "{}stm32f4xx.\+h"{}}\newline
+\doxysubsubsection*{Macros}
+\begin{Indent}\textbf{ IWDG key values}\par
+\begin{DoxyCompactItemize}
+\item 
+\+\#define \doxymbox{\hyperlink{iwdg_8c_a493295d56bb62752982234755612386f}{IWDG\+\_\+\+KEY\+\_\+\+ENABLE}}~(0x0000\+CCCCU)
+\item 
+\+\#define \doxymbox{\hyperlink{iwdg_8c_a33abf7b7c76dfda6b6380448a1d28966}{IWDG\+\_\+\+KEY\+\_\+\+RELOAD}}~(0x0000\+AAAAU)
+\item 
+\+\#define \doxymbox{\hyperlink{iwdg_8c_a968e041e197c0737d69f90e60c265f58}{IWDG\+\_\+\+KEY\+\_\+\+WR\+\_\+\+ACCESS\+\_\+\+ENABLE}}~(0x00005555U)
+\end{DoxyCompactItemize}
+\end{Indent}
+\begin{Indent}\textbf{ IWDG configuration}\par
+\begin{DoxyCompactItemize}
+\item 
+\+\#define \doxymbox{\hyperlink{iwdg_8c_a52b0cec6505d03aed750068568a27c05}{IWDG\+\_\+\+PRESCALER\+\_\+\+DIV\+\_\+32}}~(0x00000003U)
+\item 
+\+\#define \doxymbox{\hyperlink{iwdg_8c_a66f83a092a913b93c1199c5effb3c8ad}{IWDG\+\_\+\+RELOAD\+\_\+\+VALUE}}~(100U)
+\end{DoxyCompactItemize}
+\end{Indent}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+static uint8\+\_\+t \doxymbox{\hyperlink{iwdg_8c_ae9bde8077adeab76aafcd05511566756}{IWDG\+\_\+\+Is\+Ready}} (void)
+\item 
+void \doxymbox{\hyperlink{iwdg_8c_a4e2d1e047c366547bc2694f793d76ee3}{IWDG\+\_\+\+Init}} (void)
+\begin{DoxyCompactList}\small\item\em Initialize IWDG and start watchdog. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{iwdg_8c_a60323d3145621241f7829741bb057a2e}{IWDG\+\_\+\+Refresh}} (void)
+\begin{DoxyCompactList}\small\item\em Refresh (kick) the watchdog counter. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Independent Watchdog (IWDG) driver implementation. 
+
+Configuration notes:\+ Timeout is approximately:\+ T ≈ (RLR + 1) \texorpdfstring{$\ast$}{*} Prescaler /\+ f\+\_\+\+LSI
+
+Example:\+ f\+\_\+\+LSI ≈ 32 k\+Hz, Prescaler=32 =\texorpdfstring{$>$}{>} tick ≈ 1 ms RLR=99 =\texorpdfstring{$>$}{>} \texorpdfstring{$\sim$}{\string~}100 ms
+
+\begin{DoxyAuthor}{Author}
+M. Sirac 
+\end{DoxyAuthor}
+\begin{DoxyDate}{Date}
+11 Feb 2026 
+\end{DoxyDate}
+
+
+\label{doc-define-members}
+\Hypertarget{iwdg_8c_doc-define-members}
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{iwdg_8c_a493295d56bb62752982234755612386f}\index{iwdg.c@{iwdg.c}!IWDG\_KEY\_ENABLE@{IWDG\_KEY\_ENABLE}}
+\index{IWDG\_KEY\_ENABLE@{IWDG\_KEY\_ENABLE}!iwdg.c@{iwdg.c}}
+\doxysubsubsection{\texorpdfstring{IWDG\_KEY\_ENABLE}{IWDG\_KEY\_ENABLE}}
+{\footnotesize\ttfamily \label{iwdg_8c_a493295d56bb62752982234755612386f} 
+\+\#define IWDG\+\_\+\+KEY\+\_\+\+ENABLE~(0x0000\+CCCCU)}
+
+\Hypertarget{iwdg_8c_a33abf7b7c76dfda6b6380448a1d28966}\index{iwdg.c@{iwdg.c}!IWDG\_KEY\_RELOAD@{IWDG\_KEY\_RELOAD}}
+\index{IWDG\_KEY\_RELOAD@{IWDG\_KEY\_RELOAD}!iwdg.c@{iwdg.c}}
+\doxysubsubsection{\texorpdfstring{IWDG\_KEY\_RELOAD}{IWDG\_KEY\_RELOAD}}
+{\footnotesize\ttfamily \label{iwdg_8c_a33abf7b7c76dfda6b6380448a1d28966} 
+\+\#define IWDG\+\_\+\+KEY\+\_\+\+RELOAD~(0x0000\+AAAAU)}
+
+\Hypertarget{iwdg_8c_a968e041e197c0737d69f90e60c265f58}\index{iwdg.c@{iwdg.c}!IWDG\_KEY\_WR\_ACCESS\_ENABLE@{IWDG\_KEY\_WR\_ACCESS\_ENABLE}}
+\index{IWDG\_KEY\_WR\_ACCESS\_ENABLE@{IWDG\_KEY\_WR\_ACCESS\_ENABLE}!iwdg.c@{iwdg.c}}
+\doxysubsubsection{\texorpdfstring{IWDG\_KEY\_WR\_ACCESS\_ENABLE}{IWDG\_KEY\_WR\_ACCESS\_ENABLE}}
+{\footnotesize\ttfamily \label{iwdg_8c_a968e041e197c0737d69f90e60c265f58} 
+\+\#define IWDG\+\_\+\+KEY\+\_\+\+WR\+\_\+\+ACCESS\+\_\+\+ENABLE~(0x00005555U)}
+
+\Hypertarget{iwdg_8c_a52b0cec6505d03aed750068568a27c05}\index{iwdg.c@{iwdg.c}!IWDG\_PRESCALER\_DIV\_32@{IWDG\_PRESCALER\_DIV\_32}}
+\index{IWDG\_PRESCALER\_DIV\_32@{IWDG\_PRESCALER\_DIV\_32}!iwdg.c@{iwdg.c}}
+\doxysubsubsection{\texorpdfstring{IWDG\_PRESCALER\_DIV\_32}{IWDG\_PRESCALER\_DIV\_32}}
+{\footnotesize\ttfamily \label{iwdg_8c_a52b0cec6505d03aed750068568a27c05} 
+\+\#define IWDG\+\_\+\+PRESCALER\+\_\+\+DIV\+\_\+32~(0x00000003U)}
+
+\Hypertarget{iwdg_8c_a66f83a092a913b93c1199c5effb3c8ad}\index{iwdg.c@{iwdg.c}!IWDG\_RELOAD\_VALUE@{IWDG\_RELOAD\_VALUE}}
+\index{IWDG\_RELOAD\_VALUE@{IWDG\_RELOAD\_VALUE}!iwdg.c@{iwdg.c}}
+\doxysubsubsection{\texorpdfstring{IWDG\_RELOAD\_VALUE}{IWDG\_RELOAD\_VALUE}}
+{\footnotesize\ttfamily \label{iwdg_8c_a66f83a092a913b93c1199c5effb3c8ad} 
+\+\#define IWDG\+\_\+\+RELOAD\+\_\+\+VALUE~(100U)}
+
+
+
+\label{doc-func-members}
+\Hypertarget{iwdg_8c_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{iwdg_8c_a4e2d1e047c366547bc2694f793d76ee3}\index{iwdg.c@{iwdg.c}!IWDG\_Init@{IWDG\_Init}}
+\index{IWDG\_Init@{IWDG\_Init}!iwdg.c@{iwdg.c}}
+\doxysubsubsection{\texorpdfstring{IWDG\_Init()}{IWDG\_Init()}}
+{\footnotesize\ttfamily \label{iwdg_8c_a4e2d1e047c366547bc2694f793d76ee3} 
+void IWDG\+\_\+\+Init (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Initialize IWDG and start watchdog. 
+
+\begin{DoxyNote}{Note}
+Timeout depends on LSI frequency and selected prescaler/\+reload values. Call \doxylink{iwdg_8h_a60323d3145621241f7829741bb057a2e}{IWDG\+\_\+\+Refresh()} periodically before timeout expires. 
+\end{DoxyNote}
+\Hypertarget{iwdg_8c_ae9bde8077adeab76aafcd05511566756}\index{iwdg.c@{iwdg.c}!IWDG\_IsReady@{IWDG\_IsReady}}
+\index{IWDG\_IsReady@{IWDG\_IsReady}!iwdg.c@{iwdg.c}}
+\doxysubsubsection{\texorpdfstring{IWDG\_IsReady()}{IWDG\_IsReady()}}
+{\footnotesize\ttfamily \label{iwdg_8c_ae9bde8077adeab76aafcd05511566756} 
+uint8\+\_\+t IWDG\+\_\+\+Is\+Ready (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{iwdg_8c_a60323d3145621241f7829741bb057a2e}\index{iwdg.c@{iwdg.c}!IWDG\_Refresh@{IWDG\_Refresh}}
+\index{IWDG\_Refresh@{IWDG\_Refresh}!iwdg.c@{iwdg.c}}
+\doxysubsubsection{\texorpdfstring{IWDG\_Refresh()}{IWDG\_Refresh()}}
+{\footnotesize\ttfamily \label{iwdg_8c_a60323d3145621241f7829741bb057a2e} 
+void IWDG\+\_\+\+Refresh (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Refresh (kick) the watchdog counter. 
+

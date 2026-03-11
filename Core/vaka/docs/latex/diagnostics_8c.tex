@@ -1,0 +1,126 @@
+\doxysection{Application/\+diagnostics.c File Reference}
+\hypertarget{diagnostics_8c}{}\label{diagnostics_8c}\index{Application/diagnostics.c@{Application/diagnostics.c}}
+
+
+Diagnostics initialization and access API.  
+
+
+{\ttfamily \+\#include "{}diagnostics.\+h"{}}\newline
+{\ttfamily \+\#include "{}stm32f4xx.\+h"{}}\newline
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\+\#define \doxymbox{\hyperlink{diagnostics_8c_aaa133adab0327978ce107f9ffbe67bd4}{DIAG\+\_\+\+TEMP\+\_\+\+MAX\+\_\+\+INIT}}~32767
+\item 
+\+\#define \doxymbox{\hyperlink{diagnostics_8c_ab94c33aff667742373965dc131ba3bcc}{DIAG\+\_\+\+TEMP\+\_\+\+MIN\+\_\+\+INIT}}~-\/32767
+\item 
+\+\#define \doxymbox{\hyperlink{diagnostics_8c_abf14ecfe01400f0f87fe0be811ec0885}{DIAG\+\_\+\+U16\+\_\+\+MAX}}~0x\+FFFFU
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{diagnostics_8c_ae8282928ff334a91f9ab2b7e9fc6cc86}{Diagnostics\+\_\+\+Init}} (void)
+\begin{DoxyCompactList}\small\item\em Initialize diagnostics fields and detect reset reason flags. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{diagnostics_8c_aef71840d2a71b5bc0a6de18ced5f87b0}{Diagnostics\+\_\+\+Update\+Uptime}} (uint32\+\_\+t tick)
+\begin{DoxyCompactList}\small\item\em Update uptime using millisecond tick counter. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{struct_diagnostics__t}{Diagnostics\+\_\+t}} \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{diagnostics_8c_a9dacb1fc50883ad2b44d1902a05b78b5}{Diagnostics\+\_\+\+Get}} (void)
+\begin{DoxyCompactList}\small\item\em Get pointer to global diagnostics instance. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{diagnostics_8c_a6028c957b93f17d791d267a4bc2cb3ce}{Diagnostics\+\_\+\+Clear\+Reset\+Reason}} (void)
+\begin{DoxyCompactList}\small\item\em Clear reset reason field after reporting. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+static \doxymbox{\hyperlink{struct_diagnostics__t}{Diagnostics\+\_\+t}} \doxymbox{\hyperlink{diagnostics_8c_a21c739c97f7bd373c6c6f0fb30a32c75}{g\+\_\+diagnostics}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Diagnostics initialization and access API. 
+
+Reads MCU reset flags and maintains a global \doxylink{struct_diagnostics__t}{Diagnostics\+\_\+t} structure.
+
+\begin{DoxyAuthor}{Author}
+M. Sirac 
+\end{DoxyAuthor}
+\begin{DoxyDate}{Date}
+11 Feb 2026 
+\end{DoxyDate}
+
+
+\label{doc-define-members}
+\Hypertarget{diagnostics_8c_doc-define-members}
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{diagnostics_8c_aaa133adab0327978ce107f9ffbe67bd4}\index{diagnostics.c@{diagnostics.c}!DIAG\_TEMP\_MAX\_INIT@{DIAG\_TEMP\_MAX\_INIT}}
+\index{DIAG\_TEMP\_MAX\_INIT@{DIAG\_TEMP\_MAX\_INIT}!diagnostics.c@{diagnostics.c}}
+\doxysubsubsection{\texorpdfstring{DIAG\_TEMP\_MAX\_INIT}{DIAG\_TEMP\_MAX\_INIT}}
+{\footnotesize\ttfamily \label{diagnostics_8c_aaa133adab0327978ce107f9ffbe67bd4} 
+\+\#define DIAG\+\_\+\+TEMP\+\_\+\+MAX\+\_\+\+INIT~32767}
+
+\Hypertarget{diagnostics_8c_ab94c33aff667742373965dc131ba3bcc}\index{diagnostics.c@{diagnostics.c}!DIAG\_TEMP\_MIN\_INIT@{DIAG\_TEMP\_MIN\_INIT}}
+\index{DIAG\_TEMP\_MIN\_INIT@{DIAG\_TEMP\_MIN\_INIT}!diagnostics.c@{diagnostics.c}}
+\doxysubsubsection{\texorpdfstring{DIAG\_TEMP\_MIN\_INIT}{DIAG\_TEMP\_MIN\_INIT}}
+{\footnotesize\ttfamily \label{diagnostics_8c_ab94c33aff667742373965dc131ba3bcc} 
+\+\#define DIAG\+\_\+\+TEMP\+\_\+\+MIN\+\_\+\+INIT~-\/32767}
+
+\Hypertarget{diagnostics_8c_abf14ecfe01400f0f87fe0be811ec0885}\index{diagnostics.c@{diagnostics.c}!DIAG\_U16\_MAX@{DIAG\_U16\_MAX}}
+\index{DIAG\_U16\_MAX@{DIAG\_U16\_MAX}!diagnostics.c@{diagnostics.c}}
+\doxysubsubsection{\texorpdfstring{DIAG\_U16\_MAX}{DIAG\_U16\_MAX}}
+{\footnotesize\ttfamily \label{diagnostics_8c_abf14ecfe01400f0f87fe0be811ec0885} 
+\+\#define DIAG\+\_\+\+U16\+\_\+\+MAX~0x\+FFFFU}
+
+
+
+\label{doc-func-members}
+\Hypertarget{diagnostics_8c_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{diagnostics_8c_a6028c957b93f17d791d267a4bc2cb3ce}\index{diagnostics.c@{diagnostics.c}!Diagnostics\_ClearResetReason@{Diagnostics\_ClearResetReason}}
+\index{Diagnostics\_ClearResetReason@{Diagnostics\_ClearResetReason}!diagnostics.c@{diagnostics.c}}
+\doxysubsubsection{\texorpdfstring{Diagnostics\_ClearResetReason()}{Diagnostics\_ClearResetReason()}}
+{\footnotesize\ttfamily \label{diagnostics_8c_a6028c957b93f17d791d267a4bc2cb3ce} 
+void Diagnostics\+\_\+\+Clear\+Reset\+Reason (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Clear reset reason field after reporting. 
+
+\Hypertarget{diagnostics_8c_a9dacb1fc50883ad2b44d1902a05b78b5}\index{diagnostics.c@{diagnostics.c}!Diagnostics\_Get@{Diagnostics\_Get}}
+\index{Diagnostics\_Get@{Diagnostics\_Get}!diagnostics.c@{diagnostics.c}}
+\doxysubsubsection{\texorpdfstring{Diagnostics\_Get()}{Diagnostics\_Get()}}
+{\footnotesize\ttfamily \label{diagnostics_8c_a9dacb1fc50883ad2b44d1902a05b78b5} 
+\doxymbox{\hyperlink{struct_diagnostics__t}{Diagnostics\+\_\+t}} \texorpdfstring{$\ast$}{*} Diagnostics\+\_\+\+Get (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Get pointer to global diagnostics instance. 
+
+\Hypertarget{diagnostics_8c_ae8282928ff334a91f9ab2b7e9fc6cc86}\index{diagnostics.c@{diagnostics.c}!Diagnostics\_Init@{Diagnostics\_Init}}
+\index{Diagnostics\_Init@{Diagnostics\_Init}!diagnostics.c@{diagnostics.c}}
+\doxysubsubsection{\texorpdfstring{Diagnostics\_Init()}{Diagnostics\_Init()}}
+{\footnotesize\ttfamily \label{diagnostics_8c_ae8282928ff334a91f9ab2b7e9fc6cc86} 
+void Diagnostics\+\_\+\+Init (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Initialize diagnostics fields and detect reset reason flags. 
+
+\Hypertarget{diagnostics_8c_aef71840d2a71b5bc0a6de18ced5f87b0}\index{diagnostics.c@{diagnostics.c}!Diagnostics\_UpdateUptime@{Diagnostics\_UpdateUptime}}
+\index{Diagnostics\_UpdateUptime@{Diagnostics\_UpdateUptime}!diagnostics.c@{diagnostics.c}}
+\doxysubsubsection{\texorpdfstring{Diagnostics\_UpdateUptime()}{Diagnostics\_UpdateUptime()}}
+{\footnotesize\ttfamily \label{diagnostics_8c_aef71840d2a71b5bc0a6de18ced5f87b0} 
+void Diagnostics\+\_\+\+Update\+Uptime (\begin{DoxyParamCaption}\item[{uint32\+\_\+t}]{tick}{}\end{DoxyParamCaption})}
+
+
+
+Update uptime using millisecond tick counter. 
+
+
+
+\label{doc-var-members}
+\Hypertarget{diagnostics_8c_doc-var-members}
+\doxysubsection{Variable Documentation}
+\Hypertarget{diagnostics_8c_a21c739c97f7bd373c6c6f0fb30a32c75}\index{diagnostics.c@{diagnostics.c}!g\_diagnostics@{g\_diagnostics}}
+\index{g\_diagnostics@{g\_diagnostics}!diagnostics.c@{diagnostics.c}}
+\doxysubsubsection{\texorpdfstring{g\_diagnostics}{g\_diagnostics}}
+{\footnotesize\ttfamily \label{diagnostics_8c_a21c739c97f7bd373c6c6f0fb30a32c75} 
+\doxymbox{\hyperlink{struct_diagnostics__t}{Diagnostics\+\_\+t}} g\+\_\+diagnostics\hspace{0.3cm}{\ttfamily [static]}}
+
