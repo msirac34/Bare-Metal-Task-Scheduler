@@ -1,0 +1,2 @@
+rows,duration_s,expected_samples,dt_mean_all,dt_std_all,dt_min_all,dt_max_all,dt_mean_clean,dt_std_clean,dt_min_clean,dt_max_clean,loss_events,lost_packets,loss_rate_percent,cpu_mean,cpu_max,loop_time_mean_us,loop_time_max_us,noise_std_raw,noise_std_filt,noise_improvement_x
+925933,18523.44,926172,20.0051839659932,1.71216502173439,20,980,20,0,20,20,27,240,0.0259131133310012,0.148741755612985,0.18,631.145414409034,649,54.9298273555147,38.0415789219452,1.44394183712041

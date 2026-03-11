@@ -73,11 +73,11 @@ int main(void)
     UART_DMA_Init();
     UART_DMA_RX_Config();
 
-    Button_Init();
-
     /* ================= Application Layer ================= */
     Scheduler_Init();
     Comm_Init();
+
+    Button_Init();
 
     /* ================= Safety ================= */
     IWDG_Init();

@@ -4,6 +4,7 @@ using System.Collections.ObjectModel;
 using System.IO;
 using System.IO.Ports;
 using System.Net.Sockets;
+using System.Text;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
@@ -15,12 +16,18 @@ using LiveChartsCore.Defaults;
 using LiveChartsCore.SkiaSharpView;
 using LiveChartsCore.SkiaSharpView.Painting;
 using SkiaSharp;
+using System.Globalization;
+using System.Text;
 
 
 namespace TelemetryMonitor
 {
     public partial class MainWindow : Window
     {
+
+        private readonly object logLock = new object();
+        private int _logLineCount = 0;
+        private const int LOG_FLUSH_EVERY_N_LINES = 50;
 
         private readonly object rxLock = new object();
 
@@ -33,7 +40,7 @@ namespace TelemetryMonitor
 
         private TelemetryPacket? latestPacket;
         private readonly object packetLock = new object();
-        private const double INSTANT_RANGE = 32768.0; // yorum
+        private const double INSTANT_RANGE = 32768.0;
 
         private bool isLogging = false;
 
@@ -83,7 +90,6 @@ namespace TelemetryMonitor
     new LineSeries<ObservablePoint> { Name="|a|", Values=_amag, GeometrySize=0}
             };
 
-            // Axis font küçültme (rc sürümünde Axis.TextSize ile)
             var xAxis1 = new Axis
             {
                 LabelsPaint = new SolidColorPaint(SKColors.DimGray),
@@ -111,11 +117,9 @@ namespace TelemetryMonitor
             AccelMagChart.XAxes = new[] { xAxis2 };
             AccelMagChart.YAxes = new[] { yAxis2 };
 
-            // zoom/pan kapat
             AccelChart.ZoomMode = LiveChartsCore.Measure.ZoomAndPanMode.None;
             AccelMagChart.ZoomMode = LiveChartsCore.Measure.ZoomAndPanMode.None;
 
-            // başlangıçta boş görünmesin
             for (int i = 0; i < 50; i++)
             {
                 _ax.Add(new ObservablePoint(i, 0));
@@ -212,7 +216,7 @@ namespace TelemetryMonitor
             pkt[4] = (byte)(crc & 0xFF);
             pkt[5] = (byte)(crc >> 8);
 
-            serial.Write(pkt, 2, pkt.Length - 2);
+            serial.Write(pkt, 0, pkt.Length);
         }
 
         private void VersionButton_Click(object sender, RoutedEventArgs e)
@@ -260,45 +264,68 @@ namespace TelemetryMonitor
         }
         private void StartLogButton_Click(object sender, RoutedEventArgs e)
         {
-
             try
             {
-                string name =
-                "log_" +
-                DateTime.Now.ToString("yyyyMMdd_HHmmss")
-                + ".csv";
+                string name = "log_" + DateTime.Now.ToString("yyyyMMdd_HHmmss") + ".tsv";
 
+                lock (logLock)
+                {
+                    if (logFile != null)
+                    {
+                        logFile.Flush();
+                        logFile.Dispose();
+                        logFile = null!;
+                    }
 
-                logFile = new StreamWriter(name);
+                    logFile = new StreamWriter(name, false, new UTF8Encoding(false))
+                    {
+                        AutoFlush = false
+                    };
 
+                    logFile.WriteLine(
+                        "uptime_ms\tcounter\t" +
+                        "ax_raw\tay_raw\taz_raw\tax_filt\tay_filt\taz_filt\t" +
+                        "temp_raw\ttemp_c\t" +
+                        "sensor_flags\tdma_flags\tscheduler_flags\t" +
+                        "loop_time_us\tloop_avg_us\tloop_max_us\t" +
+                        "cpu_percent\t" +
+                        "pc_crc_fail\tpc_header_drop"
+                    );
 
-                // CSV HEADER (MATLAB uyumlu)
-                logFile.WriteLine("uptime,counter,ax_filt,ay_filt,az_filt,temp_c,cpu_percent");
-
-
-                isLogging = true;
+                    _logLineCount = 0;
+                    isLogging = true;
+                }
 
                 LogStatusText.Text = "Logging";
-
             }
             catch
             {
-
                 LogStatusText.Text = "Error";
-
             }
-
         }
 
         private void StopLogButton_Click(object sender, RoutedEventArgs e)
         {
+            lock (logLock)
+            {
+                isLogging = false;
 
-            isLogging = false;
-
-            logFile?.Close();
+                if (logFile != null)
+                {
+                    try
+                    {
+                        logFile.Flush();
+                        logFile.Dispose();
+                    }
+                    catch { }
+                    finally
+                    {
+                        logFile = null!;
+                    }
+                }
+            }
 
             LogStatusText.Text = "Stopped";
-
         }
 
         private void ToggleAircraft_Checked(object sender, RoutedEventArgs e)
@@ -342,21 +369,13 @@ namespace TelemetryMonitor
 
         private void SetSignedBar(double v, FrameworkElement negFill, FrameworkElement posFill, TextBlock text)
         {
-            // -INSTANT_RANGE .. +INSTANT_RANGE aralığına sıkıştır
             if (v > INSTANT_RANGE) v = INSTANT_RANGE;
             if (v < -INSTANT_RANGE) v = -INSTANT_RANGE;
 
-            // orta çizginin bir tarafı yarım genişlik kadar
-            // (Grid.Column=0 veya 2'nin ActualWidth'ünü kullanacağız)
-            // Negatif/pozitif doldurma için: Width = ratio * halfWidth
             double ratio = Math.Abs(v) / INSTANT_RANGE;
 
-            // Half width: parent Grid’in ilgili yarısının genişliği
-            // negFill ve posFill, kendi column’unda yer aldığı için ActualWidth'lerini ölçmek zor.
-            // Pratik çözüm: onların Parent’ı Grid ise, column genişliğini çek.
             if (negFill.Parent is Grid g && g.ColumnDefinitions.Count >= 3)
             {
-                // Column 0 ve 2 aynı (*) olduğundan ActualWidth’leri yakın olur
                 double halfWidth = g.ColumnDefinitions[0].ActualWidth;
 
                 double w = halfWidth * ratio;
@@ -399,10 +418,8 @@ namespace TelemetryMonitor
             double ay = t.mems_y_filt;
             double az = t.mems_z_filt;
 
-            // --- CHART UPDATE (UI thread) ---
             AppendSample(ax, ay, az);
 
-            // 2) anlık blokları güncelle (offset ile)
             UpdateInstantBars(ax, ay, az);
 
             double pitch = Math.Atan2(-ay, az) * 180 / Math.PI;
@@ -419,7 +436,6 @@ namespace TelemetryMonitor
                             ay / scale,
                             az / scale);
 
-            // Sistem
             UptimeText.Text =
                 t.uptime + " ms";
 
@@ -440,13 +456,13 @@ namespace TelemetryMonitor
 
             // Accel FILTERED
             AccelXFilteredText.Text =
-                t.mems_x_filt.ToString("F2");
+                t.mems_x_filt.ToString();
 
             AccelYFilteredText.Text =
-                t.mems_y_filt.ToString("F2");
+                t.mems_y_filt.ToString();
 
             AccelZFilteredText.Text =
-                t.mems_z_filt.ToString("F2");
+                t.mems_z_filt.ToString();
 
 
             // Temp
@@ -537,20 +553,49 @@ namespace TelemetryMonitor
                 {
                     t = PacketParser.ParseTelemetry(pkt);
 
-
                     if (isLogging && t != null)
                     {
+                        var ic = CultureInfo.InvariantCulture;
+                        string sep = "\t";
 
-                        logFile.WriteLine(
-                            DateTime.Now.ToString("HH:mm:ss.fff") + "," +
-                            t.uptime + "," +
-                            t.counter + "," +
-                            t.mems_x_filt + "," +
-                            t.mems_y_filt + "," +
-                            t.mems_z_filt + "," +
-                            (t.temp_filt / 100.0).ToString("F2") + "," +
-                            (t.cpu_load / 100.0).ToString("F2")
-                        );
+                        string line =
+                            t.uptime.ToString(ic) + sep +
+                            t.counter.ToString(ic) + sep +
+
+                            t.mems_x_raw.ToString(ic) + sep +
+                            t.mems_y_raw.ToString(ic) + sep +
+                            t.mems_z_raw.ToString(ic) + sep +
+
+                            t.mems_x_filt.ToString(ic) + sep +
+                            t.mems_y_filt.ToString(ic) + sep +
+                            t.mems_z_filt.ToString(ic) + sep +
+
+                            t.temp_raw.ToString(ic) + sep +
+                            (t.temp_filt / 100.0).ToString("F2", ic) + sep +
+
+                            t.sensor_flags.ToString(ic) + sep +
+                            t.dma_flags.ToString(ic) + sep +
+                            t.scheduler_flags.ToString(ic) + sep +
+
+                            t.loop_time.ToString(ic) + sep +
+                            t.loop_avg.ToString(ic) + sep +
+                            t.loop_max.ToString(ic) + sep +
+
+                            (t.cpu_load / 100.0).ToString("F2", ic) + sep +
+
+                            _crcFailCount.ToString(ic) + sep +
+                            _headerDropCount.ToString(ic);
+
+                        lock (logLock)
+                        {
+                            if (isLogging && logFile != null)
+                            {
+                                logFile.WriteLine(line);
+                                _logLineCount++;
+                                if (_logLineCount % 50 == 0)
+                                    logFile.Flush();
+                            }
+                        }
                     }
                 }
                 else if (type == 0x81)
